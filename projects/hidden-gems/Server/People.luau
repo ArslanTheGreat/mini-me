@@ -14,6 +14,7 @@ local RunService = game:GetService("RunService")
 
 local People = {}
 local tracked: { any } = {}
+local dropFacingTurn: any = nil
 local walkerSeq = 0
 
 -- Pass 45 rounds 10 and 11: walkers collide with the floor and world, but not with players or each other.
@@ -1044,6 +1045,10 @@ end
 local function untrack(model: Model)
 	for i = #tracked, 1, -1 do
 		if tracked[i].model == model then
+			-- Pass 60 target 1: a removed model also leaves the facing turn queue.
+			if dropFacingTurn then
+				pcall(dropFacingTurn, tracked[i])
+			end
 			-- Pass 39 round 14: guard the tracked walker removal inside pcall.
 			pcall(function()
 				table.remove(tracked, i)
@@ -1651,7 +1656,63 @@ local facingTurnQueue = {}
 local facingTurnHead = 1
 local FACING_TURN_STALE_SECONDS = FACING_CHECK_INTERVAL * 4
 
+-- Pass 60 target 1: keep the queue dense and drop entries for dead, stale or leaving players' NPCs.
+local function facingTurnCompact()
+	local active = {}
+	for i = facingTurnHead, #facingTurnQueue do
+		local entry = facingTurnQueue[i]
+		if entry ~= nil then
+			table.insert(active, entry)
+		end
+	end
+	facingTurnQueue = active
+	facingTurnHead = 1
+end
+
+local function facingTurnRemove(entry)
+	if entry == nil then
+		return
+	end
+	for i = facingTurnHead, #facingTurnQueue do
+		if facingTurnQueue[i] == entry then
+			facingTurnQueue[i] = nil
+			break
+		end
+	end
+	entry.__facingQueued = false
+	facingTurnCompact()
+end
+
+dropFacingTurn = facingTurnRemove
+
+local function facingTurnClear()
+	for i = facingTurnHead, #facingTurnQueue do
+		local entry = facingTurnQueue[i]
+		if entry ~= nil then
+			entry.__facingQueued = false
+		end
+	end
+	facingTurnQueue = {}
+	facingTurnHead = 1
+end
+
+local function facingTurnPrune(now: number)
+	local active = {}
+	for i = facingTurnHead, #facingTurnQueue do
+		local entry = facingTurnQueue[i]
+		local asked = entry and entry.__facingAskedAt
+		if entry ~= nil and walkerAlive(entry) and type(asked) == "number" and now - asked <= FACING_TURN_STALE_SECONDS then
+			table.insert(active, entry)
+		elseif entry ~= nil then
+			entry.__facingQueued = false
+		end
+	end
+	facingTurnQueue = active
+	facingTurnHead = 1
+end
+
 local function facingTurnDropStale(now: number)
+	facingTurnPrune(now)
 	while facingTurnHead <= #facingTurnQueue do
 		local head = facingTurnQueue[facingTurnHead]
 		local asked = head and head.__facingAskedAt
@@ -1696,8 +1757,52 @@ local function facingTurnFinish(entry)
 			facingTurnQueue = {}
 			facingTurnHead = 1
 		end
+		facingTurnCompact()
 	end
 end
+
+-- Pass 60 target 1: a player leaving or changing zone drops queued turns so no stale entry wins a later window.
+local facingZoneHooks = {}
+local function facingZoneDisconnect(plr)
+	local links = facingZoneHooks[plr]
+	if type(links) == "table" then
+		for _, link in ipairs(links) do
+			pcall(function()
+				if link and type(link.Disconnect) == "function" then
+					link:Disconnect()
+				end
+			end)
+		end
+	end
+	facingZoneHooks[plr] = nil
+end
+local function facingTurnWatchPlayer(plr)
+	facingZoneDisconnect(plr)
+	local links = {}
+	facingZoneHooks[plr] = links
+	for _, attribute in ipairs({ "HG_CaveArea", "HG_Zone" }) do
+		local ok, link = pcall(function()
+			return plr:GetAttributeChangedSignal(attribute):Connect(function()
+				facingTurnClear()
+			end)
+		end)
+		if ok and link then
+			table.insert(links, link)
+		end
+	end
+end
+pcall(function()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		facingTurnWatchPlayer(plr)
+	end
+	Players.PlayerAdded:Connect(function(plr)
+		facingTurnWatchPlayer(plr)
+	end)
+	Players.PlayerRemoving:Connect(function(plr)
+		facingTurnClear()
+		facingZoneDisconnect(plr)
+	end)
+end)
 
 local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
 	local ok, blocked = pcall(function()
@@ -1822,6 +1927,10 @@ local function resumeWalkersAfterLeave(plr)
 		local entry = tracked[i]
 		if not walkerAlive(entry) then
 			-- Pass 56 target 2: an unloaded walker is removed, never resumed into an empty spot.
+			-- Pass 60 target 1: drop its facing turn too.
+			if dropFacingTurn then
+				pcall(dropFacingTurn, entry)
+			end
 			pcall(function()
 				table.remove(tracked, i)
 			end)
@@ -1934,8 +2043,12 @@ RunService.Heartbeat:Connect(function(dt)
 		local entry = tracked[index]
 		-- Pass 56 target 2: an unloaded, destroyed or detached model is not a live walker.
 		if not walkerAlive(entry) then
-			table.remove(tracked, index)
+			-- Pass 60 target 1: drop its queued facing turn with the dead model.
+			if dropFacingTurn then
+				pcall(dropFacingTurn, entry)
+			end
 		end
+		if not walkerAlive(entry) then table.remove(tracked, index) end
 	end
 	for _, entry in ipairs(tracked) do
 		local model = entry.model

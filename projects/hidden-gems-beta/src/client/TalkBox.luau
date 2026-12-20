@@ -1183,7 +1183,17 @@ local function promptInRange(prompt): boolean
 			return false
 		end
 		local d = (pos - root.Position).Magnitude
-		return d == d and d <= maxDist + PROMPT_RANGE_MARGIN
+		-- Pass 60 target 3: enter at the radius edge and keep a small edge band so it cannot flicker.
+		local wasInside = prompt.__talkRangeInside == true
+		if d == d and d <= maxDist then
+			prompt.__talkRangeInside = true
+			return true
+		end
+		if wasInside then
+			return d == d and d <= maxDist + PROMPT_RANGE_MARGIN
+		end
+		prompt.__talkRangeInside = false
+		return false
 	end)
 	return ok and inRange == true
 end
@@ -1198,6 +1208,8 @@ local function applyPendingTalkPress(prompt): boolean
 			return false
 		end
 		if not prompt or prompt.Parent == nil or prompt.Enabled ~= true or not promptInRange(prompt) then
+			-- Pass 60 target 2: a press that walked out of range drops clean, never fires late.
+			pendingTalkPressAt = 0
 			return false
 		end
 		pendingTalkPressAt = 0
@@ -1323,6 +1335,10 @@ local function refreshTalkPrompts()
 	end
 	if restoredPrompt then
 		applyPendingTalkPress(restoredPrompt)
+	end
+	-- Pass 60 target 2: no prompt came back in range, so drop the held press clean.
+	if pendingTalkPressAt > 0 and restoredPrompt == nil and not otherKeyCooling() then
+		pendingTalkPressAt = 0
 	end
 end
 
