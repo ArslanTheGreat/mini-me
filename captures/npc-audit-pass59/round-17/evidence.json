@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "NpcTalk life watchers attach on join and existing players and clean on leave",
+  "fault": "Every player must have death cleanup and no stale links.",
+  "fix": "PlayerAdded and existing-player loops call watchPlayerLife; PlayerRemoving disconnects and clears links.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

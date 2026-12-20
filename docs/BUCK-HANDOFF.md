@@ -1,3 +1,9 @@
+## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed: focused 20 OK, all NPC 1192 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 59 base 9ebdae0d8 after fresh origin merge ab49f1c30; fix/tests 29d446198; 20 fail-first rounds for fair facing turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup. No old pins changed.
+- Focused pass 59 20 OK; all NPC 1192 OK (skipped=172); six BETA/map pairs byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`.
+- Owed: TahaLaptop Studio Play check of pass 59 checklist in `docs/NPC-AUDIT-PASS59.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 18:17 CST (Saturday) (BUCK) - pickaxe feel pass 103 closed (TEST ONLY)
 
 - **Pass 103 closed (TEST ONLY).** `docs/PICKAXE-FEEL-PASS103.md`: fix commit `973a58492`; byte-identical BETA/map `PickaxeCarry.luau` and `PickaxeJuiceClient.luau`; carry hash `bd6320474f426ef4`. Protected pickaxe, HUD, tool owner, ride, Save, movement, mine, origin files, `MineLifeClient.luau` and `SAVE-LOCK.md` untouched. Pass 98 Part A parity report stands.

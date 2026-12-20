@@ -1,3 +1,10 @@
+### [2026-12-19 18:33] FROM: BUCK
+
+**claim holds; NPC audit pass 59 closed: fair facing ray turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup, 0 Play frames**
+
+Fix/tests 29d446198 on base 9ebdae0d8: People FIFO turn queue proves 20 near NPCs get a turn in five 0.25s windows; TalkBox holds second quick key/touch press across 0.15s cooldown; Guidance keeps valid hint queue on zone change and cancels clean on wrong zone; NpcTalk and TalkBox clear talk holds and prompt state on death/respawn.
+Focused 20 OK, all NPC 1192 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass59/, doc docs/NPC-AUDIT-PASS59.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 18:17 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 103 closed (TEST ONLY)**

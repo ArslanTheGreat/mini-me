@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "TalkBox resets held prompts, cooldown and pending press on death and respawn",
+  "fault": "Held prompts and pending quick presses from the old body must not survive death.",
+  "fix": "resetTalkPromptState re-enables held prompts, clears maps, gate, cooldown and pending; Removing and Added call it.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

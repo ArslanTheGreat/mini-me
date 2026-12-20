@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Death in a talk releases the NPC hold and allows a later talk",
+  "fault": "The dead player's hold must clear at once and respawn must allow talk again.",
+  "fix": "resetPlayerTalk clears stale holds, last state and sends empty close; model proves hold drop and new acquire.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

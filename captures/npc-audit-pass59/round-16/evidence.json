@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "NpcTalk watches Humanoid.Died and CharacterAdded per player",
+  "fault": "Death could leave a talk hold until CharacterRemoving or hold timeout.",
+  "fix": "Added player life links, watchPlayerLife and watchCharacter connecting Died and CharacterAdded to resetPlayerTalk.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

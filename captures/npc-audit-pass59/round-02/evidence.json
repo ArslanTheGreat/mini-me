@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "facingTurnAdmit queues each waiting NPC once and admits only the head",
+  "fault": "A denied NPC must wait its turn, not win on call order alone.",
+  "fix": "facingTurnAdmit drops stale heads, enqueues once and returns true only for the queue head.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

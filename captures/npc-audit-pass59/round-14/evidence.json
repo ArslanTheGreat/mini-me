@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "Three hints with a zone change in the gap keep or cancel cleanly with one banner",
+  "fault": "The queue must survive a valid zone change and cancel clean on a wrong zone without two banners.",
+  "fix": "Model and source check prove valid zone keeps rest of queue, wrong zone clears queue and token, single banner.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 9,
+  "title": "refreshTalkPrompts marks the restored prompt and applies the held press",
+  "fault": "Watch must restore the prompt in range and then apply the held intent once.",
+  "fix": "restore loop records restoredPrompt; refresh calls applyPendingTalkPress(restoredPrompt) after it.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

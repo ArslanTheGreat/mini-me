@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Guidance zone check for town NPC hints",
+  "fault": "A zone change wasn't checked for whether hints still make sense.",
+  "fix": "Added HINT_ZONE_ATTRIBUTES, hintZoneAllowed reading HG_CaveArea and HG_Zone.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "facingBlocked defers non-head NPCs and serves the head before raycast",
+  "fault": "Non-head entries must fall back to cache or safe block, and the head must consume the budget.",
+  "fix": "facingBlocked calls facingTurnAdmit before takeFacingRayBudget and facingTurnFinish after it.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

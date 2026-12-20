@@ -1,3 +1,8 @@
+## 2026-12-19 18:35 CST (Saturday) - NPC audit pass 59 closed (TEST ONLY)
+
+- NPC audit pass 59 landed on base 9ebdae0d8 with fix/tests 29d446198: 20 fresh fail-first rounds for fair facing turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup; focused 20 OK, all NPC 1192 OK (skipped=172), count mirror 10475 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass59/, doc NPC-AUDIT-PASS59.md.
+- Owed: TahaLaptop Studio Play check of pass 59 checklist in docs/NPC-AUDIT-PASS59.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; six BETA/map pairs byte-identical; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## 2026-12-19 18:25 CST (Saturday) - NPC audit pass 58 closed (TEST ONLY)
 
 - NPC audit pass 58 landed on base `d35355ce0` with fix/tests `bb099e726`: 20 fresh fail-first rounds for Guidance hint gap clear, TalkBox held prompt range, shared E cooldown and People cached/budgeted facing rays; focused 20 OK, all NPC 1172 OK (skipped=172), count mirror 10394 before origin merge, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc NPC-AUDIT-PASS58.md.
