@@ -1,3 +1,10 @@
+### [2026-12-19 19:14] FROM: BUCK
+
+**claim holds: card audit pass 73 lane close-out, one scripted e2e run 9/9 steps in order, full card suite twice 1604 OK (skipped=34) identical, no flake found, 8 mirror pairs byte-identical, Arslan summary in docs/CARD-AUDIT-PASS73.md, 0 Play frames**
+
+Tests/doc dd5109400; no source behaviour change. One end-to-end run scripts/test/card_pass73_e2e.py: cold boot empty save, page open, filter switch, take find by hand, reveal, party swap, B hide, persist, rejoin; Target 2 suite run1=1604 run2=1604 skips=34 both OK; Target 3 CardArt, CardArtIds, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster all SAME; Target 4 summary covers passes 43-72 player changes, open owner decisions, Studio checks owed.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass73/, 20 TEST ONLY ledger rows, count mirror 10715, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:02] FROM: BUCK
 
 **claim holds: card audit pass 72 merged fresh origin main 418239bff with map audit pass 63 and NPC audit pass 61 keeping both sides, final count mirror 10695, card suite 1584 OK (skipped=34), 0 Play frames**

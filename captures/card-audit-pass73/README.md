@@ -8,3 +8,4 @@
 - `focused.log`: pass 73 focused 20 tests OK.
 - `real-proof.log`: combined proof with mirror, e2e, focused and repeat suite results.
 - `heading.log`: Central-time FROM: BUCK close-out heading.
+- `heading.log`: Central-time FROM: BUCK close-out heading posted to BOARD-BUFFY.md.
