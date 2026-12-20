@@ -1,28 +1,29 @@
-# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + Pickaxe Feel Pass 116 + NPC Audit Pass 70 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + Pickaxe Feel Pass 116 + NPC Audit Pass 70 + Card Roster Pass 83 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
-**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [UNUSED-SET](#UNUSED-SET), [TEXT-NPC-1](#TEXT-NPC-1), [TEXT-NPC-2](#TEXT-NPC-2), [TEXT-NPC-3](#TEXT-NPC-3), [TEXT-NPC-4](#TEXT-NPC-4).
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [UNUSED-SET](#UNUSED-SET), [TEXT-NPC-1](#TEXT-NPC-1), [TEXT-NPC-2](#TEXT-NPC-2), [TEXT-NPC-3](#TEXT-NPC-3), [TEXT-NPC-4](#TEXT-NPC-4), [ROSTER-1](#ROSTER-1), [ROSTER-2](#ROSTER-2), [ROSTER-3](#ROSTER-3), [ROSTER-4](#ROSTER-4).
 
 ## One screen summary
 
-- Total decisions: **33** (16 old + 7 card text + 5 pass 115 + 1 pass 116 + 4 NPC pass 70; 30 need an answer, 3 marked no decision needed, fixed).
+- Total decisions: **37** (16 old + 7 card text + 5 pass 115 + 1 pass 116 + 4 NPC pass 70 + 4 card roster pass 83; 34 need an answer, 3 marked no decision needed, fixed).
 - Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
 - Needs your call: **5** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP, UNUSED-SET).
-- Taste choices: **12** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4).
-- Open decisions needing an answer: **30**.
+- Taste choices: **16** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4, ROSTER-1, ROSTER-2, ROSTER-3, ROSTER-4).
+- Open decisions needing an answer: **34**.
 - **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
-- **Can wait (16):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, UNUSED-SET, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4.
+- **Can wait (20):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, UNUSED-SET, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4, ROSTER-1, ROSTER-2, ROSTER-3, ROSTER-4.
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 - Plain fault fix with no taste (1 of 5): PARSE-MOVE.
 - Needs your call (5 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP, UNUSED-SET.
 - NPC Audit Pass 70 adds decisions 30 to 33 from `docs/NPC-TEXT-AUDIT.md` after Pass 116 decision 29 UNUSED-SET: four taste calls, no plain faults left open. Docs and lane fixes only: no read-only HUD file, protected pickaxe/tool file, movement file or mine file changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+- Card Roster Pass 83 adds decisions 34 to 37 from `docs/CARD-ROSTER-AUDIT.md`: four first-ability name differences between the card table (`Roster.luau`) and the live mining table (`GemkinMining.luau`) for pippa, anwe, lyn and letty. They are real design differences, not typos; the card values stay unchanged and each has one recommendation. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. No art, palette, font or art contract changed; protected files and Boofy HUD files untouched.
 - Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Pass 116 adds decision 29 UNUSED-SET from `docs/UNUSED-MODULES.md`: 225 unused modules sorted into 125 direct Studio scripts, 59 test-only, 4 runtime name strings and 37 truly unreferenced; safest later group is 12. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, UNUSED-SET later, TEXT-NPC-1 keep, TEXT-NPC-2 update, TEXT-NPC-3 keep, TEXT-NPC-4 keep`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, UNUSED-SET later, TEXT-NPC-1 keep, TEXT-NPC-2 update, TEXT-NPC-3 keep, TEXT-NPC-4 keep, ROSTER-1 keep both, ROSTER-2 keep both, ROSTER-3 keep both, ROSTER-4 keep both`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
@@ -322,6 +323,42 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** No fault; the currency is clear from the screen context.
 - **Recommendation:** **Keep** as is.
 
+<a id="ROSTER-1"></a>
+## 34. ROSTER-1 - Pippa Posy first ability name: card Brave Stand vs live Spark Chorus (Taste, can wait)
+
+- **Question:** Which first ability name is canonical for Pippa Posy: the card table name `Brave Stand` or the live mining-table name `Spark Chorus`?
+- **Options:** A = rename the card row to `Spark Chorus` (needs a new card sentence, card text re-check and old card test updates). B = rename the live mining row to `Brave Stand` (needs a Studio save under the lock, not this pass). C = keep both lane names as they are.
+- **Real numbers:** `Roster.luau` row `pippa` line 90: `Brave Stand: fights give more bond.` (card face and page show `Brave Stand`). `GemkinMining.luau` row `pippa` abilities: `Spark Chorus` (+35% crew progress on paired cuts, quality 16, conditional) and `Good Cheer`. `docs/GIRLS-ABILITY-NAME-DIFFS.md` records both.
+- **If we do nothing:** The card face and the mining panel use different first-ability names for Pippa. No code breaks; both names stay readable and the roster checker marks this row as a recorded design decision.
+- **Recommendation:** **C**. Keep both lane names. Card art, fallback text and card tests already use `Brave Stand`; changing it would need a card text pass and a live save. Revisit only if one panel must show both tables in one line.
+
+<a id="ROSTER-2"></a>
+## 35. ROSTER-2 - Anwe Hatch first ability name: card Bark Skin vs live Bark Wrap (Taste, can wait)
+
+- **Question:** Which first ability name is canonical for Anwe Hatch: the card table name `Bark Skin` or the live mining-table name `Bark Wrap`?
+- **Options:** A = rename the card row to `Bark Wrap` (needs a new card sentence, card text re-check and old card test updates). B = rename the live mining row to `Bark Skin` (needs a Studio save under the lock, not this pass). C = keep both lane names as they are.
+- **Real numbers:** `Roster.luau` row `anwe`: `Bark Skin: thorns do not bite.` `GemkinMining.luau` row `anwe` abilities: `Bark Wrap` (+10% full efficiency time in tangled roots, quality 10, conditional) and `Green Rest`.
+- **If we do nothing:** The card face and the mining panel use different first-ability names for Anwe. No code breaks; both names stay readable and the roster checker marks this row as a recorded design decision.
+- **Recommendation:** **C**. Keep both lane names. Card art, fallback text and card tests already use `Bark Skin`; changing it would need a card text pass and a live save.
+
+<a id="ROSTER-3"></a>
+## 36. ROSTER-3 - Lyn Sallow first ability name: card Low Guard vs live Low Cradle (Taste, can wait)
+
+- **Question:** Which first ability name is canonical for Lyn Sallow: the card table name `Low Guard` or the live mining-table name `Low Cradle`?
+- **Options:** A = rename the card row to `Low Cradle` (needs a new card sentence, card text re-check and old card test updates). B = rename the live mining row to `Low Guard` (needs a Studio save under the lock, not this pass). C = keep both lane names as they are.
+- **Real numbers:** `Roster.luau` row `lyn`: `Low Guard: takes a bump.` `GemkinMining.luau` row `lyn` abilities: `Low Cradle` (+18% intact yield from low seams, quality 11, conditional) and `Violet Pad`.
+- **If we do nothing:** The card face and the mining panel use different first-ability names for Lyn. No code breaks; both names stay readable and the roster checker marks this row as a recorded design decision.
+- **Recommendation:** **C**. Keep both lane names. Card art, fallback text and card tests already use `Low Guard`; changing it would need a card text pass and a live save.
+
+<a id="ROSTER-4"></a>
+## 37. ROSTER-4 - Letty Brim first ability name: card Hearth Guard vs live Hearth Bloom (Taste, can wait)
+
+- **Question:** Which first ability name is canonical for Letty Brim: the card table name `Hearth Guard` or the live mining-table name `Hearth Bloom`?
+- **Options:** A = rename the card row to `Hearth Bloom` (needs a new card sentence, card text re-check and old card test updates). B = rename the live mining row to `Hearth Guard` (needs a Studio save under the lock, not this pass). C = keep both lane names as they are.
+- **Real numbers:** `Roster.luau` row `letty`: `Hearth Guard: stands near the fire.` `GemkinMining.luau` row `letty` abilities: `Hearth Bloom` (+36% dust conversion yield near heat, quality 17, conditional) and `Kiln Sweep`.
+- **If we do nothing:** The card face and the mining panel use different first-ability names for Letty. No code breaks; both names stay readable and the roster checker marks this row as a recorded design decision.
+- **Recommendation:** **C**. Keep both lane names. Card art, fallback text and card tests already use `Hearth Guard`; changing it would need a card text pass and a live save.
+
 ## Where these came from
 
 - Pickaxe curve and shape: `docs/PICKAXE-FEEL-PASS106.md`, `docs/PICKAXE-SHAPE.md`.
@@ -333,6 +370,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Pass 115 decisions 24 to 28: `docs/PARSE-AUDIT.md`, `docs/MODULE-AUDIT.md`, `captures/pickaxe-feel-pass113/luau-parse-audit.log` and `captures/pickaxe-feel-pass114/module-audit.log`.
 - Card text taste calls: `docs/CARD-TEXT-AUDIT.md` and `docs/CARD-AUDIT-PASS79.md`; moved here by Card Audit Pass 80 (TEST ONLY, docs only).
 - NPC pass 70 decisions 30 to 33: `docs/NPC-TEXT-AUDIT.md`.
+- Card Roster Pass 83 decisions 34 to 37: `docs/CARD-ROSTER-AUDIT.md`, `docs/GIRLS-ABILITY-NAME-DIFFS.md`, `projects/hidden-gems-beta/src/shared/Roster.luau` and `projects/hidden-gems-beta/src/shared/GemkinMining.luau`.
 
 ## Close-out (2026-12-19 20:08 CST (Saturday))
 
@@ -361,7 +399,7 @@ Card Audit Pass 80 added rows 17 to 23 for the seven card text calls from `docs/
 Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80 rows 17 to 23 stay in place. Docs only: no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data changed. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 - Decision count is now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14; can wait is 11.
-- Count mirror: `11420` tests.
+- Count mirror: `11443` tests.
 - 20 `pickaxe feel pass 115` TEST ONLY ledger rows.
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.

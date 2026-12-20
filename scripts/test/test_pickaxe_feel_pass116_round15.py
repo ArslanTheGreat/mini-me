@@ -11,7 +11,7 @@ class PickaxeFeelPass116Round15Test(unittest.TestCase):
     def test_round15(self):
         self.assertTrue(DOC.is_file(), "docs/UNUSED-MODULES.md missing")
         doc = txt(OWNER)
-        self.assertIn("Total decisions: **33**", doc)
+        self.assertIn("Total decisions: **37**", doc)
         self.assertIn("Pass 116", doc)
         s = summary()
         self.assertIn("Needs your call: **5**", s)
