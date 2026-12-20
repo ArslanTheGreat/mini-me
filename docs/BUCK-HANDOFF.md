@@ -1,3 +1,9 @@
+## 2026-12-19 22:09 CST (Saturday) (BUCK) - NPC audit pass 67 closed (TEST ONLY)
+
+- **Pass 67 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `71dfa6175` on base `b0fddc0f7`; fresh origin `5ce298add` (pickaxe 113, map 69; card 78 not present) merged keeping both sides in `59073a4ea`; final count mirror `11198`. `DeepWellClient.luau` hides the prompt under card page, shop and outfitters and shows once after close only in range; tracks other shown prompts so nearer prompt wins at 320x568 with other style saved/restored and no stack or loss; 296x44 button is clear of stick, jump, bottom row and party card edge, hidden GUI captures no tap and near empty taps reach camera; travel wait line holds prompt then shows once, travel away mid-wait stops clean with no ghost.
+- **Checks:** fail-first 20 of 20 failed on clean pre-fix; focused 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172); 26 hashes match live; GuidanceHud/HudLayout and other 11 read-only names untouched; DeepWellClient BETA/map byte-identical; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; count mirror `11198`.
+- **Owed / next:** TahaLaptop Studio Play check of `docs/NPC-AUDIT-PASS67.md` four targets plus earlier pass checklists; SAVE-LOCK, protected Pickaxe/Tools/PickaxeJuice, movement and mine untouched; no Studio writes, no save, no publish.
+
 ## 2026-12-20 (Sunday) - Map Audit Pass 69: world truth page `docs/WORLD-MAP.md` (TEST ONLY)
 
 - **Map Audit Pass 69 (TEST ONLY, docs only).** One truth page for the world as the code has it: `docs/WORLD-MAP.md`. Zones with sound bed and volume, travel doors with both ends, arrival/lookAt/yaw and 8 s cooldown, spawn points, all 50 `WorldPlan.places()` entries, annex and local spots, Cutting House bench and cinder border, each line with its source path. Omissions listed on the page: mine, parked items, non-enumerated content, unconfirmed Studio contents and older docs.

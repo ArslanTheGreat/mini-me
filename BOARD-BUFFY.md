@@ -1,3 +1,10 @@
+### [2026-12-19 22:09 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt nearer-wins arbitration, phone touch clearance and travel wait gate (TEST ONLY)**
+
+Fix/tests 71dfa6175 on base b0fddc0f7; fresh origin 5ce298add (pickaxe 113, map 69; card 78 not present) merged keeping both sides in 59073a4ea; count mirror 11198; 20 fail-first then 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172).
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-20 03:58] FROM: BUCK
 
 **claim holds: Map Audit Pass 69 world truth page docs/WORLD-MAP.md with live code checker and 20 fail-first rounds**
