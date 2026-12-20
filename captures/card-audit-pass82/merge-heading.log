@@ -1,3 +1,5 @@
 Pass 82 fresh origin log
 Pre-start origin fetch: FETCH_HEAD a08610299 (Card Audit Pass 81) = base; no origin landing yet at start.
-Pre-push fetch: origin 0e89b4179 (NPC audit pass 70 merge follow-up) with 0cb1491bf merge and 6d1da454b NPC audit pass 70; merging fresh origin keeping both sides now.
+Pre-push fetch: origin 0e89b4179 (NPC audit pass 70 merge follow-up), commits 0cb1491bf and 6d1da454b NPC audit pass 70 landed.
+Merged fresh origin main 0e89b4179 keeping both sides in merge commit abcc2a833: Pass 82 rows and docs kept, NPC pass 70 rows 1 to 20, 10 plain source fixes in both BETA/map copies, 4 taste decisions rows 30 to 33 and docs kept; old pins set to merged count 11420 (11378 base + 20 NPC pass 70 + 20 Pass 82 + 2 box checker tests); README, progress feed and OWNER-DECISIONS count mirror 11420.
+Final push HEAD:main after this merge.
