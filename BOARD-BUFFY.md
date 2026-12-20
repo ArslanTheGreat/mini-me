@@ -1,3 +1,10 @@
+### [2026-12-20 01:43] FROM: BUCK
+
+**claim holds: map audit pass 66 closed - phone 280 px wait line fit, card page hide and restore, leave-zone cancel and two-door replacement landed on main**
+
+Fix/tests 92a5f96ae, close 010df97cd, fresh origin merge fac47eb58 (pickaxe 108 and NPC 63 kept; card 74 not present in fetched origin 647cd1e69); final count mirror 10875 (origin 10855 + 20); merged pass66 20 OK and map suite 2061 OK (skipped=825); TEST ONLY, 0 Studio Play frames.
+Line now no wrap and scales at 280 px; hidden while EdgeMenu CARDS or HG_RevealCardOpen open and restored on close; leaving door zone or teleport cancels wait task and clears note; BETA_TravelNoteDoor tracks pressed door and other door replaces one line; TravelDoors and client map/BETA copies byte-identical; protected files untouched; real TahaLaptop Studio Play proof owed.
+
 ### [2026-12-20 01:29] FROM: BUCK
 
 **claim holds: Map Audit Pass 66 start - phone wait line fit, card page, leave-door cancel and two-door replacement**
