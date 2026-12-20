@@ -785,6 +785,9 @@ CardArt.fitFaceText = fitFaceText
 
 local function faceAbilityLabel(value): string
 	local clean = faceSafeField(value, "Ability")
+	if clean == "?" then
+		clean = "Ability"
+	end
 	local colon = string.find(clean, ":")
 	if colon then
 		local head = faceSafeField(string.sub(clean, 1, colon - 1), "Ability")
@@ -2647,6 +2650,9 @@ function CardArt.page(parent, g, opts)
 	heading.TextStrokeTransparency = 0.45
 
 	local abilityName = abilityParts(g)
+	if not string.find(abilityName, "%S") or abilityName == "?" then
+		abilityName = "Ability"
+	end
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
 	pill.ZIndex = 4

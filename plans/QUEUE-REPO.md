@@ -1,6 +1,11 @@
 ## 2026-12-19 22:26 CST (Saturday) - NPC audit pass 68 closed (TEST ONLY)
 
 - NPC audit pass 68 landed on base 1eeb1d148 with fix/tests e59efb7ec: DeepWellClient adds one keyed safeConnect helper for every external signal so missing ProximityPromptService/UserInputService/RunService, player and GUI attributes, GearOpen, Ready, Open remote, prompt child signals and camera/workspace signals never index nil with Connect; old 13 Pass 4-9 tests pass again with pinned Luau (RAN=13 SKIPPED=0 FAILURES=0 ERRORS=0); late-joining objects connect once via Heartbeat retry, same-key double connect returns the existing connection, player leave mid-connect cleans all connections quietly with no error/print; one regression test per fixed nil and two plain cause lines for Arslan in docs/NPC-AUDIT-PASS68.md. GuidanceHud and HudLayout and other 11 read-only names untouched, 26-hash guard matches live, DeepWellClient BETA/map byte-identical; 20 fail-first then focused 20 OK, pass 66/67 pins 20 OK each, all NPC 1367 OK (skipped=186), final count mirror 11238, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass68/.
+## Update 2026-12-20 CST (BUCK) - Pass 79 fresh origin merge `1eeb1d148` keeping both sides in `301fad246`, merged count mirror 11238, focused 20 OK, proof ledger clean, QUEUE OK, TEST ONLY
+
+## Update 2026-12-20 CST (BUCK) - Pass 79 closed: card text audit 431 strings from real code, docs/CARD-TEXT-AUDIT.md, 922 fit rows at 320 px 0 clipped, plain label fixes, 20 TEST ONLY rounds, docs/CARD-AUDIT-PASS79.md (TEST ONLY)
+
+## Update 2026-12-20 CST (BUCK) - Pass 78 second fresh origin merge `5ce298add` keeping both sides in `edeaa8a27`, final count mirror 11198, focused 20 OK, proof ledger clean, QUEUE OK
 
 ## 2026-12-19 22:09 CST (Saturday) - NPC audit pass 67 closed (TEST ONLY)
 
