@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "Placeholder line sanitizer and fallback",
+  "fault": "Empty or placeholder talk lines could reach a prompt or speech path.",
+  "fix": "Sanitizer filters empty and placeholder values, dedupes and falls back to DEFAULT or Morning.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

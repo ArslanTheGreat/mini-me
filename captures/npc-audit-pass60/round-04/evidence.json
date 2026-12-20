@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "Player leaving clears queue and watchers",
+  "fault": "A leaving player's queued NPC turns could survive to a later window.",
+  "fix": "PlayerRemoving calls facingTurnClear and disconnects zone hooks.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

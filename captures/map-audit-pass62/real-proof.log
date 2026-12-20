@@ -1,0 +1,79 @@
+PASS62 REAL HEADLESS PROOFS (TEST ONLY, 0 Studio Play frames)
+
+=== TARGET 1 DEATH MID-TRAVEL ===
+REAL TravelDoors.luau LOADED: place=86033568702773
+REAL Config.Warp LOADED: cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x000057a37dca8a70 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] HOLLOW LANTERNS built at table: 0x000057a37dca8a10 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 86033568702773: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Dying
+[TravelDoors] attempt 1/5 refused Dying -> HOLLOW LANTERNS (107283362385679): mock refusal
+PENDING PASS CLEARED: 1
+NO STUCK COOLDOWN: 1
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Dying
+[TravelDoors] asked Roblox to move Dying to HOLLOW LANTERNS (107283362385679)
+FIRST TRY AFTER RESPAWN OK: 1
+travelsAfterRespawn=1
+respawnSoundPlays=1
+STALE RETRY SILENT: 1
+staleRetryTravels=0
+staleRetrySounds=0
+mid-travel death cleared pending and cooldown: 1
+PASS62 TRAVELDOORS DEATH PROOF OK: mid-travel death cleared pending pass and cooldown, first press after respawn works, old retry silent
+
+=== TARGET 2 REFUSAL AND RETRY ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+REAL Config.Warp LOADED: cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x0000581304bf8db0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x0000581304bf8d50 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Retry
+[TravelDoors] attempt 1/5 refused Retry -> LOST MERIDIAN (86033568702773): mock refusal
+REFUSED PASS NO SOUND: 1
+refusedSoundPlays=0
+[TravelDoors] asked Roblox to move Retry to LOST MERIDIAN (86033568702773)
+IMMEDIATE RETRY ACCEPTED: 1
+RETRY SOUND ONCE: 1
+retrySoundPlays=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Flooded
+[TravelDoors] asked Roblox to move Flooded to LOST MERIDIAN (86033568702773)
+[TravelDoors] TeleportInitFailed on the server: Flooded result=TeleportResult.Flooded placeId=102583151469622 message=flooded
+FLOODED WAIT CLAMPED: 1
+floodWait=8
+cooldown=8
+maxLock=8
+LOCK NOT LONGER THAN 8: 1
+[TravelDoors] asked Roblox to move Flooded to LOST MERIDIAN (86033568702773)
+FLOOD RETRY ACCEPTED: 1
+floodRetrySoundPlays=1
+PASS62 TRAVELDOORS REFUSAL PROOF OK: refusal silent, immediate retry accepted with one cue, Flooded wait capped at 8 s cooldown
+
+=== TARGET 3 ZONE BED TRAVEL ===
+OLD BED STOPPED BEFORE TRAVEL: 1
+activeBedsAtTravel=0
+oldBedStops=3
+REFUSED RESTORE ONCE: 1
+refusedRestorePlays=1
+refusedRestoreActiveBeds=3
+NEW PLACE BED ONCE: 1
+newBedPlays=1
+folders=1
+PASS62 ZONE BED TRAVEL PROOF OK: old bed stopped before travel, refused restores once, new place starts its own bed once
+
+=== TARGET 4 FIVE RETURN TRIPS ===
+TRIPS=5
+LEGS=10
+TRIPS_OLD_STOPPED=5
+TRIPS_OLD_STOPPED_BEFORE_TELEPORT=5
+TRIPS_NEW_ONCE=5
+LEAKED SOUNDS: 0
+EXTRA FOLDERS: 0
+ONE CLEAN BED IN STANDING PLACE: 1
+leakedSounds=0
+activeBedsAtEnd=1
+folders=1
+bedsInFolder=1
+extraFolders=0
+PASS62 FIVE RETURN TRIPS PROOF OK: five return trips, old bed stopped before every teleport, no leaked sounds, no extra folders, one clean bed in the standing place

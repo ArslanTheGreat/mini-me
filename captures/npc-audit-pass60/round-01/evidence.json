@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "People queue helper set and map parity",
+  "fault": "The facing queue had no dense cleanup, single entry removal, clear or global prune helper.",
+  "fix": "Added compact, remove, clear and prune helpers; BETA and map copies equal.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

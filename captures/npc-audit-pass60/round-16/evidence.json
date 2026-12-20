@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "Prompt route sanitizes talk lines",
+  "fault": "The prompt trigger route used raw linesFor or DEFAULT without placeholder filtering.",
+  "fix": "Prompt-trigger route calls sanitizeTalkLines after the empty default fallback.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

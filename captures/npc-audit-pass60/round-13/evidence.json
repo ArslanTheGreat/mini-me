@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Radius function signature and old margin pin",
+  "fault": "The hysteresis change must keep the pass 58 promptInRange signature and margin pin.",
+  "fix": "Old promptInRange signature, distance and margin line are kept with pass 60 edge marker.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "Cooldown expiry out of range never holds prompt",
+  "fault": "The cooldown end path must drop out-of-range intent instead of firing late.",
+  "fix": "Clear path precedes hold path; pending drop check present.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

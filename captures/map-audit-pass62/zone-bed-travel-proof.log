@@ -1,0 +1,10 @@
+OLD BED STOPPED BEFORE TRAVEL: 1
+activeBedsAtTravel=0
+oldBedStops=3
+REFUSED RESTORE ONCE: 1
+refusedRestorePlays=1
+refusedRestoreActiveBeds=3
+NEW PLACE BED ONCE: 1
+newBedPlays=1
+folders=1
+PASS62 ZONE BED TRAVEL PROOF OK: old bed stopped before travel, refused restores once, new place starts its own bed once

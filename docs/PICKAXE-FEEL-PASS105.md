@@ -115,3 +115,10 @@ Fix commit `970a3d6a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Fallback three swings: down, left, right, clean visual.
 3. Wood vs uranium: wood higher pitch and smaller arc, uranium lower pitch and bigger arc; every neighbour differs.
 4. Ready prints: `[Carry] feel pass 105 ready:` and `[Juice] feel pass 105 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+
+## Fresh origin merge (2026-12-19 18:51 CST (Saturday))
+
+Fetched `origin/main` `5992d7917` (14 commits ahead of base `0596b8e77`) and merged keeping both sides of every conflict: `BOARD-BUFFY.md`, `docs/BUCK-HANDOFF.md`, `docs/CURRENT-STATE.md`, `docs/WHERE-WE-ARE.md` keep both BUCK sections, `projects/hidden-gems/progress.json` keeps both check entries, `docs/PROOF-LEDGER.md` and `plans/QUEUE-REPO.md` auto-merged both sides, and `README.md` count mirror was rewritten by `maintain.py`.
+
+Merged checks: pass 105 `Ran 20 tests in 0.058s OK`; focused pickaxe `Ran 2421 tests in 3.291s FAILED (failures=195, errors=56, skipped=227)` (same baseline, 0 new); pass 95-98 `Ran 80 tests in 0.211s FAILED (failures=20)` all outside-lane PhysicalMining parity; parser `Ran 3 tests in 0.001s OK (skipped=3)`; ledger `TEST ONLY: 7042 rows`; queue OK. Merged count mirror `10615` tests. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.

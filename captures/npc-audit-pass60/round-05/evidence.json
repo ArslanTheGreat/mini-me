@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "Zone change drops queued turns",
+  "fault": "A player changing cave area or zone could keep queued turns from the old zone.",
+  "fix": "HG_CaveArea and HG_Zone attribute changes call facingTurnClear; PlayerAdded watches.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,16 @@
+{
+  "round": 10,
+  "test": "test_map_pass62_round10",
+  "area": "TravelDoors retry source keeps 1 s retry and 8 s flood cap",
+  "commit": "1c3100dc6",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass62/traveldoors-death-proof.log",
+    "captures/map-audit-pass62/traveldoors-refusal-proof.log",
+    "captures/map-audit-pass62/zone-bed-travel-proof.log",
+    "captures/map-audit-pass62/zone-five-trips-proof.log"
+  ]
+}

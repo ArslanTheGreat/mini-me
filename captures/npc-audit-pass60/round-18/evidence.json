@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Abyss region NPC talk line data audit",
+  "fault": "Every Abyss region NPC needs authored non-empty lines; report missing only.",
+  "fix": "8 Abyss NPCs each have 4 usable authored lines; data report only.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

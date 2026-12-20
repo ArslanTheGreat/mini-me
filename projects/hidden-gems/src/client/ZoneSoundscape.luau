@@ -64,6 +64,7 @@ local started = false
 local activeZone: string? = nil
 local mixLevel = -1
 local respawnHold = false
+local travelMuted = false
 local connections = {}
 local heartbeat = nil
 local heartbeatAccum = 0
@@ -264,8 +265,22 @@ local function start_zone(zone)
 	end
 end
 
+local function stop_all_beds()
+	for _, sound in pairs(beds) do
+		if sound then
+			sound.Volume = 0
+			if sound.IsPlaying then
+				sound:Stop()
+			end
+		end
+	end
+end
+
 local function refresh(): ()
 	if respawnHold then
+		return
+	end
+	if travelMuted then
 		return
 	end
 	local cinder = player:GetAttribute("Zone") == "cinder"
@@ -328,6 +343,25 @@ local function refresh(): ()
 	end
 end
 
+-- Pass 62: travel starts in TravelDoors (BETA_TravelState trying or asked). Stop every old
+-- zone bed at once so no loop can carry into the new place. If the pass is refused and the
+-- player stays, refresh starts the standing zone bed once. A new place starts its own bed once.
+local function on_travel_state()
+	local state = player:GetAttribute("BETA_TravelState")
+	local traveling = state == "trying" or state == "asked"
+	if traveling then
+		if not travelMuted then
+			travelMuted = true
+			activeZone = nil
+			mixLevel = -1
+			stop_all_beds()
+		end
+	elseif travelMuted then
+		travelMuted = false
+		refresh()
+	end
+end
+
 function ZoneSoundscape.start()
 	if started then
 		return
@@ -346,6 +380,7 @@ function ZoneSoundscape.start()
 	connect(player:GetAttributeChangedSignal("DepthLevel"), refresh)
 	connect(player:GetAttributeChangedSignal("Submerged"), refresh)
 	connect(player:GetAttributeChangedSignal("AbyssZone"), refresh)
+	connect(player:GetAttributeChangedSignal("BETA_TravelState"), on_travel_state)
 	connect(player.CharacterRemoving, function()
 		respawnHold = true
 	end)
@@ -372,6 +407,10 @@ function ZoneSoundscape.stop()
 	if activeZone then
 		stop_zone(activeZone)
 	end
+	if travelMuted then
+		travelMuted = false
+	end
+	stop_all_beds()
 	activeZone = nil
 	mixLevel = -1
 	respawnHold = false
