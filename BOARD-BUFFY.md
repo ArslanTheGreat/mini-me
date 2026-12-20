@@ -4,6 +4,11 @@
 
 Fix/tests 02d9ed294 on base b2ab1200c; fresh origin b09f7a88c merged keeping both sides in 926499816. Quote: Target 1 ZONE_SNAP_DISTANCE 48 clears trail and keeps one card per slot; Target 2 RIDE_FOLLOW_RATE 18 and RIDE_CLEARANCE 4.2 keeps card beside rider; Target 3 NPC_CLEARANCE 4.5 avoids prompt and walk path; Target 4 hide + single-card cleanup leaves no ghost and B hide works.
 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 18:35 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 104 closed (TEST ONLY)**
+
+Pass 104: in-hand grip numbers reported for all eight tiers, exact shards/exp prices, X-long/Y-long stowed grip proof, missing-tier fallback once; 20 fail-first then 20 OK; focused 2401 tests 195 failures 56 errors skipped 227; ledger/queue clean; count 10475; proof captures/pickaxe-feel-pass104/.
 
 ### [2026-12-19 18:33] FROM: BUCK
 
