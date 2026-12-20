@@ -33,7 +33,7 @@ class Pass91Round20(unittest.TestCase):
         self.assertNotIn("R15", cc)
         self.assertEqual(len(JUICE.read_bytes()), 39766)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "01b6d2cc65608536")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "74f1da1608191553")
         self.assertIn('PickaxeCarry.FEEL_PASS_91 = 91', cc)
         self.assertIn('local FEEL_PASS_91 = 91', c)
         self.assertIn('[Carry] feel pass 91 ready:', raw(CARRY))

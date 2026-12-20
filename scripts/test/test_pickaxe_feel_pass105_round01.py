@@ -64,8 +64,8 @@ class PickaxeFeelPass105Round01Test(unittest.TestCase):
         self.assertNotIn("R15", c)
         for path in (MINELIFE, PICKAXE, TOOLS, SAVE, JUICE, LADDER, TIERS, CLIP, BETA/"shared/PickaxeSwing.luau"):
             self.assertNotIn("FEEL_PASS_105", txt(path))
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "01b6d2cc65608536")
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "20bfa2e6f01f9f45")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "74f1da1608191553")
+        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "ea83e5f798bbdb01")
         parity(self)
 if __name__ == "__main__":
     unittest.main()

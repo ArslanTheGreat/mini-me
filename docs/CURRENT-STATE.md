@@ -1,3 +1,20 @@
+## 2026-12-19 19:06 CST (Saturday) - pickaxe feel pass 106 closed (TEST ONLY)
+
+- Pass 106 fix `920d671e7`: fair curve report for Arslan with price-matched break speed (+128.57% to +160.00%) vs now (+3.27% to +4.13%), three options A speed-only (top break 0.00910 s, below floor/clip), B cut top two prices (9372/9679, top break 1.406 s), C both at floor (gaps 0.700 s, prices 9720/9720, top break 1.400 s); no ladder edit. Gap 0.900 to 0.703 s chain proven, no dropped beat, resets on swap and rejoin. Two ready prints guarded once per session each. Arc weight visual only: radius 2.4 vs 2.0 studs, hit reach 13 studs and damage unchanged. Protected files and ladder untouched. 20 fail-first then 20 OK; focused pickaxe 2441 tests 195 failures 56 errors skipped 227 (2421 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95/96/97/98 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10655; proof captures/pickaxe-feel-pass106/. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 third fresh origin merge `418239bff` in `9316cbaa3` keeping both sides
+
+- NPC audit pass 61 kept with Card Audit Pass 72 and map 63; merged count mirror 10695 (10675 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides
+
+- Map audit pass 63 kept with Card Audit Pass 72; merged count mirror 10675 (10655 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 closed: Great Tree route guard, cross-zone respawn snap, full-party travel arrival, card page clean return, focused 20 OK, card suite 1584 OK (skipped=34), 0 Play frames
+
+- **Pass 72 closed (TEST ONLY), pickaxe 105 and earlier kept intact.** `docs/CARD-AUDIT-PASS72.md`: fresh origin `3074e9cc9` merged in `986adf389`; fix/tests `d01051356`. `GirlCompanions.luau` BETA/map byte-identical: Target 1 route guard; Target 2 cross-zone respawn snap; Target 3 full-party travel hooks; Target 4 direct Collection page overlay guard and `lastOverlay` trail clear.
+- **Checks:** fail-first `Ran 20 tests FAILED (failures=20)`; focused pass 72 `Ran 20 tests OK`; card suite `Ran 1584 tests OK (skipped=34)`; real proof captured; count mirror 10655 (origin 10635 + 20 pass 72 tests); 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only; owed Android phone / TahaLaptop Studio Play check; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; Save, HUD, protected pickaxe files, card art, Gemkin data, movement and mine untouched.
+
 ## Update 2026-12-19 18:59 CST (Saturday) (BUCK) - NPC audit pass 61 closed: prompt edge movement state, ride snapshot guard, same-NPC reopen guard and speaker range close, focused 20 OK, all NPC 1232 OK (skipped=172), 0 Play frames
 
 - **Pass 61 closed (TEST ONLY), pass 60 kept intact.** `docs/NPC-AUDIT-PASS61.md`: base 5992d7917 after fresh origin check (no-op merge); fix/tests 0d33e49be. TalkBox live prompt edge stores base 10 radius, one open through 10.75 band, one clear past 10.75, no flicker or double open; ride snapshot captures HG_Ride, HG_RideSpeed, HG_RideBlocked and HG_Gliding on open and close and restores only changed values. NpcTalk ignores a leftover same-press event after second-press close for 0.35s while manual X close allows instant reopen; one Heartbeat range watcher refreshes walker hold within 10 studs and closes clean past 10.75 with empty client close.

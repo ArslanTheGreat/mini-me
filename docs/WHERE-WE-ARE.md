@@ -1,3 +1,20 @@
+## 2026-12-19 19:06 CST (Saturday) - pickaxe feel pass 106 closed (TEST ONLY)
+
+- Pass 106 fix `920d671e7`: fair curve numbers for Arslan: price match needs +128.57% to +160.00% break speed and gaps 0.00455-0.33615 s vs current +3.27% to +4.13% and gaps 0.874-0.703 s; top 16-hit seam 3 uranium swings current break 1.406 s, option A 0.00910 s (below floor/clip), B prices 9372/9679 top break 1.406 s, C top gaps 0.700 s prices 9720/9720 top break 1.400 s; no ladder edit. Gap chain 0.900 to 0.703 s proven with no dropped beat and reset on swap and rejoin. Carry and Juice ready prints guarded once per session. Arc weight visual only: radius 2.4 vs 2.0 studs, hit reach 13 studs and damage stat-driven unchanged. Protected files and ladder untouched. Fail-first 20 then 20 OK; focused pickaxe 2441 tests 195 failures 56 errors skipped 227 (2421 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10655; proof captures/pickaxe-feel-pass106/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check and Arslan curve decision.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 third fresh origin merge `418239bff` in `9316cbaa3` keeping both sides: count mirror 10695
+
+- NPC audit pass 61 kept alongside pass 72 and map 63; merged count mirror 10695 (10675 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 second fresh origin merge `1d6ef91de` in `cf42522b0` keeping both sides: count mirror 10675
+
+- Map audit pass 63 kept alongside pass 72; merged count mirror 10675 (10655 origin base + 20 pass 72); card suite 1584 OK (skipped=34); proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 72 closed (TEST ONLY): focused 20 OK, card suite 1584 OK (skipped=34), count mirror 10655
+
+- Card audit pass 72 with fresh origin `3074e9cc9` merged keeping both sides in `986adf389` at fix/tests `d01051356`: Great Tree route guard keeps three cards on route and spaced; cross-zone respawn snaps all once each with no walk back; full party travel door arrives same slots once each; card page Collection hides world cards and clears trail for clean return. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1584 OK (skipped=34), real proof OK, count mirror 10655 (origin 10635 + 20 pass 72 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 72 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 18:59 CST (Saturday) (BUCK) - NPC audit pass 61 closed (TEST ONLY): prompt edge movement state, ride snapshot guard, same-NPC reopen guard and speaker range close; focused 20 OK, all NPC 1232 OK (skipped=172), count mirror 10615 before origin merge
 
 NPC audit pass 61 landed on 5992d7917 with fix/tests 0d33e49be; doc `docs/NPC-AUDIT-PASS61.md`, proof `captures/npc-audit-pass61/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
