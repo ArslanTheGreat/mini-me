@@ -1,0 +1,14 @@
+{
+  "round": 12,
+  "test": "test_map_pass67_round12",
+  "area": "Target 3 failed line clears on new pass and next wait works",
+  "commit": "a71626eb0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass67/real-proof.log",
+    "captures/map-audit-pass67/fail-first.log"
+  ]
+}

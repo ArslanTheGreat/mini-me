@@ -1,0 +1,14 @@
+{
+  "round": 8,
+  "test": "test_map_pass67_round08",
+  "area": "Target 2 one wait task for A B A",
+  "commit": "a71626eb0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass67/real-proof.log",
+    "captures/map-audit-pass67/fail-first.log"
+  ]
+}
