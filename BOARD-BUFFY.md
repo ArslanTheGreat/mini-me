@@ -1,9 +1,22 @@
+### [2026-12-19 18:08] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main 55971c75a with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 4c2627b2c with origin main 55971c75a; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10374.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 18:04] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main a287ce4c9 with other lanes keeping both sides, TEST ONLY**
 
 Merged pass 57 origin merge 1655e86c4 with origin main a287ce4c9; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10354.
 Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+### [2026-12-19 18:05] FROM: BUCK
+
+**claim holds: card audit pass 67 closed, 1.5 margin walk flips once, named tap takes prompt girl both sides, full party phone swap clean, disconnect saves find, 20 rounds OK, card suite 1483 OK (skipped=34), count mirror 10354, 0 Play frames**
+
+Target 1 already correct 101-step walk flips once and stays with no tiny-step flicker; Target 2 takeFind takes the named girl even on stale prompt race; Target 3 already correct full party phone swap no duplicate or ghost; Target 4 PlayerRemoving persists before clear so rejoin keeps met, party and save with no double pay.
+Fresh origin a287ce4c9 checked before start and push; proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
 
 ### [2026-12-19 18:00] FROM: BUCK
 

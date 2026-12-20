@@ -12,7 +12,7 @@ class T(unittest.TestCase):
         take = take_src(server)
         meet = meet_src(server)
         self.assertIn("if not g or s.met[girlId] == true then", take)
-        self.assertIn("return false", take[:take.index("if player:GetAttribute")])
+        self.assertIn("return false", take[:take.index("local ch = player.Character")])
         self.assertIn("if s.met[girlId] == true then", meet)
         self.assertNotIn("awardFirstFind", take)
         self.assertEqual(meet.count("awardFirstFind(player, g)"), 1)

@@ -6987,3 +6987,28 @@ Card audit pass 42 | 20 | Server Studio hook pcall: hook wrapper pcalls each Bin
 
 - Card audit pass 66 started on main `12aa81c6b` with fix/tests `d14ffafc1`; fresh origin/main `b9daf3ba8` (pickaxe 102, map 59, NPC 57) merged keeping both sides in `b3ed158fd`; 20 fresh fail-first TEST ONLY rounds in GirlCards plus tests; focused 20 OK, card suite 1463 OK (skipped=34), real proof OK, final count mirror 10334 (origin 10314 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass66/, doc docs/CARD-AUDIT-PASS66.md.
 - Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS66.md plus earlier pass items; owner confirm pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero; overlap spacing report 94 pairs under 28 studs awaits owner decision only; all 43 art files still missing; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 against server 14 (server 14 is right) notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.
+| Card audit pass 67 | 01 | Pass 67 round 01: Target 1 slow walk one flip. Fix: Pass 67 target 1 slow walk one flip check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 02 | Pass 67 round 02: Target 1 tiny step no flip. Fix: Pass 67 target 1 tiny step no flip check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 03 | Pass 67 round 03: Target 1 source margin correct. Fix: Pass 67 target 1 source margin correct check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 04 | Pass 67 round 04: Target 2 named anwe side. Fix: Pass 67 target 2 named anwe side check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 05 | Pass 67 round 05: Target 2 named coby side. Fix: Pass 67 target 2 named coby side check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 06 | Pass 67 round 06: Target 2 stale prompt take. Fix: Pass 67 target 2 stale prompt take check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 07 | Pass 67 round 07: Target 2 taken response named only. Fix: Pass 67 target 2 taken response named only check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 08 | Pass 67 round 08: Target 3 full party swap unique. Fix: Pass 67 target 3 full party swap unique check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 09 | Pass 67 round 09: Target 3 party swap source consistency. Fix: Pass 67 target 3 party swap source consistency check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 10 | Pass 67 round 10: Target 3 report already correct. Fix: Pass 67 target 3 report already correct check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 11 | Pass 67 round 11: Target 4 disconnect persist before clear. Fix: Pass 67 target 4 disconnect persist before clear check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 12 | Pass 67 round 12: Target 4 disconnect rejoin no double pay. Fix: Pass 67 target 4 disconnect rejoin no double pay check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 13 | Pass 67 round 13: Target 4 rejoin saved state guards. Fix: Pass 67 target 4 rejoin saved state guards check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 14 | Pass 67 round 14: Target 4 take save order. Fix: Pass 67 target 4 take save order check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 15 | Pass 67 round 15: Pass 67 report sections notes. Fix: Pass 67 pass 67 report sections notes check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 16 | Pass 67 round 16: Target 1 report anwe coby walk. Fix: Pass 67 target 1 report anwe coby walk check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 17 | Pass 67 round 17: Target 2 report both sides. Fix: Pass 67 target 2 report both sides check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 18 | Pass 67 round 18: Pass 67 mirrors style. Fix: Pass 67 pass 67 mirrors style check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 19 | Pass 67 round 19: Pass 67 source chain. Fix: Pass 67 pass 67 source chain check. TEST ONLY. | a0d4717ad | TEST ONLY |
+| Card audit pass 67 | 20 | Pass 67 round 20: Pass 67 exact report counts. Fix: Pass 67 pass 67 exact report counts check. TEST ONLY. | a0d4717ad | TEST ONLY |
+
+## 2026-12-19 CST - Card audit pass 67 closed (TEST ONLY)
+
+- Card audit pass 67 started on main `a287ce4c9` with fix/tests `a0d4717ad`; fresh origin/main `a287ce4c9` checked before start and before push with no newer origin commit at fetch; 20 fresh fail-first TEST ONLY rounds in GirlCards plus tests; focused 20 OK, card suite 1483 OK (skipped=34), real proof OK, final count mirror 10354 (origin 10334 + 20), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass67/, doc docs/CARD-AUDIT-PASS67.md.
+- Owed: one real Android phone / TahaLaptop Studio Play check in docs/CARD-AUDIT-PASS67.md plus earlier pass items; owner confirm pass 59 first-find 25 Shards + 3 Glimmer once and repeat zero; pass 66 overlap spacing report awaits owner decision only; all 43 art files still missing; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD 16 against server 14 (server 14 is right) notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, TalkBox, NpcTalk, GemkinMining, GemkinPools, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and card art rules untouched.
