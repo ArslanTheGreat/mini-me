@@ -83,6 +83,8 @@ def report(pairs=None, quiet: bool = False) -> bool:
     except Exception as exc:  # pragma: no cover - defensive status path
         count_line = f"COUNT MIRROR FAIL: {exc}"
     say(count_line)
+    say("ART CONTRACT: docs/CARD-ART-CONTRACT.md - check dropped art with: "
+        "python3 scripts/test/card_art_check.py <folder>")
 
     for i, item in enumerate(OPEN_OWNER_ITEMS, 1):
         say(f"OPEN OWNER ITEM {i}: {item}")

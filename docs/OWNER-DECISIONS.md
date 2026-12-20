@@ -1,0 +1,168 @@
+# Owner decisions - Pass 111 (TEST ONLY)
+
+One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
+
+## One screen summary
+
+- Total decisions: **16**.
+- Plain fault fixes: **12** (GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, ART, TOAST, GEMKIN, SAVE, TALK).
+- Taste choices: **4** (CURVE, SPACING, AWARD, SHAPE).
+- **Block work now (12):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN.
+- **Can wait (4):** ART, SPACING, AWARD, SHAPE.
+- Fast path if you agree with every recommendation:
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A`.
+- This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+
+## 1. CURVE - Pickaxe tier curve (Taste, block now)
+
+- **Question:** Should tier prices and swing speed stay as they are, or should the curve be made fair now?
+- **Options:** A = speed only, raise swing speed to match price. B = price only, cut the top two tier prices to match current speed. C = both at the protected floor, top two gaps to 0.700 s and top two prices cut to match.
+- **Real numbers:** Gaps now run 0.900 s wood to 0.703 s uranium. Top seam: 16 hits, 3 swings with uranium, breaking hit at 1.406 s, next slot at 2.109 s. A needs gaps 0.33615 s down to 0.00455 s and a top break at 0.00910 s, below the 0.70 s floor and 0.6667 s clip. B cuts obsidian 21000 to 9372 (-55.37%) and uranium 48000 to 9679 (-79.84%), top break stays 1.406 s. C sets obsidian and uranium gaps to 0.700 s and both prices to 9720, top break 1.400 s (only 0.006 s faster).
+- **If we do nothing:** Prices keep rising 2.29x-2.60x per step while break speed rises only 1.03x-1.04x. The top two tiers stay expensive for a very small speed gain. Nothing breaks. No ladder value is changed in this pass.
+- **Recommendation:** **B**. It fixes the price-to-speed mismatch with no ladder floor, clip or animation change. A is not legal under the current protected floor and clip. C buys only 0.006 s for a large price cut.
+
+## 2. GRIP - In-hand grip in protected Pickaxe.luau (Plain fault fix, block now)
+
+- **Question:** Should the in-hand pickaxe grip use the 3.3-stud handle axis instead of the short side of the mesh?
+- **Options:** Fix protected Pickaxe.luau to use the longest axis Y. Or leave it and keep the pickaxe turning crosswise in the hand.
+- **Real numbers:** All five owned meshes are Y-long at 3.30000 studs. Protected grip uses size.X and gives C1.X 0.09630 to 0.09928 studs for all eight tiers. Correct longest-axis C1 is 1.26489 studs (0.3833 of the handle, 0.38511 studs from the butt, 11.67%). Error is 1.16561 to 1.16859 studs; the hand sits 0.02932 to 0.03023 studs inside the shaft side face.
+- **If we do nothing:** The pickaxe turns crosswise in the hand on every tier. Stowed carry already uses the correct longest axis, so hand and shoulder do not match.
+- **Recommendation:** **Fix it** in protected Pickaxe.luau: use C1 (0, 1.26489, 0) on the Y axis for Y-long meshes. This is a plain fault, not taste.
+
+## 3. PRINTS - [Mining] and [Swing] fight prints in Output (Plain fault fix, block now)
+
+- **Question:** Should protected per-swing Output prints stay during a fight?
+- **Options:** Keep them. Remove them. Or put them behind a debug switch that is off by default.
+- **Real numbers:** Protected PhysicalMining prints `[Mining] ... swing ...` and `[Mining] hit point ...` on every landed swing. Protected MineLifeClient prints `[Swing] ...` lines, including `[Swing] click ignored` during cooldown. Lane Juice is already quiet except ready lines and genuine faults.
+- **If we do nothing:** Output fills with per-swing lines in every fight. Players and testers cannot read real faults easily. Performance is not affected.
+- **Recommendation:** **Quiet by default** in protected PhysicalMining and MineLifeClient. Keep genuine warning and error lines. Put developer traces behind an off-by-default debug switch.
+
+## 4. BUILD - Pickaxe.build missing-mesh print (Plain fault fix, block now)
+
+- **Question:** Should the protected missing-mesh line print on every build or once per tier per session?
+- **Options:** Keep per-build print. Dedupe to once per tier per session. Remove it.
+- **Real numbers:** Protected Pickaxe.build falls back to two visible Parts (shaft 3.30 x 0.18 x 0.18, head 2.20) and prints `[Pick] <tier>: no mesh in ReplicatedStorage.ToolMeshes.<template>, part fallback stands in ...` on every build. Lane Carry already reports missing tier once per tier per session, 8 lines total for all five meshes missing.
+- **If we do nothing:** A rebuild or swap to a missing tier repeats the protected line. It is noise only; the visible fallback works and there is no error.
+- **Recommendation:** **Dedupe to once per tier per session** in protected Pickaxe.build, matching the lane report. Keep the line because it names the missing folder.
+
+## 5. MINE-HIT - One hit per click in protected MineLifeClient (Plain fault fix, block now)
+
+- **Question:** Should one mouse click make exactly one swing and one hit?
+- **Options:** Keep held-press repeat. Make one click one swing and stop the loop after one. Keep hold-to-repeat only as a separate deliberate option.
+- **Real numbers:** In protected MineLifeClient, mouse Begin calls `beginPress(input, false)`, which starts `held` and `startPatternLoop()`. A held mouse press keeps the pattern loop running after recovery and server confirmation. The lane rule and handoff already say one hit per click. Touch and keyboard are not the problem; mouse hold is.
+- **If we do nothing:** Holding the mouse button gives repeated swings (machine-gun), against the one hit per click rule.
+- **Recommendation:** **One click, one swing.** Stop the mouse pattern loop after one swing and send one hit. Keep waiting for cooldown only if you later ask for a separate hold mode.
+
+## 6. MINE-DRAG - Mouse drag cancel in protected MineLifeClient (Plain fault fix, block now)
+
+- **Question:** Should a mouse drag cancel a swing the same way a touch drag does?
+- **Options:** Fix `finishPress` so the drag slop applies to mouse too. Or leave mouse drag uncancelled.
+- **Real numbers:** `finishPress` applies the `TOUCH_TAP_SLOP` (18 px) drag cancel only when `press.touch` is true. A mouse drag never cancels the press in protected MineLifeClient. Lane Juice already stops drag arcs and drag hit juice.
+- **If we do nothing:** A player who drags the mouse to look around can still fire a swing on release.
+- **Recommendation:** **Fix it** in protected MineLifeClient: apply the same 18 px straight-line slop to mouse press and touch. One rule for both inputs.
+
+## 7. MINE-RESET - Pattern reset listener in protected MineLifeClient (Plain fault fix, block now)
+
+- **Question:** Should an in-place tier swap reset the three-swing pattern to stage 1?
+- **Options:** Add a `HG_PickSwingReset` listener in protected MineLifeClient that calls `patternReset` and publishes idle stage 0. Or leave it and rely on Equipped and respawn resets only.
+- **Real numbers:** The three-swing pattern down, left, right lives in protected MineLifeClient. It resets on Tool.Equipped, Tool.Unequipped, CharacterAdded, death and a 1.0 s pause. It has no listener on `HG_PickSwingReset`. An in-place tier swap that does not re-equip can leave `pattern.nextStage` at left or right.
+- **If we do nothing:** After a tier swap the next click can start at stage 2 or 3 instead of straight down, until a pause, re-equip, death or respawn.
+- **Recommendation:** **Add the listener** in protected MineLifeClient: `HG_PickSwingReset` calls `PickaxeClip.patternReset(pattern)` and `publishPattern(0, "idle", false)`.
+
+## 8. SYNC - Pass 98 Part A map sync of 37 differing copies (Plain fault fix, block now)
+
+- **Question:** Should the 37 differing BETA and map copies be synced, and old test pins refreshed?
+- **Options:** Sync map copies from BETA in one dedicated map-sync pass and refresh old pins. Or leave the map behind and keep report-only.
+- **Real numbers:** Pass 98 Part A lists 37 files whose BETA and map copies differ. 17 were introduced by origin commits `cd93ddcee`, `8f0f137a2` and `439ef1ae3`; 20 already differed before that range. A working example is PickaxeSwing RENDER_PRIORITY moved from Character +10 to +16; PickaxeLadder and PickaxeTiers changed the second currency key from `glimmer` to `exp`; Config values such as qualityShardRate and corePay changed. Parity tests fail on the affected pairs, and old price/glimmer and movement pins fail.
+- **If we do nothing:** The map keeps running older code than BETA for 37 files. Parity and old-pin tests stay red, so a real regression can hide in the noise.
+- **Recommendation:** **Sync** all 37 map copies from BETA in one dedicated pass, then refresh only the old pins broken by those origin commits. Keep the 3 protected Pickaxe mismatches from pass 110 inside the same sync approval. Do not hand-edit values.
+
+## 9. ART - 43 missing card art files (Plain fault fix, can wait)
+
+- **Question:** Should the artist deliver the 43 missing girl portraits?
+- **Options:** Artist delivers 43 JPEGs using `docs/CARD-ART-CONTRACT.md` and the checker. Or keep the drawn fallback portraits only.
+- **Real numbers:** All 43 `assets/card-art/<id>.jpg` files are missing; the folder holds only its README. Contract: JPEG `.jpg`, exact 132 x 200 px, 33:50 (0.66), 512 KB max, one file per girl id, face and shoulders in the top half. Check a drop folder with `python3 scripts/test/card_art_check.py <folder>`; it prints OK or the exact fault and ends `CARD ART CHECK: OK - 43/43 files ready`. The drawn fallback already works on every card with no blank window and no error.
+- **If we do nothing:** Every card shows the drawn fallback. The game works, but no girl has painted art.
+- **Recommendation:** **Yes, artist delivers 43 files** with the contract and checker. No code change is needed. This can wait because the fallback holds today.
+
+## 10. SPACING - Find spacing at 28 studs (Taste, can wait)
+
+- **Question:** Should the find spots be spread out to a minimum of 28 studs?
+- **Options:** Keep current placement. Move the 59 overlapping pairs under 14 studs. Move all 94 pairs under 28 studs. 
+- **Real numbers:** There are 29 non-mine find spots. 59 pairs sit under 14 studs (the meet radius) and overlap; 35 more pairs sit between 14 and 28 studs. Moving to a 28-stud minimum (twice the 14-stud meet radius) needs 94 pair moves. Closest pair is anwe and coby at 5.00 studs. Pass 66 already fixes prompt refresh on the same tap and stops prompt flicker with a 1.5-stud switch margin.
+- **If we do nothing:** Two girls can stand in one prompt zone, but only one prompt shows at a time and the second appears on the same tap. The player can still meet both.
+- **Recommendation:** **Wait.** Keep current placement while the prompt logic handles close pairs. If a placement pass opens, move all 94 pairs to at least 28 studs in one map pass, not only the 59 overlaps.
+
+## 11. TOAST - HUD find toast 16 against server meet radius 14 (Plain fault fix, block now)
+
+- **Question:** Should the HUD find toast say 14 studs to match the server, or should the server change to 16?
+- **Options:** Keep server 14 as authoritative and align the read-only HUD toast to 14. Or raise the server meet radius to 16.
+- **Real numbers:** Server `MEET_RADIUS` and `FIND_RADIUS` are 14 studs. The read-only HUD find toast currently says 16 studs, a 2-stud mismatch. Every card pass from 58 to 75 records that server 14 is right. Boofy HUD files are untouched.
+- **If we do nothing:** The HUD promises 16 studs but a girl only meets at 14. A player can stand at 15 studs, see the toast range, and get no prompt.
+- **Recommendation:** **Keep server 14 and change the HUD toast to 14.** This is a small HUD edit and needs Boofy/owner approval because HUD files are read-only in the card lane.
+
+## 12. GEMKIN - Eight girls and Gemkin ore rows (Plain fault fix, block now)
+
+- **Question:** Should all 43 girls also appear in the open ore pool rows, and should the extra ore ids be cleaned up?
+- **Options:** Leave find-only and keep the mismatched ore rows. Add one pool row per missing girl and clean the extra ore ids. Add the 8 pool rows only.
+- **Real numbers:** 8 roster girls have no open GemkinPools row: brannoc, corin, ines, odile, orla, rook, sable, tamsin. All 8 are obtainable today from built find spots: brannoc and orla on the Great Tree route, corin and rook at the mine mouth cave, ines, odile, sable and tamsin in the deep mine zone. GemkinMining has 7 extra ids not in Roster: halo, isolde, nellmoon, oren, roselle, sakura, vireo. GemkinPools has 3 extra map girls not in Roster: nessagill, orieltallow, tamwick.
+- **If we do nothing:** All 43 girls can still be met at their find spots, but the 8 cannot drop from open ore pools. The 10 extra ore ids stay unused and can confuse future data work.
+- **Recommendation:** **Clean it in one Gemkin data pass:** add one pool row `girls` entry per missing girl (for example sable on a floor 2 Deep row), and remove or align the 7 + 3 extra ids. Gemkin data stays untouched in this pass.
+
+## 13. SAVE - Save.hydrate non-table cards (Plain fault fix, block now)
+
+- **Question:** Should Save.hydrate accept a bad non-table `cards` value and let the card save migration repair it?
+- **Options:** Make Save.hydrate treat a non-table `cards` value as an empty table and run the GirlCards migration. Or leave the hard reject.
+- **Real numbers:** Save.hydrate rejects a non-table `cards` value before `GirlCards.saved` can migrate it. This is a protected Save.luau fault reported since card pass 59. A player with a corrupted or old-shaped `cards` field loses the card migration path.
+- **If we do nothing:** A malformed `cards` value blocks the female card save repair and may lose met girls or party state on load.
+- **Recommendation:** **Fix Save.hydrate** to use an empty table for non-table `cards` and let the existing migration run. Plain fault fix in protected Save.luau.
+
+## 14. TALK - HG_TalkOpen has no writer (Plain fault fix, block now)
+
+- **Question:** Should something write `HG_TalkOpen` when a talk box opens and closes?
+- **Options:** Add the writer in the talk box/server path. Or remove the unused read from GirlCompanions.
+- **Real numbers:** GirlCompanions reads `HG_TalkOpen`, but no writer exists in the repo. Reported since card pass 59. The read is meant to hide or hold companion cards while a talk box is open; with no writer it never becomes true.
+- **If we do nothing:** Companion cards do not know a talk box is open, so they can overlap the talk UI. No crash.
+- **Recommendation:** **Add the writer** in the protected owner/NPC path: set `HG_TalkOpen` true on talk open and false on talk close, and clear it on player leave. Keep GirlCompanions read unchanged.
+
+## 15. AWARD - First-find award 25 Shards + 3 second currency (Taste, can wait)
+
+- **Question:** Are 25 Shards plus 3 of the second currency right for a first find, paid once, and zero on repeat?
+- **Options:** Keep 25 Shards + 3 once and 0 on repeat. Change the amounts or pay a repeat amount.
+- **Real numbers:** Pass 59 awards 25 Shards and 3 of the second currency on the first meet only; repeat meet returns early and pays zero. The second currency was written as Glimmer in pass 59 and was renamed to EXP in pass 98 (old Glimmer migrates once to EXP). Awards are per girl, once per save.
+- **If we do nothing:** The live rule stays 25 Shards + 3 EXP once per girl, zero on repeat. It works and is tested.
+- **Recommendation:** **Keep 25 Shards + 3 EXP once, zero on repeat**, and treat the old "Glimmer" word in pass 59 notes as EXP now. Confirm the amounts as taste.
+
+## 16. SHAPE - Eight tier pickaxe meshes share one silhouette (Taste, can wait)
+
+- **Question:** Should all eight tiers keep the same borrowed starter mesh shape, or get their own blade shapes later?
+- **Options:** A = clone `starter` four times in Studio Edit as `steel`, `titanium`, `obsidian`, `void` (all eight then build as mesh; no repo code change). B = point every `borrow` to `starter` in PickaxeLadder (code edit, no visual gain). C = upload five new single-material tier meshes for real per-tier silhouettes.
+- **Real numbers:** All eight tiers currently borrow one of five owned meshes, and all five are copies or versions of the same CC0 starter silhouette. Tier look already differs through tint, trim, flat Slate on obsidian/uranium, glow, pitch and arc. Option A copies the exact mesh id `rbxassetid://135832411190704` with size 0.857 x 0.074 x 0.578. Option C needs new uploads and waits on art.
+- **If we do nothing:** Tiers stay visually distinct by colour, glow and arc, but share the same outline. No error and no gameplay effect.
+- **Recommendation:** **A now** if you want the full set of mesh templates in Edit, and **C only if per-tier shapes are wanted**. Keep shape work separate from the feel lane.
+
+## Where these came from
+
+- Pickaxe curve and shape: `docs/PICKAXE-FEEL-PASS106.md`, `docs/PICKAXE-SHAPE.md`.
+- Grip and build print: `docs/PICKAXE-FEEL-PASS104.md`, pass 105 and 106 notes.
+- Fight prints and MineLifeClient calls: `docs/PICKAXE-FEEL-PASS100.md`, pass 101, pass 102 and pass 107 notes.
+- Pass 98 Part A sync: `docs/PICKAXE-FEEL-PASS98.md` Part A.
+- Card art, Gemkin rows, find spacing, HUD toast, Save and Talk: `docs/CARD-AUDIT-PASS63.md`, pass 64, pass 66, pass 75 and `docs/CARD-ART-CONTRACT.md`.
+- Award: `docs/CARD-AUDIT-PASS59.md` owner note.
+
+## Close-out (2026-12-19 20:08 CST (Saturday))
+
+Close-out commit `e71cf510b`. Docs task only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, ladder, card art or Gemkin data changed. Boofy HUD files untouched.
+
+### Checks
+- Fail-first before links and board heading existed: `Ran 20 tests in 0.237s FAILED (failures=20)`.
+- After links and heading: `Ran 20 tests in 0.210s OK`.
+- Proof logs: `captures/pickaxe-feel-pass111/logs/fail-first.txt`, `tests.txt`.
+- 20 `pickaxe feel pass 111` TEST ONLY ledger rows.
+- Count mirror: `10915` tests (10895 at base `8070a91c3` + 20 pass 111).
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
+
+### Fresh origin merge
+
+Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related closes) keeping both sides. No decision content changed. Conflicts resolved as union in board, handoff, where-we-are, current-state and progress feed; README and count mirror regenerated to 10915 tests. Pass 111 tests 20 OK after merge; ledger and queue checks clean.
