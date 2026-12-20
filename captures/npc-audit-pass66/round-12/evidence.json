@@ -1,0 +1,12 @@
+{
+  "round": 12,
+  "title": "DeepWell prompt handlers and layout source",
+  "area": "Target 2",
+  "fault": "DeepWell prompt needed touch handlers and viewport layout.",
+  "fix": "Source pins for PromptShown/Hidden, guard, hold begin/end and viewport layout.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

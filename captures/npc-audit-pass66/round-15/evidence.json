@@ -1,0 +1,12 @@
+{
+  "round": 15,
+  "title": "30-second away timer and expire helper source",
+  "area": "Target 4",
+  "fault": "TalkBox had no 30-second expiry for held prompts away from an NPC.",
+  "fix": "Source pins for TALK_PROMPT_AWAY_SECONDS, mark/clear/expire helpers and clear of held records.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

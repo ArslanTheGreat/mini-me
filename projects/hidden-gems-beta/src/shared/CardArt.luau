@@ -105,11 +105,26 @@ CardArt.PENDING = {
 	"odile", "pip", "anwe", "cass", "mira", "dora", "nan", "tobit", "elska", "kit", "bree",
 }
 
+-- Pass 77: optional host check for an installed local drop-in file. Roblox cannot read the project disk,
+-- so live play leaves this nil and keeps the uploaded-id switch above unchanged. A preview or proof host
+-- sets it to a function that checks the path under the project root; a missing file then falls back.
+CardArt.artFileExists = nil
+
 -- true when this girl has a picture to show
 function CardArt.hasPicture(g)
 	-- Pass 63: a missing or invalid art path falls back to the drawn plate before any image is made.
 	if CardArt.artId(g) ~= 0 and CardArt.artAssetPathFor ~= nil and CardArt.artAssetPathFor(g) == "" then
 		return false
+	end
+	if CardArt.artId(g) ~= 0 and type(CardArt.artFileExists) == "function" then
+		local path = CardArt.artAssetPathFor and CardArt.artAssetPathFor(g) or ""
+		if path == "" then
+			return false
+		end
+		local okFile, present = pcall(CardArt.artFileExists, path)
+		if not okFile or not present then
+			return false
+		end
 	end
 	return CardArt.artId(g) ~= 0
 end
@@ -1039,6 +1054,19 @@ CardArt.hideBrokenPicture = hideBrokenPicture
 local function watchPicture(picture)
 	if typeof(picture) ~= "Instance" then
 		return false
+	end
+	-- Pass 77: if a host wired the local drop-in check and the installed file is missing, hide the picture
+	-- before pending so the drawn portrait and full title show, the same fallback as a failed load.
+	local path = nil
+	pcall(function()
+		path = picture:GetAttribute("AssetPath")
+	end)
+	if type(path) == "string" and path ~= "" and type(CardArt.artFileExists) == "function" then
+		local okFile, present = pcall(CardArt.artFileExists, path)
+		if not okFile or not present then
+			hideBrokenPicture(picture)
+			return false
+		end
 	end
 	local okMark = pcall(function()
 		picture:SetAttribute("LoadState", "pending")

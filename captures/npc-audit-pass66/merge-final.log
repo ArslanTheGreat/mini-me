@@ -1,0 +1,17 @@
+Auto-merging BOARD-BUFFY.md
+CONFLICT (content): Merge conflict in BOARD-BUFFY.md
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging docs/BUCK-HANDOFF.md
+CONFLICT (content): Merge conflict in docs/BUCK-HANDOFF.md
+Auto-merging docs/CURRENT-STATE.md
+CONFLICT (content): Merge conflict in docs/CURRENT-STATE.md
+Auto-merging docs/PROOF-LEDGER.md
+CONFLICT (content): Merge conflict in docs/PROOF-LEDGER.md
+Auto-merging docs/WHERE-WE-ARE.md
+CONFLICT (content): Merge conflict in docs/WHERE-WE-ARE.md
+Auto-merging plans/QUEUE-REPO.md
+CONFLICT (content): Merge conflict in plans/QUEUE-REPO.md
+Auto-merging projects/hidden-gems/progress.json
+CONFLICT (content): Merge conflict in projects/hidden-gems/progress.json
+Automatic merge failed; fix conflicts and then commit the result.
