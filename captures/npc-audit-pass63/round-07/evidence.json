@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "Closing one leaves the other correct",
+  "fault": "Hint clear or talk close must not toggle the other widget.",
+  "fix": "Hint clear hides only the banner; TalkBox has no banner visibility or queue writes; attributes stay published.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

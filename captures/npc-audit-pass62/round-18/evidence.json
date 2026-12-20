@@ -1,0 +1,10 @@
+{
+  "round": 18,
+  "title": "Relink closes old then starts talk on new",
+  "fault": "New model must close old talk then get its prompt and dress state.",
+  "fix": "queueRelink defers closeLostSpeakers then NpcTalk.start; old removal close pins stay.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 14,
+  "title": "Pass 62 held key still opens once",
+  "fault": "Re-run pass 62 held-key behaviour after the HUD revert.",
+  "fix": "Model gives 1 open and 0 closes across 120 held frames then one clean release; pass 62 pins stay.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

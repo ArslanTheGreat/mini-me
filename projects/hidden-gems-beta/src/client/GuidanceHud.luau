@@ -174,6 +174,15 @@ local guideClose = CloseButton.make(guidePanel)
 
 -- Round 13: fit the three panels inside a 320 px phone, wrap narrow quest text and rebind on
 -- camera swaps and viewport changes (some devices did not fire ViewportSize on rotate).
+-- Pass 63 target 1: layout runs before hintBanner is built, so keep a forward reference to it.
+local hintBannerRef = nil
+-- Pass 63 target 1: publish the banner rect on GuideHud for the talk box to read.
+local function publishHintBanner(hb)
+	gui:SetAttribute("HintBannerX", hb.x)
+	gui:SetAttribute("HintBannerY", hb.y)
+	gui:SetAttribute("HintBannerW", hb.w)
+	gui:SetAttribute("HintBannerH", hb.h)
+end
 local function layout()
 	local camera = workspace.CurrentCamera
 	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
@@ -191,7 +200,14 @@ local function layout()
 	guidePanel.Position = UDim2.fromOffset(gp.x, guideY)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
-	hintBanner.Size = UDim2.fromOffset(math.min(420, math.max(240, width - 24)), 30)
+	-- Pass 63 target 1: GuidanceHud owns and publishes its banner rect so the talk box and banner never overlap.
+	local hbw = math.min(420, math.max(240, width - 24))
+	local hb = { x = (vp.w - hbw) / 2, y = 64, w = hbw, h = 30 }
+	publishHintBanner(hb)
+	if hintBannerRef then
+		hintBannerRef.Size = UDim2.fromOffset(hb.w, hb.h)
+		hintBannerRef.Position = UDim2.fromOffset(hb.x + hb.w / 2, hb.y)
+	end
 	if narrow then
 		questTitle.Position = UDim2.fromOffset(14, 8)
 		questTitle.Size = UDim2.new(1, -136, 0, 28)
@@ -256,6 +272,8 @@ hintBanner.TextWrapped = true
 hintBanner.Text = ""
 hintBanner.Visible = false
 hintBanner.Parent = gui
+-- Pass 63 target 1: the layout function can now drive and publish the real banner rect.
+hintBannerRef = hintBanner
 corner(hintBanner, 10)
 stroke(hintBanner, 2, GOLD)
 

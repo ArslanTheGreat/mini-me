@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "GuidanceHud publishes its own banner rect",
+  "fault": "The banner rect lived on HudLayout instead of GuidanceHud.",
+  "fix": "GuidanceHud computes the rect and publishes HintBannerX/Y/W/H attributes on GuideHud.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

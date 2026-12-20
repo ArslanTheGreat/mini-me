@@ -1,0 +1,16 @@
+{
+  "round": 20,
+  "test": "test_map_pass65_round20",
+  "area": "Combined real proof and identical copies",
+  "commit": "25ebd93d1",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass65/real-proof.log",
+    "captures/map-audit-pass65/wait-line-proof.log",
+    "captures/map-audit-pass65/arrival-hold-proof.log",
+    "captures/map-audit-pass65/failed-line-proof.log"
+  ]
+}

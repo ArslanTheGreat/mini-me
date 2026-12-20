@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "fitTalkBox avoids hint banner and keeps old pins",
+  "fault": "Talk box fit only avoided guide, top, old hint and bottom bar.",
+  "fix": "Entry banner check, banner candidate bands and clear test added beside pass 51 pins.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

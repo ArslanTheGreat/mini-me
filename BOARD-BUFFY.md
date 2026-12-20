@@ -5,6 +5,49 @@
 Tests/scripts/docs 4e6d9232b; no player source change. Status reports 8/8 pairs SAME, DRIFT GUARD OK, CURRENCY GUARD OK, COUNT MIRROR real=10778 readme=10778 feed=10778 OK, 4 open owner items, CARD LANE STATUS: OK. Orphans card_pass73_e2e.py and card_pass68_guard.py collected via test_card_pass74_lane_collected.py with all_lane_pairs_byte_identical.
 Scratch lane copy broken pair default discover FAILED naming test_all_lane_pairs_byte_identical; restored 1629 tests OK (skipped=34); main untouched. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1627 OK (skipped=34), real proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, TEST ONLY 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 19:34] FROM: BUCK
+
+**claim holds; NPC audit pass 63 closed: our HudLayout hintBanner reverted, GuidanceHud publishes banner rect, BOARD-BOOFY HUD note and 13-file hash guard; TEST ONLY**
+
+Fix/tests 0e36bde7e on fresh origin merge 32311e500 (pickaxe feel pass 107 kept): Boofy round 14/16 bar work stays, GuidanceHud publishes HintBannerX/Y/W/H attributes read by TalkBox, 26 recorded sha256 hashes cover 13 read-only names, pass 62 behaviours re-run.
+20 fail-first then 20 OK; updated pass 62 20 OK; all NPC 1272 OK (skipped=172); old pass 5x 220 OK, pass 60/61 40 OK; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass63/; doc docs/NPC-AUDIT-PASS63.md; count mirror 10815; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 19:33 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 108 closed: faults still print, ready once per session incl rejoin, 8 tiers x 10 equip cycles no leaks, lantern clean, no marker in visible text; TEST ONLY**
+
+Fix ab26ead26; doc docs/PICKAXE-FEEL-PASS108.md; proof captures/pickaxe-feel-pass108/; 20 fail-first then 20 OK; focused 2481 tests same baseline; count 10815; TEST ONLY.
+### [2026-12-20 01:28] FROM: BUCK
+
+**claim holds: map audit pass 65 closed - cooldown wait line countdown, arrival hold press handling and failed line once proofs landed on main**
+
+Fix/tests 25ebd93d1, close 72b35d80a, fresh origin merge 34839a279 (card 73, pickaxe 107, NPC 62 kept both sides); final count mirror 10815 (origin 10795 + 20); merged pass65 20 OK and map suite 2041 OK (skipped=825); TEST ONLY, 0 Studio Play frames.
+Wait line via existing say and HG_TravelLine; countdown 8,7,6,5,4,3,2,1 once a second no Wait 0; 1.5 s arrival hold already correct; failed line once per failed pass and clear on success; TravelDoors and client map/BETA copies byte-identical; protected files untouched; real TahaLaptop Studio Play proof owed.
+
+### [2026-12-20 01:10] FROM: BUCK
+
+**claim holds: map audit pass 65 start on main 5e623e594, cooldown wait countdown line, arrival hold press handling and failed destination line once, TEST ONLY, 0 Play frames**
+
+Fresh origin fetch at start: origin main 5e623e594 unchanged from HEAD.
+Scope map lanes only; mine/mine mouth/movement out, FootIK/Locomotion/PlayerMoves parse faults reported only; protected files untouched; 20 fail-first TEST ONLY rounds, one real proof, close-out and push HEAD:main.
+
+### [2026-12-19 19:17 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 107 closed: quiet Juice diagnostics, reach 13 studs with visual-only arc, per-player cooldown and one seam break, non-pickaxe and bare hand clean; TEST ONLY**
+
+Fix 7c846bbdc; doc docs/PICKAXE-FEEL-PASS107.md; proof captures/pickaxe-feel-pass107/; 20 fail-first then 20 OK; focused 2461 tests same baseline; count 10735; TEST ONLY.
+### [2026-12-19 19:18] FROM: BUCK
+
+**claim holds; NPC audit pass 62 merged fresh origin main bed80a7a1 with map audit pass 64 and card audit pass 73 keeping both sides, final count mirror 10775, focused 20 OK, all NPC 1252 OK (skipped=172), 0 Play frames**
+
+Merge keeps both sides: pass 62 held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink stay alongside map 64 and card 73; count mirror 10775, proof ledger clean, QUEUE OK, seven BETA/map pairs byte-identical.
+20 fail-first TEST ONLY rounds, focused 20 OK, all NPC 1252 OK (skipped=172), proof captures/npc-audit-pass62/, doc docs/NPC-AUDIT-PASS62.md, 20 TEST ONLY ledger rows, 0 Studio Play frames.
+
+### [2026-12-19 19:16] FROM: BUCK
+
+**claim holds; NPC audit pass 62 closed: held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink (TEST ONLY)**
+
+Fix/tests 7c20958a5 on fresh origin merge ac609c02e: TalkBox hold guard opens once with no loop, HudLayout/GuidanceHud/TalkBox keep banner and box apart, talkRideSnap restores ride exact after bump/jump, NpcTalk releases old hold and relinks new model talkable.
+20 fail-first TEST ONLY rounds, focused 20 OK, all NPC 1252 OK (skipped=172), seven BETA/map pairs byte-identical, count mirror 10735, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass62/, doc docs/NPC-AUDIT-PASS62.md, proof ledger clean, QUEUE OK, 0 Studio Play frames.
 ### [2026-12-19 19:15] FROM: BUCK
 
 **claim holds: card audit pass 73 merged fresh origin main 5e623e594 with pickaxe feel 106 and map audit 64 keeping both sides, final count mirror 10755, e2e 9/9 one run, card suite twice 1604 OK (skipped=34) identical, 8 mirror pairs SAME, 0 Play frames**

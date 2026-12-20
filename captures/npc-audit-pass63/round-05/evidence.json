@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "Talk box avoids banner and keeps old pins",
+  "fault": "fitTalkBox had to keep old pins while dropping HudLayout.hintBanner.",
+  "fix": "Entry banner check, under/above candidates and clear test now use the published rect.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

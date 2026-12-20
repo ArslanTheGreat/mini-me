@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "Read-only hash guard fails on any edit",
+  "fault": "A future edit to any of the 13 read-only files must fail the guard.",
+  "fix": "Guard model fails on simulated HudLayout, GuidanceHud and Shop edits and passes live hashes.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

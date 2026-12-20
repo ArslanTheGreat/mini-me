@@ -318,7 +318,7 @@ class MapPass4Round18(unittest.TestCase):
         binary = luau_binary()
         if not binary:
             self.skipTest("no luau binary: run bash scripts/setup_tools.sh luau")
-        source = SETUP.replace("__JUICE_SOURCE__", self.raw.rstrip().removesuffix('return "PickaxeJuiceClient ready"')) + "\n" + spec
+        source = SETUP.replace("__JUICE_SOURCE__", self.raw.rstrip().removesuffix('return "PickaxeJuiceClient ready"')) + "\nprint = rawPrint\n" + spec
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder) / "banner.spec.luau"
             path.write_text(SHIM + "\n" + source, encoding="utf-8")

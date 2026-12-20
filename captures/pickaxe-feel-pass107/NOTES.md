@@ -1,0 +1,10 @@
+# Pickaxe Feel Pass 107 notes (TEST ONLY)
+
+Fix commit `7c846bbdc`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+
+- Target 1: Juice binds a local `print` wrapper (`rawPrint`, `ONCE_PRINTS`) before helpers. Messages without `" ready:"` return before `rawPrint`, so per-hit, per-swap and cancel diagnostics are silent. Ready lines print at most once per session each. `rawPrint` is called only in the ready branch and never in `onImpact`, `slash`, `hitSound`, `swingSlash` or `runFx`. Protected `PhysicalMining` `[Mining]` per-swing prints and `MineLifeClient` `[Swing]` prints stay outside lane; reported only.
+- Target 2: proof only; `PickaxeHit.REACH = 13`, `nearestSeam` uses `d <= REACH` and `nearestD > REACH`, client `reachNow` falls back to 13; 13.0 stud edge hits, 13.2 stud target never hits. Visual arc weight 1.00 wood to 1.20 uranium gives visual radius 2.0000 to 2.4000 only inside Juice `slash`; server, `PickaxeHit` and `MineLifeClient` never read it. Ladder curve A/B/C stays on the table for Arslan; no ladder edit.
+- Target 3: proof only (protected server); `lastSwing` and `lastChar` are tables keyed by player; simultaneous players each pass their own cooldown and one player's swing never blocks the other; shared `MineStr` plus `brokeThis` and `PaidDust` guards give one break, one pay and one core for the pair.
+- Target 4: Carry `targetFor`/`attach` reject non-pickaxe, `attachInCharacter` walks pickaxe children only; Juice `bindTool` rejects non-pickaxe, `swingSlash` misses bare hand, `onImpact` clears look and returns for non-pickaxe or nil tier, `hitSound` returns before pooled Sound or Play for non-pickaxe or nil tier; switching back binds and attaches clean.
+- Checks: fail-first 20 failures; after fix 20 OK; focused pickaxe 2461 tests 195 failures 56 errors skipped 227 (2441 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95-98 80 tests 20 failures all outside-lane PhysicalMining parity; parser 3 skipped; full count 10735.
+- 20 source SVG mockups under `frames/`, `LOOK-CHECK.md`, `logs/`, `fix.patch`. Source mockups, not live Studio Play.

@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "Release restore guards and reset",
+  "fault": "Held prompt restore needed release, range and gate checks.",
+  "fix": "restoreHeldForRelease enables only in range and clear of gates; reset clears hold state.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

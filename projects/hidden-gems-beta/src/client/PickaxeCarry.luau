@@ -158,6 +158,29 @@ PickaxeCarry.FEEL_PASS_105 = 105
 -- Pickaxe feel pass 106: the live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the tier on swap and rejoin with no dropped beat; arc weight stays visual only.
 local FEEL_PASS_106 = 106
 PickaxeCarry.FEEL_PASS_106 = 106
+-- Pickaxe feel pass 107: Juice per-hit diagnostics stay quiet, the visual arc never extends the 13 stud reach, and a non-pickaxe tool or bare hand carries nothing and returns clean.
+local FEEL_PASS_107 = 107
+PickaxeCarry.FEEL_PASS_107 = 107
+-- Pickaxe feel pass 107: a bare hand or non-pickaxe tool never carries the pickaxe; switching back to a pickaxe attaches clean.
+local FEEL107_READY_PRINTED = false
+local function printFeel107ReadyOnce(message: string)
+	if FEEL107_READY_PRINTED then
+		return
+	end
+	FEEL107_READY_PRINTED = true
+	print(message)
+end
+-- Pickaxe feel pass 108: rapid equip and unequip of eight tiers leaves no leaked watcher, no growing connection count, no stacked callback, and a non-pickaxe tool in hand never moves the pickaxe head or carry.
+local FEEL_PASS_108 = 108
+PickaxeCarry.FEEL_PASS_108 = 108
+local FEEL108_READY_PRINTED = false
+local function printFeel108ReadyOnce(message: string)
+	if FEEL108_READY_PRINTED then
+		return
+	end
+	FEEL108_READY_PRINTED = true
+	print(message)
+end
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -547,6 +570,7 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	-- Pass 27 round 08: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pickaxe feel pass 107: a bare hand or non-pickaxe tool never carries; targetFor returns 0 and attach refuses, then a pickaxe returns clean.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return 0
 	end
@@ -3512,6 +3536,36 @@ local function noteTierChange(st, character, tool, tierNow)
 	return true
 end
 
+-- Pickaxe feel pass 108: a non-pickaxe tool in the character blocks pickaxe carry so the pickaxe head never moves while another tool is in hand.
+local function activeNonPickaxe(character, pickaxeTool): boolean
+	if typeof(character) ~= "Instance" then
+		return false
+	end
+	local ok, kids = pcall(function()
+		return character:GetChildren()
+	end)
+	if not ok or type(kids) ~= "table" then
+		return false
+	end
+	for _, child in ipairs(kids) do
+		if typeof(child) == "Instance" and child:IsA("Tool") and child ~= pickaxeTool and child:GetAttribute("ToolId") ~= "pickaxe" then
+			return true
+		end
+	end
+	return false
+end
+
+-- Pickaxe feel pass 108: clean carry drop when a non-pickaxe tool takes the hand; no writes touch the other tool.
+local function dropNonPickaxeCarry(st, character, tool)
+	local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(character)
+	dropStrayRightGrip(st.arm, st.handle, st.tool)
+	restore(st)
+	writeMidSwingReset(character, wasSwing)
+	clearAttributes(character, tool)
+	dropDiedConn(st)
+	state = nil
+end
+
 function PickaxeCarry.step(dt)
 	local st = state
 	if not st then
@@ -3547,6 +3601,11 @@ function PickaxeCarry.step(dt)
 		clearAttributes(character, tool)
 		dropDiedConn(st)
 		state = nil
+		return
+	end
+	-- Pickaxe feel pass 108: a non-pickaxe tool in hand drops carry at once, so there is no pickaxe head movement, arc or sound, and the other tool keeps working.
+	if activeNonPickaxe(character, tool) then
+		dropNonPickaxeCarry(st, character, tool)
 		return
 	end
 	-- Pickaxe feel pass 98: a tier swap on the same held pickaxe resets carry swing look and timing once before this frame's pose.
@@ -3957,6 +4016,7 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	-- Pass 27 round 09: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pickaxe feel pass 107: a non-pickaxe tool or bare hand leaves no carry state; the next pickaxe equip attaches clean.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
@@ -3964,6 +4024,10 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	if tool.Parent ~= character then
+		return nil
+	end
+	-- Pickaxe feel pass 108: while a non-pickaxe tool sits in the character, no pickaxe attach or carry starts.
+	if activeNonPickaxe(character, tool) then
 		return nil
 	end
 	local handle = tool:FindFirstChild("Handle")
@@ -4463,6 +4527,8 @@ print("[Carry] feel pass 103 ready: window focus loss restores carry clean with 
 print("[Carry] feel pass 104 ready: a missing tier MeshPart reports once per tier with no error and no invisible pickaxe, while the visible part fallback carries and stows with grip on the longest handle axis")
 print("[Carry] feel pass 105 ready: five missing tier meshes at once each report once per tier with no ghost pickaxe and no tool drop, the three-swing pattern stays down, left, right on the visible part fallback")
 printFeel106ReadyOnce("[Carry] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the new tier on swap and rejoin with no dropped beat, ready prints print once per session, and the arc weight stays visual only")
+printFeel107ReadyOnce("[Carry] feel pass 107 ready: Juice per-hit diagnostics stay quiet, the visual arc never extends the 13 stud hit reach, and a non-pickaxe tool or bare hand carries nothing and returns clean")
+printFeel108ReadyOnce("[Carry] feel pass 108 ready: rapid equip and unequip of all eight tiers leaves no leaked watcher or stacked callback, and a non-pickaxe tool in hand never carries, arcs, sounds or moves the pickaxe head")
 
 return PickaxeCarry
 

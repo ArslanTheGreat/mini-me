@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "PromptTriggered talk prompt waits for release",
+  "fault": "A talk prompt triggered under a held key could fire again.",
+  "fix": "Held talk trigger records heldForRelease and disables prompt; refresh keeps it off.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

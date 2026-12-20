@@ -41,7 +41,7 @@ class PickaxeFeelPass102Round20Test(unittest.TestCase):
         self.assertNotIn("FEEL_PASS_102", txt(BETA/"shared/PickaxeJuice.luau"))
         self.assertNotIn("FEEL_PASS_102", txt(BETA/"shared/PickaxeSwing.luau"))
         self.assertEqual(len(JUICE.read_bytes()), 39766)
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "74f1da1608191553")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "e43e1f1d96bfdcdb")
         self.assertIn("PickaxeCarry.FEEL_PASS_102 = 102", c)
         self.assertIn("local FEEL_PASS_102 = 102", j)
         self.assertIn('print("[Carry] feel pass 102 ready:', ct)

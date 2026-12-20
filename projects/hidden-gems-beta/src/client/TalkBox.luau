@@ -155,6 +155,8 @@ local function restoreRideState(snap)
 		end
 	end)
 end
+-- Pass 62 target 3: keep the snapshot from talk open so a bump or jump mid talk cannot replace it.
+local talkRideSnap = nil
 
 local function finiteNumber(value, fallback: number): number
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
@@ -462,6 +464,11 @@ function TalkBox.hide()
 		giveWalkBack()
 	end)
 	restoreRideState(rideBeforeHide)
+	-- Pass 62 target 3: undo any mid-talk bump or jump write and restore the pre-talk ride state.
+	if talkRideSnap ~= nil then
+		restoreRideState(talkRideSnap)
+		talkRideSnap = nil
+	end
 	-- Pass 23 round 02: guard the talk box attribute clears on a malformed box.
 	pcall(function()
 		box:SetAttribute("TalkOpen", false)
@@ -747,6 +754,28 @@ end
 
 -- Pass 51: HudLayout.talkBox still measures the old fixed guideRect. Use the real guide panel for
 -- the current viewport so the box never sits on the guide card or its hint at 320 px wide.
+-- Pass 63 target 1: read the banner rect GuidanceHud publishes on its own GUI.
+local function publishedHintBanner()
+	local okRect, hintRect = pcall(function()
+		local ph = playerGui
+		if not ph then
+			ph = player:WaitForChild("PlayerGui", 1)
+		end
+		local guide = ph and ph:FindFirstChild("GuideHud")
+		local x = guide and guide:GetAttribute("HintBannerX")
+		local y = guide and guide:GetAttribute("HintBannerY")
+		local w = guide and guide:GetAttribute("HintBannerW")
+		local h = guide and guide:GetAttribute("HintBannerH")
+		if type(x) == "number" and type(y) == "number" and type(w) == "number" and type(h) == "number" then
+			return { x = x, y = y, w = w, h = h }
+		end
+		return nil
+	end)
+	if okRect and type(hintRect) == "table" then
+		return hintRect
+	end
+	return nil
+end
 local function fitTalkBox(vp, r)
 	local okGuide, guide = pcall(function()
 		return HudLayout.guidePanel(vp)
@@ -754,8 +783,13 @@ local function fitTalkBox(vp, r)
 	if not okGuide or type(guide) ~= "table" then
 		return r
 	end
+	-- Pass 63 target 1: the Guidance hint banner rect is published by GuidanceHud.
+	local hintBanner = publishedHintBanner()
+	local bannerHit = type(hintBanner) == "table" and HudLayout.crosses(r, hintBanner)
 	if not HudLayout.crosses(r, guide) then
-		return r
+		if not bannerHit then
+			return r
+		end
 	end
 	local okChrome, top, banner, hint = pcall(function()
 		return HudLayout.topBar(vp), HudLayout.banner(vp), HudLayout.hint(vp)
@@ -767,6 +801,11 @@ local function fitTalkBox(vp, r)
 		{ x = r.x, y = guide.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h },
 		{ x = r.x, y = guide.y + guide.h + HudLayout.TALK_GAP, w = r.w, h = r.h },
 	}
+	-- Pass 63 target 1: also try clear bands under and above the published hint banner.
+	if type(hintBanner) == "table" then
+		table.insert(candidates, { x = r.x, y = hintBanner.y + hintBanner.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
+		table.insert(candidates, { x = r.x, y = hintBanner.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
+	end
 	for _, c in ipairs(candidates) do
 		local inside = c.x >= HudLayout.TALK_MARGIN and c.y >= HudLayout.TALK_MARGIN
 			and c.x + c.w <= vp.w - HudLayout.TALK_MARGIN and c.y + c.h <= vp.h - HudLayout.TALK_MARGIN
@@ -779,6 +818,9 @@ local function fitTalkBox(vp, r)
 		end
 		if okChrome and type(hint) == "table" then
 			clear = clear and not HudLayout.crosses(c, hint)
+		end
+		if type(hintBanner) == "table" then
+			clear = clear and not HudLayout.crosses(c, hintBanner)
 		end
 		if okBar and type(bar) == "table" then
 			clear = clear and not HudLayout.crosses(c, bar)
@@ -972,6 +1014,10 @@ function TalkBox.say(name, lines)
 		stopWalk()
 	end)
 	restoreRideState(rideBeforeTalk)
+	-- Pass 62 target 3: keep the pre-bump snapshot for the whole open talk.
+	if talkRideSnap == nil then
+		talkRideSnap = rideBeforeTalk
+	end
 	-- Pass 46 round 04: remember where the player stood when the talk opened.
 	local okAnchor, anchorPos = pcall(function()
 		local ch = player.Character
@@ -1177,6 +1223,14 @@ local otherKeyTriggeredAt = 0
 -- Pass 59 target 2: keep the second quick press on key or touch and apply it after the cooldown.
 local PENDING_TALK_PRESS_SECONDS = OTHER_KEY_COOLDOWN_SECONDS + 0.35
 local pendingTalkPressAt = 0
+-- Pass 62 target 1: while E or touch is held, a talk prompt opens once and stays off until release.
+local talkInputDown = false
+local heldForRelease = {}
+local function isTalkHoldInput(inputType, keyCode): boolean
+	local isKey = keyCode == Enum.KeyCode.E
+	local isTouch = inputType == Enum.UserInputType.Touch or inputType == Enum.UserInputType.MouseButton1
+	return isKey or isTouch
+end
 -- Pass 58 target 2: a held prompt only comes back when the player is still in range.
 local PROMPT_RANGE_MARGIN = 0.75
 
@@ -1248,6 +1302,25 @@ local function promptInRange(prompt): boolean
 		return false
 	end)
 	return ok and inRange == true
+end
+
+local function restoreHeldForRelease()
+	if talkInputDown then
+		return
+	end
+	local restore = {}
+	for prompt in pairs(heldForRelease) do
+		table.insert(restore, prompt)
+		heldForRelease[prompt] = nil
+	end
+	for _, prompt in ipairs(restore) do
+		pcall(function()
+			if prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
+				and promptInRange(prompt) and not talkPromptGateBlocked and not otherKeyCooling() and prompt.Enabled == false then
+				prompt.Enabled = true
+			end
+		end)
+	end
 end
 
 -- Pass 61 target 1: live edge state machine keeps the prompt open through the 10.75 band.
@@ -1481,6 +1554,12 @@ local function refreshTalkPrompts()
 				return prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
 			end)
 			if okAlive and alive and promptInRange(prompt) then
+				if heldForRelease[prompt] and talkInputDown then
+					-- Pass 62 target 1: keep the triggered prompt off while the key stays down.
+					pcall(function()
+						holdTalkPrompt(prompt)
+					end)
+				else
 				local okEn, enabled = pcall(function()
 					return prompt.Enabled
 				end)
@@ -1489,6 +1568,7 @@ local function refreshTalkPrompts()
 						prompt.Enabled = true
 					end)
 					restoredPrompt = prompt
+				end
 				end
 			end
 		end
@@ -1499,6 +1579,10 @@ local function refreshTalkPrompts()
 	-- Pass 60 target 2: no prompt came back in range, so drop the held press clean.
 	if pendingTalkPressAt > 0 and restoredPrompt == nil and not otherKeyCooling() then
 		pendingTalkPressAt = 0
+	end
+	-- Pass 62 target 1: once the key is up, the prompt can come back in range.
+	if not talkInputDown then
+		restoreHeldForRelease()
 	end
 end
 
@@ -1538,7 +1622,13 @@ if okPromptService and promptService then
 	end)
 	pcall(function()
 		promptService.PromptTriggered:Connect(function(prompt)
-			if sharesTalkKey(prompt) then
+			if isTalkPrompt(prompt) then
+				-- Pass 62 target 1: a talk prompt triggered under a held key waits for release.
+				if talkInputDown then
+					heldForRelease[prompt] = true
+					holdTalkPrompt(prompt)
+				end
+			elseif sharesTalkKey(prompt) then
 				-- Pass 58 target 3: one press fires one E prompt; the talk prompt comes back after.
 				otherKeyTriggeredAt = os.clock()
 				refreshTalkPrompts()
@@ -1561,6 +1651,8 @@ local function resetTalkPromptState()
 	talkPromptGateBlocked = false
 	otherKeyTriggeredAt = 0
 	pendingTalkPressAt = 0
+	talkInputDown = false
+	heldForRelease = {}
 	for prompt in pairs(talkPromptEdges) do
 		pcall(function()
 			prompt.__talkRangeInside = false
@@ -1585,6 +1677,26 @@ local okTalkInput = pcall(function()
 		end)
 		if okType and okKey then
 			rememberTalkPress(inputType, keyCode)
+			-- Pass 62 target 1: track E and touch held down at a talk prompt.
+			if isTalkHoldInput(inputType, keyCode) then
+				talkInputDown = true
+			end
+		end
+	end)
+end)
+
+-- Pass 62 target 1: releasing E or touch lets the talk prompt return without another loop.
+local okTalkInputEnd = pcall(function()
+	UserInputService.InputEnded:Connect(function(input)
+		local okType, inputType = pcall(function()
+			return input.UserInputType
+		end)
+		local okKey, keyCode = pcall(function()
+			return input.KeyCode
+		end)
+		if okType and okKey and isTalkHoldInput(inputType, keyCode) then
+			talkInputDown = false
+			restoreHeldForRelease()
 		end
 	end)
 end)
