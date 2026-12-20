@@ -1,0 +1,12 @@
+{
+  "round": 8,
+  "title": "TalkBox reads live DeepWell prompt rect",
+  "area": "Target 2",
+  "fault": "TalkBox did not read the live DeepWell prompt button rect.",
+  "fix": "Source pins for liveDeepWellPrompt and screen/button visibility guards.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

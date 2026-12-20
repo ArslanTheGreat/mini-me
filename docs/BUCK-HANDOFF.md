@@ -1,3 +1,13 @@
+## 2026-12-19 21:54 CST (Saturday) - pickaxe feel pass 113 Luau parse audit (TEST ONLY)
+
+- `docs/PARSE-AUDIT.md` and `scripts/test/luau_parse_audit.py`: all 553 `.luau` files in beta and map projects parsed with real `luau-analyze`; 548 clean, 5 failing, 0 skipped. All 5 faults are movement files (beta `FootIK.luau` line 226, `Locomotion.luau` line 50, beta `PlayerMoves.luau` line 611, map copies FootIK line 226 and Locomotion line 50), left for owner, not edited, need movement decision. 0 fixed; no false alarm from data table or Studio-only class; skip rule `--!data-table` / `--!studio-only`. 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof captures/pickaxe-feel-pass113/; count mirror 11158 after fresh origin merge (card 77 and NPC 66); docs/audit only, no player source, protected file, card art, Gemkin data or ladder changed; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## 2026-12-19 21:46 CST (Saturday) (BUCK) - NPC audit pass 66 closed (TEST ONLY)
+
+- **Pass 66 closed (TEST ONLY), 0 Studio Play frames.** Fix/tests `bc279ee0f` on base `9632a7172`; fresh origin `259470e5d` (pickaxe 112, map 68) merged clean in `d3eb74236`, then final fresh origin `448b3c380` (card 77) merged keeping both sides; final count mirror `11138`. `TalkBox.luau` liveTravelLine rejects hidden, disabled and empty travel labels; watch blocker key moves the talk box once when the live travel line, banner or DeepWell prompt changes and returns to its own place on close. `DeepWellClient.luau` adds a custom DeepWell prompt button at y 110; TalkBox reads its live rect; hint banner, talk box, travel wait line and DeepWell prompt are pairwise clear at 320x568 and 360x640. Target 3 card page three-hint queue already correct after pass 65 and checked (all three in order after close, no banner under page, no drop). `TalkBox.luau` adds 30 second away expiry: return before 30s restores clean; 30s absence expires clean with live prompt re-enabled, no ghost box and no stuck hold.
+- **Checks:** fail-first 20 of 20 failed on clean pre-fix; focused 20 OK; pass 63/64/65 60 OK; all NPC 1327 OK (skipped=172); 26 hashes match live; GuidanceHud/HudLayout and other 11 read-only names untouched; TalkBox/DeepWellClient BETA/map byte-identical; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; count mirror `11138`.
+- **Owed / next:** TahaLaptop Studio Play check of `docs/NPC-AUDIT-PASS66.md` four targets plus earlier pass checklists; SAVE-LOCK, protected Pickaxe/Tools/PickaxeJuice, movement and mine untouched; no Studio writes, no save, no publish.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 77: one-command art install, runtime proof, map copy and commands
 
 - **Pass 77 exact art commands, check then install then verify:**

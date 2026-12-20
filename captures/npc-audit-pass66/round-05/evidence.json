@@ -1,0 +1,12 @@
+{
+  "round": 5,
+  "title": "DeepWell custom prompt button source",
+  "area": "Target 2",
+  "fault": "DeepWell world prompt had no controlled on-screen button.",
+  "fix": "Prompt GUI, button name, y 110 and Custom style pins in both copies.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

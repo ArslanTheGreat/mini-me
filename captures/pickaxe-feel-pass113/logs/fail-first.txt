@@ -1,0 +1,205 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01_script (test_pickaxe_feel_pass113_round01.PickaxeFeelPass113Round01Test.test_round_01_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round01.py", line 24, in test_round_01_script
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round01.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_02_doc (test_pickaxe_feel_pass113_round02.PickaxeFeelPass113Round02Test.test_round_02_doc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round02.py", line 24, in test_round_02_doc
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round02.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_03_summary (test_pickaxe_feel_pass113_round03.PickaxeFeelPass113Round03Test.test_round_03_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round03.py", line 24, in test_round_03_summary
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round03.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_04_coverage (test_pickaxe_feel_pass113_round04.PickaxeFeelPass113Round04Test.test_round_04_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round04.py", line 24, in test_round_04_coverage
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round04.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_05_faults (test_pickaxe_feel_pass113_round05.PickaxeFeelPass113Round05Test.test_round_05_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round05.py", line 24, in test_round_05_faults
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round05.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_06_three_lists (test_pickaxe_feel_pass113_round06.PickaxeFeelPass113Round06Test.test_round_06_three_lists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round06.py", line 24, in test_round_06_three_lists
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round06.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_07_movement (test_pickaxe_feel_pass113_round07.PickaxeFeelPass113Round07Test.test_round_07_movement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round07.py", line 24, in test_round_07_movement
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round07.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_08_left_list (test_pickaxe_feel_pass113_round08.PickaxeFeelPass113Round08Test.test_round_08_left_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round08.py", line 24, in test_round_08_left_list
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round08.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_09_fixed_empty (test_pickaxe_feel_pass113_round09.PickaxeFeelPass113Round09Test.test_round_09_fixed_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round09.py", line 24, in test_round_09_fixed_empty
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round09.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_10_skip (test_pickaxe_feel_pass113_round10.PickaxeFeelPass113Round10Test.test_round_10_skip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round10.py", line 24, in test_round_10_skip
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round10.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_11_false_alarm (test_pickaxe_feel_pass113_round11.PickaxeFeelPass113Round11Test.test_round_11_false_alarm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round11.py", line 24, in test_round_11_false_alarm
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round11.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_12_movement_guards (test_pickaxe_feel_pass113_round12.PickaxeFeelPass113Round12Test.test_round_12_movement_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round12.py", line 24, in test_round_12_movement_guards
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round12.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_13_protected_guards (test_pickaxe_feel_pass113_round13.PickaxeFeelPass113Round13Test.test_round_13_protected_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round13.py", line 24, in test_round_13_protected_guards
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round13.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_14_reporting (test_pickaxe_feel_pass113_round14.PickaxeFeelPass113Round14Test.test_round_14_reporting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round14.py", line 24, in test_round_14_reporting
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round14.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_15_default_log (test_pickaxe_feel_pass113_round15.PickaxeFeelPass113Round15Test.test_round_15_default_log)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round15.py", line 24, in test_round_15_default_log
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round15.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_16_target1 (test_pickaxe_feel_pass113_round16.PickaxeFeelPass113Round16Test.test_round_16_target1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round16.py", line 24, in test_round_16_target1
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round16.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_17_dead_script (test_pickaxe_feel_pass113_round17.PickaxeFeelPass113Round17Test.test_round_17_dead_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round17.py", line 24, in test_round_17_dead_script
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round17.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_18_test_only (test_pickaxe_feel_pass113_round18.PickaxeFeelPass113Round18Test.test_round_18_test_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round18.py", line 24, in test_round_18_test_only
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round18.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_19_ledger (test_pickaxe_feel_pass113_round19.PickaxeFeelPass113Round19Test.test_round_19_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round19.py", line 24, in test_round_19_ledger
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round19.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+======================================================================
+FAIL: test_round_20_closeout (test_pickaxe_feel_pass113_round20.PickaxeFeelPass113Round20Test.test_round_20_closeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round20.py", line 24, in test_round_20_closeout
+    pre(self)
+  File "/workspace/chats/df9d46f473eb8a6b41768b22/scripts/test/test_pickaxe_feel_pass113_round20.py", line 14, in pre
+    t.assertTrue(DOC.exists(), "docs/PARSE-AUDIT.md missing")
+AssertionError: False is not true : docs/PARSE-AUDIT.md missing
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+FAILED (failures=20)

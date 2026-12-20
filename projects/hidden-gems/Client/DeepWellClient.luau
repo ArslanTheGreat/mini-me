@@ -5,6 +5,8 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -899,9 +901,125 @@ if readyFolder then
 	end
 end
 
+-- Pass 66 target 2: the Deep Well world prompt gets a touch button in clear air, so it can
+-- share a 320 x 568 phone with the hint banner, talk box and travel line with no crossing.
+local promptGui = Instance.new("ScreenGui")
+promptGui.Name = "HG_DeepWellPrompt"
+promptGui.ResetOnSpawn = false
+promptGui.IgnoreGuiInset = false
+promptGui.DisplayOrder = 6
+promptGui.Parent = playerGui
+
+local wellPromptButton = Instance.new("TextButton")
+wellPromptButton.Name = "DeepWellPromptButton"
+wellPromptButton.AnchorPoint = Vector2.new(0, 0)
+wellPromptButton.Position = UDim2.fromOffset(12, 110)
+wellPromptButton.Size = UDim2.fromOffset(296, 44)
+wellPromptButton.BackgroundColor3 = Color3.fromRGB(38, 32, 58)
+wellPromptButton.TextColor3 = Color3.fromRGB(244, 234, 255)
+wellPromptButton.Font = Enum.Font.BuilderSansBold
+wellPromptButton.TextSize = 15
+wellPromptButton.TextWrapped = true
+wellPromptButton.AutoButtonColor = false
+wellPromptButton.Visible = false
+wellPromptButton.Parent = promptGui
+corner(wellPromptButton, 10)
+stroke(wellPromptButton, 2, Color3.fromRGB(176, 132, 242))
+
+local selectedWellPrompt = nil
+local heldWellPress = nil
+local function finishWellPress()
+	local prompt = heldWellPress
+	heldWellPress = nil
+	if prompt and prompt.Parent then
+		pcall(function()
+			prompt:InputHoldEnd()
+		end)
+	end
+end
+local function refreshWellPrompt()
+	if selectedWellPrompt and selectedWellPrompt.Parent and selectedWellPrompt.Enabled ~= false then
+		local object = tostring(selectedWellPrompt.ObjectText or "DEEP WELL")
+		local action = tostring(selectedWellPrompt.ActionText or "Summon")
+		wellPromptButton.Text = action .. "\n" .. object
+		wellPromptButton.Visible = true
+	else
+		finishWellPress()
+		selectedWellPrompt = nil
+		wellPromptButton.Visible = false
+	end
+end
+local function selectWellPrompt(prompt)
+	finishWellPress()
+	if prompt ~= nil and typeof(prompt) ~= "Instance" then
+		prompt = nil
+	end
+	selectedWellPrompt = prompt
+	refreshWellPrompt()
+end
+
+ProximityPromptService.PromptShown:Connect(function(prompt)
+	if not prompt or not prompt:IsA("ProximityPrompt") then
+		return
+	end
+	if prompt.Name ~= "Summon" or tostring(prompt.ObjectText or "") ~= "DEEP WELL" then
+		return
+	end
+	pcall(function()
+		prompt.Style = Enum.ProximityPromptStyle.Custom
+	end)
+	if not prompt:GetAttribute("DeepWellPromptGuard") then
+		prompt:SetAttribute("DeepWellPromptGuard", true)
+		prompt.AncestryChanged:Connect(function(_, parent)
+			if not parent and selectedWellPrompt == prompt then
+				selectWellPrompt(nil)
+			end
+		end)
+		prompt:GetPropertyChangedSignal("Enabled"):Connect(function()
+			if not prompt.Enabled and selectedWellPrompt == prompt then
+				selectWellPrompt(nil)
+			end
+		end)
+	end
+	selectWellPrompt(prompt)
+end)
+
+ProximityPromptService.PromptHidden:Connect(function(prompt)
+	if prompt == selectedWellPrompt then
+		selectWellPrompt(nil)
+	end
+end)
+
+wellPromptButton.InputBegan:Connect(function(event)
+	if not selectedWellPrompt or heldWellPress or not wellPromptButton.Visible then
+		return
+	end
+	if event.UserInputType == Enum.UserInputType.Touch or event.UserInputType == Enum.UserInputType.MouseButton1 then
+		heldWellPress = selectedWellPrompt
+		pcall(function()
+			heldWellPress:InputHoldBegin()
+		end)
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(event)
+	if event.UserInputType == Enum.UserInputType.Touch or event.UserInputType == Enum.UserInputType.MouseButton1 then
+		finishWellPress()
+	end
+end)
+
+UserInputService.WindowFocusReleased:Connect(finishWellPress)
+
+local function layoutWellPrompt()
+	local width = math.min(340, math.max(160, viewportW() - 24))
+	wellPromptButton.Size = UDim2.fromOffset(width, 44)
+	wellPromptButton.Position = UDim2.fromOffset((viewportW() - width) / 2, 110)
+end
+
 local function layoutAll()
 	layoutBanner()
 	layoutCard()
+	layoutWellPrompt()
 	local sh = math.min(480, math.max(300, viewportH() - 16))
 	summaryCard.Size = UDim2.fromOffset(fit(470), sh)
 	summaryTitle.Position = UDim2.fromOffset(20, 10)

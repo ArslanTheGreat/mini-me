@@ -5,6 +5,17 @@
 Artifact 47b6f32ef. docs/CARD-ART-UPLOAD.md has one row per girl, 21 missing first with none a blank Roblox id column and do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, writes both CardArtIds.luau copies with --apply, refuses blank, duplicate, invalid or stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists HAS ID and NO ID girls and says no-id girls draw the drawn card with no error; fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau.
 Lane status prints ART FILES 0/43, IDS 22/43. 20 fail-first then focused 20 OK, card suite passed (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass78/, doc docs/CARD-AUDIT-PASS78.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no id invented and no real art file. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
 
+### [2026-12-19 21:53 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**
+
+Parse audit: docs/PARSE-AUDIT.md. Tool scripts/test/luau_parse_audit.py walked all 553 .luau files in beta and map projects with real luau-analyze: 548 clean, 5 failing, 0 skipped. All 5 faults are movement files (FootIK line 226, Locomotion line 50, beta PlayerMoves line 611, plus map copies of FootIK and Locomotion) and stay not edited; they need a movement decision. 0 fixed in this pass. No false alarm; tool skips data-table and Studio-only classes with --!data-table and --!studio-only. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no player source, protected file, card art, Gemkin data or ladder changed.
+### [2026-12-19 21:49 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 66 closed: live travel line visibility, four-widget DeepWell clearance and 30s away prompt expiry (TEST ONLY)**
+
+Fix/tests bc279ee0f on base 9632a7172; fresh origin 259470e5d merged in d3eb74236 and final fresh origin 448b3c380 (card 77) merged keeping both sides; count mirror 11138; 20 fail-first then 20 OK; pass 63/64/65 60 OK; all NPC 1327 OK (skipped=172).
+TalkBox/DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 20:18] FROM: BUCK
 
 **claim holds: card audit pass 77 closed with one-command art install script, /tmp scratch clone runtime proof through real hasPicture and watchPicture, map copy answer, exact check-install-verify commands and lane status ART FILES line, TEST ONLY 0 Play frames**

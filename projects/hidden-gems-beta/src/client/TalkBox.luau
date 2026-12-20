@@ -793,6 +793,11 @@ local function liveTravelLine()
 		if not label or label.Visible == false or label.Parent == nil then
 			return nil
 		end
+		-- Pass 66 target 1: an empty travel line is not visible and reserves no space.
+		local text = label.Text
+		if type(text) ~= "string" or string.match(text, "%S") == nil then
+			return nil
+		end
 		local pos = label.AbsolutePosition
 		local size = label.AbsoluteSize
 		if not pos or not size then
@@ -815,6 +820,43 @@ local function liveTravelLine()
 	end
 	return nil
 end
+-- Pass 66 target 2: read the live Deep Well prompt button so the talk box never sits on it.
+local function liveDeepWellPrompt()
+	local okRect, wellRect = pcall(function()
+		local ph = playerGui
+		if not ph then
+			ph = player:WaitForChild("PlayerGui", 1)
+		end
+		local promptGui = ph and ph:FindFirstChild("HG_DeepWellPrompt")
+		if not promptGui or not promptGui:IsA("ScreenGui") or promptGui.Enabled == false then
+			return nil
+		end
+		local button = promptGui:FindFirstChild("DeepWellPromptButton")
+		if not button or button.Visible == false or button.Parent == nil then
+			return nil
+		end
+		local pos = button.AbsolutePosition
+		local size = button.AbsoluteSize
+		if not pos or not size then
+			return nil
+		end
+		local x, y, w, h = pos.X, pos.Y, size.X, size.Y
+		if type(x) ~= "number" or type(y) ~= "number" or type(w) ~= "number" or type(h) ~= "number" then
+			return nil
+		end
+		if x ~= x or y ~= y or w ~= w or h ~= h or math.abs(x) == math.huge or math.abs(y) == math.huge or math.abs(w) == math.huge or math.abs(h) == math.huge then
+			return nil
+		end
+		if w <= 0 or h <= 0 then
+			return nil
+		end
+		return { x = x, y = y, w = w, h = h }
+	end)
+	if okRect and type(wellRect) == "table" then
+		return wellRect
+	end
+	return nil
+end
 local function fitTalkBox(vp, r)
 	local okGuide, guide = pcall(function()
 		return HudLayout.guidePanel(vp)
@@ -828,7 +870,10 @@ local function fitTalkBox(vp, r)
 	-- Pass 65 target 1: also read the live travel wait line and keep the talk box clear of it.
 	local travelLine = liveTravelLine()
 	local travelHit = type(travelLine) == "table" and HudLayout.crosses(r, travelLine)
-	bannerHit = bannerHit or travelHit
+	-- Pass 66 target 2: the live Deep Well prompt is the fourth widget on a small phone.
+	local wellPrompt = liveDeepWellPrompt()
+	local wellHit = type(wellPrompt) == "table" and HudLayout.crosses(r, wellPrompt)
+	bannerHit = bannerHit or travelHit or wellHit
 	if not HudLayout.crosses(r, guide) then
 		if not bannerHit then
 			return r
@@ -854,6 +899,11 @@ local function fitTalkBox(vp, r)
 		table.insert(candidates, { x = r.x, y = travelLine.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
 		table.insert(candidates, { x = r.x, y = travelLine.y + travelLine.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
 	end
+	-- Pass 66 target 2: also try clear bands under and above the live Deep Well prompt.
+	if type(wellPrompt) == "table" then
+		table.insert(candidates, { x = r.x, y = wellPrompt.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
+		table.insert(candidates, { x = r.x, y = wellPrompt.y + wellPrompt.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
+	end
 	for _, c in ipairs(candidates) do
 		local inside = c.x >= HudLayout.TALK_MARGIN and c.y >= HudLayout.TALK_MARGIN
 			and c.x + c.w <= vp.w - HudLayout.TALK_MARGIN and c.y + c.h <= vp.h - HudLayout.TALK_MARGIN
@@ -872,6 +922,9 @@ local function fitTalkBox(vp, r)
 		end
 		if type(travelLine) == "table" then
 			clear = clear and not HudLayout.crosses(c, travelLine)
+		end
+		if type(wellPrompt) == "table" then
+			clear = clear and not HudLayout.crosses(c, wellPrompt)
 		end
 		if okBar and type(bar) == "table" then
 			clear = clear and not HudLayout.crosses(c, bar)
@@ -1277,6 +1330,9 @@ local pendingTalkPressAt = 0
 -- Pass 62 target 1: while E or touch is held, a talk prompt opens once and stays off until release.
 local talkInputDown = false
 local heldForRelease = {}
+-- Pass 66 target 4: a held prompt that stays away for 30 seconds expires clean.
+local TALK_PROMPT_AWAY_SECONDS = 30
+local talkPromptAway = {}
 local function isTalkHoldInput(inputType, keyCode): boolean
 	local isKey = keyCode == Enum.KeyCode.E
 	local isTouch = inputType == Enum.UserInputType.Touch or inputType == Enum.UserInputType.MouseButton1
@@ -1355,6 +1411,38 @@ local function promptInRange(prompt): boolean
 	return ok and inRange == true
 end
 
+local function clearPromptAway(prompt)
+	if prompt ~= nil then
+		talkPromptAway[prompt] = nil
+	end
+end
+local function markPromptAway(prompt)
+	if prompt ~= nil and talkPromptAway[prompt] == nil then
+		talkPromptAway[prompt] = os.clock()
+	end
+end
+local function expireAwayPrompts()
+	local now = os.clock()
+	local expired = {}
+	for prompt, since in pairs(talkPromptAway) do
+		if type(since) == "number" and now - since >= TALK_PROMPT_AWAY_SECONDS then
+			table.insert(expired, prompt)
+		end
+	end
+	for _, prompt in ipairs(expired) do
+		talkPromptAway[prompt] = nil
+		heldForRelease[prompt] = nil
+		heldTalkPrompts[prompt] = nil
+		-- Pass 66 target 4: after a long absence the record expires clean. Re-enable a
+		-- live prompt so no stuck hold remains; no ghost talk box is kept open.
+		pcall(function()
+			if prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace) and prompt.Enabled == false then
+				prompt.Enabled = true
+			end
+		end)
+	end
+end
+
 local function restoreHeldForRelease()
 	if talkInputDown then
 		return
@@ -1368,15 +1456,19 @@ local function restoreHeldForRelease()
 			-- Pass 65 target 4: keep a held prompt recorded while its NPC is away so it
 			-- comes back talkable on return; drop only gone prompts or ones already enabled.
 			local valid = prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace)
-			if not valid or prompt.Enabled == true then
-				heldForRelease[prompt] = nil
-				return
-			end
-			if valid and promptInRange(prompt) and not talkPromptGateBlocked and not otherKeyCooling() and prompt.Enabled == false then
-				prompt.Enabled = true
-				heldForRelease[prompt] = nil
-			end
+			if not valid or prompt.Enabled == true then heldForRelease[prompt] = nil return end
+			if valid and promptInRange(prompt) and not talkPromptGateBlocked and not otherKeyCooling() and prompt.Enabled == false then prompt.Enabled = true heldForRelease[prompt] = nil end
 		end)
+		if heldForRelease[prompt] ~= nil then
+			pcall(function()
+				-- Pass 66 target 4: start the 30 second away clock only while out of range.
+				if prompt ~= nil and prompt.Parent ~= nil and prompt:IsA("ProximityPrompt") and prompt:IsDescendantOf(workspace) and not promptInRange(prompt) then
+					markPromptAway(prompt)
+				end
+			end)
+		else
+			clearPromptAway(prompt)
+		end
 	end
 end
 
@@ -1557,6 +1649,10 @@ local function holdTalkPrompt(prompt)
 end
 
 local function refreshTalkPrompts()
+	-- Pass 66 target 4: expire a held prompt after 30 seconds away before refreshing.
+	pcall(function()
+		expireAwayPrompts()
+	end)
 	local blocked = false
 	local okPanel, open = pcall(function()
 		return panelOpen()
@@ -1613,6 +1709,7 @@ local function refreshTalkPrompts()
 			if okAlive and alive and promptInRange(prompt) then
 				if heldForRelease[prompt] and talkInputDown then
 					-- Pass 62 target 1: keep the triggered prompt off while the key stays down.
+					clearPromptAway(prompt)
 					pcall(function()
 						holdTalkPrompt(prompt)
 					end)
@@ -1624,12 +1721,17 @@ local function refreshTalkPrompts()
 					pcall(function()
 						prompt.Enabled = true
 					end)
+					clearPromptAway(prompt)
 					restoredPrompt = prompt
 				end
 				end
 			elseif okAlive and alive then
 				-- Pass 65 target 4: the NPC went away; keep the prompt held until it comes back.
+				-- Pass 66 target 4: the away clock lets a long absence expire clean.
 				heldTalkPrompts[prompt] = true
+				markPromptAway(prompt)
+			else
+				clearPromptAway(prompt)
 			end
 		end
 	end
@@ -1713,6 +1815,7 @@ local function resetTalkPromptState()
 	pendingTalkPressAt = 0
 	talkInputDown = false
 	heldForRelease = {}
+	talkPromptAway = {}
 	for prompt in pairs(talkPromptEdges) do
 		pcall(function()
 			prompt.__talkRangeInside = false
@@ -1808,6 +1911,15 @@ local function bindRemote(event)
 	end
 end
 
+local function rectKey(rect)
+	if type(rect) ~= "table" then
+		return "none"
+	end
+	return string.format("%.2f,%.2f,%.2f,%.2f", rect.x, rect.y, rect.w, rect.h)
+end
+
+local lastBlockerKey = nil
+
 local function watch()
 	-- Pass 57 targets 1 and 2: run the prompt gate even while the talk box is closed.
 	pcall(function()
@@ -1823,6 +1935,19 @@ local function watch()
 			local edgeState = updateTalkPromptEdge(prompt)
 			if edgeState == "gone" or edgeState == "unknown" then
 				talkPromptEdges[prompt] = nil
+			end
+		end
+	end)
+	-- Pass 66 targets 1 and 2: when the live travel line, banner or Deep Well prompt appears,
+	-- hides or empties, re-place once so the box moves once and returns to its own place.
+	pcall(function()
+		local key = rectKey(publishedHintBanner()) .. "|" .. rectKey(liveTravelLine()) .. "|" .. rectKey(liveDeepWellPrompt())
+		if lastBlockerKey == nil then
+			lastBlockerKey = key
+		elseif key ~= lastBlockerKey then
+			lastBlockerKey = key
+			if box ~= nil and box.Visible == true then
+				place()
 			end
 		end
 	end)

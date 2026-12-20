@@ -1,0 +1,12 @@
+{
+  "round": 7,
+  "title": "Four widgets clear at 360x640",
+  "area": "Target 2",
+  "fault": "Four-widget clearance needed a second phone size.",
+  "fix": "Model proves clear at 360x640 and prompt sits between banner and guide.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

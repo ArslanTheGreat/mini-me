@@ -1,0 +1,23 @@
+[freebuff/7a7c050c330321f0ba2fb487 bc279ee0f] NPC audit pass 66: live travel line and DeepWell prompt clearance, 30s away expiry (TEST ONLY)
+ 25 files changed, 1241 insertions(+), 18 deletions(-)
+ create mode 100644 scripts/test/npc_pass66_helpers.py
+ create mode 100644 scripts/test/test_npc_pass66_round01.py
+ create mode 100644 scripts/test/test_npc_pass66_round02.py
+ create mode 100644 scripts/test/test_npc_pass66_round03.py
+ create mode 100644 scripts/test/test_npc_pass66_round04.py
+ create mode 100644 scripts/test/test_npc_pass66_round05.py
+ create mode 100644 scripts/test/test_npc_pass66_round06.py
+ create mode 100644 scripts/test/test_npc_pass66_round07.py
+ create mode 100644 scripts/test/test_npc_pass66_round08.py
+ create mode 100644 scripts/test/test_npc_pass66_round09.py
+ create mode 100644 scripts/test/test_npc_pass66_round10.py
+ create mode 100644 scripts/test/test_npc_pass66_round11.py
+ create mode 100644 scripts/test/test_npc_pass66_round12.py
+ create mode 100644 scripts/test/test_npc_pass66_round13.py
+ create mode 100644 scripts/test/test_npc_pass66_round14.py
+ create mode 100644 scripts/test/test_npc_pass66_round15.py
+ create mode 100644 scripts/test/test_npc_pass66_round16.py
+ create mode 100644 scripts/test/test_npc_pass66_round17.py
+ create mode 100644 scripts/test/test_npc_pass66_round18.py
+ create mode 100644 scripts/test/test_npc_pass66_round19.py
+ create mode 100644 scripts/test/test_npc_pass66_round20.py

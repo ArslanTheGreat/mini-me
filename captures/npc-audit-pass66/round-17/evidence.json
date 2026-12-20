@@ -1,0 +1,12 @@
+{
+  "round": 17,
+  "title": "Away 30 seconds expires clean",
+  "area": "Target 4",
+  "fault": "Held prompt must expire clean at 30 seconds away.",
+  "fix": "Model expires, re-enables live prompt, clears held records, no ghost box or stuck hold.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
