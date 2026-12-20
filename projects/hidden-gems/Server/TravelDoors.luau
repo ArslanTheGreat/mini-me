@@ -132,6 +132,7 @@ local Cfg = {
 	},
 
 	cooldown = cooldownSeconds(Warp.CooldownSeconds),
+	arrivalHold = 1.5, -- Pass 64: short arrival hold before the doors can be used again
 	attempts = 5, -- the docs' cap
 	retryDelay = 1,
 	floodDelay = 15,
@@ -169,6 +170,30 @@ local PASS_SOUND = {
 	volume = 0.4,
 	rollOff = 48,
 }
+
+-- Pass 64: one arrival cue per first arrival into a map place, with a short hold so the
+-- player cannot bounce straight back through the arrival doors.
+local ARRIVAL_SOUND = {
+	id = "rbxasset://sounds/electronicpingshort.wav",
+	volume = 0.35,
+}
+
+local function playArrivalCue(player: Player, root: any): boolean
+	if typeof(player) ~= "Instance" or typeof(root) ~= "Instance" or not root:IsA("BasePart") then
+		return false
+	end
+	local sound = Instance.new("Sound")
+	sound.Name = "TravelArrivalCue"
+	sound.SoundId = ARRIVAL_SOUND.id
+	sound.Volume = ARRIVAL_SOUND.volume
+	sound.Looped = false
+	sound.PlayOnRemove = false
+	sound.Parent = root
+	sound:Play()
+	player:SetAttribute("BETA_ArrivalCuePlays", (tonumber(player:GetAttribute("BETA_ArrivalCuePlays")) or 0) + 1)
+	player:SetAttribute("BETA_ArrivalCueAt", os.clock())
+	return true
+end
 
 -- Pass 56: an old effect set aside with a _legacy name is switched off, never left lit or looping.
 local function retireLegacyEffects(parent)
@@ -230,6 +255,7 @@ local function playPassSound(rift, riding)
 end
 
 local lastTry = {}
+local arrivalHold = {}
 local busy = {}
 local tokens = {}
 local tries = {}
@@ -244,6 +270,7 @@ local function resetTravel(player: Player)
 	end
 	tokens[player] = (tokens[player] or 0) + 1
 	lastTry[player] = nil
+	arrivalHold[player] = nil
 	busy[player] = nil
 	tries[player] = nil
 	pendingPass[player] = nil
@@ -815,6 +842,8 @@ local function watchArrival(player: Player, layout)
 		if placeOnArrival(player, char, layout) and firstArrival then
 			firstArrival = false
 			lastTry[player] = os.clock()
+			arrivalHold[player] = os.clock() + Cfg.arrivalHold
+			playArrivalCue(player, char:FindFirstChild("HumanoidRootPart"))
 		end
 	end
 	local function arrived(char: Model)
@@ -897,6 +926,7 @@ local function finish(player: Player, door, reason: string, token: number?)
 	tries[player] = nil
 	pendingPass[player] = nil
 	-- Pass 48: a refused or settled attempt left the cooldown running, blocking the next press.
+	arrivalHold[player] = nil
 	lastTry[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
@@ -995,6 +1025,13 @@ local function travel(player: Player, door)
 		return
 	end
 	local now = os.clock()
+	if arrivalHold[player] then
+		if now < arrivalHold[player] then
+			return
+		end
+		arrivalHold[player] = nil
+		lastTry[player] = nil
+	end
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
 		return
 	end
@@ -1181,6 +1218,12 @@ function Doors.start()
 		print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
 		player:SetAttribute("BETA_TravelLast", text)
 		local door = busy[player]
+		if door and not options then
+			-- Pass 64: a destination that will not load can fail without retry options.
+			-- End the pass cleanly instead of leaving the player in a trying state.
+			finish(player, door, "destination did not load and no retry options were offered", tokens[player])
+			return
+		end
 		if options and door then
 			local count = (tries[player] or 1) + 1
 			local token = nextToken(player)
@@ -1207,6 +1250,7 @@ function Doors.start()
 
 	Players.PlayerRemoving:Connect(function(player)
 		lastTry[player] = nil
+		arrivalHold[player] = nil
 		busy[player] = nil
 		tokens[player] = nil
 		tries[player] = nil
