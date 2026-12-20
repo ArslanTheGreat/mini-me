@@ -6,6 +6,7 @@ TEST ONLY. Reads files only and writes nothing.
 from __future__ import annotations
 
 import io
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -20,12 +21,15 @@ from card_pass73_pin import LANE_PAIRS
 
 BETA_ART_DEST = ROOT / "projects" / "hidden-gems-beta" / "assets" / "card-art"
 MAP_ART_DEST = ROOT / "projects" / "hidden-gems" / "assets" / "card-art"
+BETA_IDS_FILE = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "CardArtIds.luau"
 
 
-def art_files_line(beta_dest: Path | None = None, map_dest: Path | None = None) -> str:
-    """Say whether all 43 installed art files are present yet in the BETA and map folders."""
+def art_files_line(beta_dest: Path | None = None, map_dest: Path | None = None,
+                   ids_path: Path | None = None) -> str:
+    """Print both numbers: art files present (BETA and map) and ids present in CardArtIds."""
     beta = beta_dest if beta_dest is not None else BETA_ART_DEST
     mapd = map_dest if map_dest is not None else MAP_ART_DEST
+    ids_file = ids_path if ids_path is not None else BETA_IDS_FILE
     try:
         import card_art_check as checker
         ids = checker.girl_ids()
@@ -34,8 +38,17 @@ def art_files_line(beta_dest: Path | None = None, map_dest: Path | None = None) 
     b = sum(1 for girl in ids if (beta / f"{girl}.jpg").is_file())
     m = sum(1 for girl in ids if (mapd / f"{girl}.jpg").is_file())
     total = len(ids) or 43
-    state = "43 art files present" if b == total and m == total else "43 art files NOT present yet"
-    return f"ART FILES: {b}/{total} in BETA, {m}/{total} in map - {state}"
+    try:
+        import card_art_ids_check as coverage
+        have = coverage.parse_ids(ids_file)
+    except Exception:
+        have = {}
+    id_count = sum(1 for girl in ids if re.fullmatch(r"[1-9][0-9]*", str(have.get(girl, ""))))
+    present = total if b == total and m == total else min(b, m)
+    state = "art files present" if b == total and m == total else "art files NOT present yet"
+    return (f"ART FILES {present}/{total}, IDS {id_count}/{total} - {state} "
+            f"(BETA {b}/{total}, map {m}/{total}); ids {id_count}/{total} present, "
+            f"{total - id_count} draw the fallback")
 
 
 OPEN_OWNER_ITEMS = [

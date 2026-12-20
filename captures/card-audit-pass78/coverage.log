@@ -1,0 +1,45 @@
+NO ID sable: sable.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID orla: orla.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID brannoc: brannoc.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID wrenna: wrenna.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID pippa: pippa.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID bess: bess.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID lune: lune.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID fen: fen.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID greta: greta.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID tavi: tavi.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID hild: hild.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID mara: mara.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID wren: wren.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID sook: sook.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID coby: coby.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID lyn: lyn.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID peg: peg.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID letty: letty.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID ria: ria.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID june: june.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+NO ID ede: ede.jpg has no id -> CardArt.hasPicture=false, artMode=drawn, the drawn card is shown with no error (error=None)
+HAS ID ines = 130185511675833
+HAS ID ysolde = 123314107224581
+HAS ID corin = 81817077565997
+HAS ID cass = 122953682731860
+HAS ID nell = 110031216526243
+HAS ID ode = 133236973910940
+HAS ID tamsin = 100049789273103
+HAS ID rook = 118677789009542
+HAS ID mira = 113933830637031
+HAS ID ivo = 121942066983336
+HAS ID sera = 113622272405141
+HAS ID odile = 135088901460084
+HAS ID pip = 70724442186023
+HAS ID anwe = 92831939000831
+HAS ID dora = 75376769680797
+HAS ID tove = 107511194210061
+HAS ID mica = 90345925998487
+HAS ID nan = 140151384712394
+HAS ID tobit = 72871750628642
+HAS ID elska = 135974338535980
+HAS ID kit = 77982089184820
+HAS ID bree = 116946360370612
+FALLBACK: 21 girls with no id draw the drawn card with no error.
+CARD ART IDS CHECK: OK - 22/43 ids present, 21 draw the fallback

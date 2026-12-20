@@ -4,6 +4,8 @@ This is the drop-in rule for the artist. Put every finished picture in this fold
 
 projects/hidden-gems-beta/assets/card-art/
 
+Upload ids for the 21 girls with none: fill in `docs/CARD-ART-UPLOAD.md`, then use `scripts/test/card_art_ids_apply.py` (dry run by default, `--apply` writes both `CardArtIds.luau` copies) and check coverage with `scripts/test/card_art_ids_check.py`.
+
 The map project has its own copy because it is a separate project root. The install script places all 43 files in both folders:
 
 projects/hidden-gems-beta/assets/card-art/

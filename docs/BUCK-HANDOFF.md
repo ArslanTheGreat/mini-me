@@ -1,3 +1,13 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 78: upload fill-in sheet, ids apply script, coverage check and status both numbers
+
+- **Pass 78 exact id commands, check then apply then verify:**
+  1. Fill `docs/CARD-ART-UPLOAD.md` (21 missing girls first, blank column = Roblox id, digits only, do not invent an id).
+  2. Check coverage: `python3 scripts/test/card_art_ids_check.py`
+  3. Dry run: `python3 scripts/test/card_art_ids_apply.py <sheet>`
+  4. Apply both projects: `python3 scripts/test/card_art_ids_apply.py <sheet> --apply`
+  5. Verify again: `python3 scripts/test/card_art_ids_check.py`
+- **Pass 78 status:** `python3 scripts/test/card_lane_status.py` now prints both numbers on one line, e.g. `ART FILES 0/43, IDS 22/43`; the art files line and coverage checker both report the drawn fallback for a girl with no id with no error. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. No id invented and no real art file added. Outside-lane notes reported only: Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 (server 14 is right).
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 77: one-command art install, runtime proof, map copy and commands
 
 - **Pass 77 exact art commands, check then install then verify:**
