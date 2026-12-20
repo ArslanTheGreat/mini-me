@@ -84,7 +84,7 @@ All 5 faults are left for the owner; none was edited. File paths are from the ca
 
 ## Close-out
 
-Pass 114 is TEST ONLY: audit script, combined runner, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11318 (updated after fresh origin merge note below). 20 `pickaxe feel pass 114` TEST ONLY ledger rows.
+Pass 114 is TEST ONLY: audit script, combined runner, tests, captures, doc and close-out only. `proof_ledger.py --check` passes. `queue_check` passes (`QUEUE OK`). Count mirror is 11358 (updated after fresh origin merge note below). 20 `pickaxe feel pass 114` TEST ONLY ledger rows.
 
 - Fail-first: `Ran 20 tests ... FAILED (failures=20)` in `captures/pickaxe-feel-pass114/logs/fail-first.txt`.
 - After audit, doc and links: `Ran 20 tests ... OK` in `captures/pickaxe-feel-pass114/logs/tests.txt`.

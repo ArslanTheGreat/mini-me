@@ -367,10 +367,10 @@ def round19(t) -> None:
     t.assertIn("pass 81", first.lower())
     t.assertIn("OWNER-DECISIONS.md", first[:1600])
     readme = read(README)
-    t.assertIn("# 11358 tests, stdlib only", readme)
+    t.assertIn("# 11378 tests, stdlib only", readme)
     prog = json.loads(read(PROGRESS))
     checks = "\n".join(str(x) for x in prog["checks"])
-    t.assertIn("11358 Python tests", checks)
+    t.assertIn("11378 Python tests", checks)
 
 
 def round20(t) -> None:
@@ -387,7 +387,7 @@ def round20(t) -> None:
     t.assertEqual(status.returncode, 0, status.stdout + status.stderr)
     t.assertIn("CARD LANE STATUS: OK", status.stdout)
     doc = read(REPORT)
-    for token in ("proof_ledger --check", "queue_check", "HEAD:main", "11358"):
+    for token in ("proof_ledger --check", "queue_check", "HEAD:main", "11378"):
         t.assertIn(token, doc)
 
 

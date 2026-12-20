@@ -1,26 +1,27 @@
-# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + Pickaxe Feel Pass 116 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
-**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP).
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [UNUSED-SET](#UNUSED-SET).
 
 ## One screen summary
 
-- Total decisions: **28** (16 old + 7 card text + 5 pass 115; 25 need an answer, 3 marked no decision needed, fixed).
+- Total decisions: **29** (16 old + 7 card text + 5 pass 115 + 1 pass 116; 26 need an answer, 3 marked no decision needed, fixed).
 - Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
-- Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP).
+- Needs your call: **5** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP, UNUSED-SET).
 - Taste choices: **8** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT).
-- Open decisions needing an answer: **25**.
+- Open decisions needing an answer: **26**.
 - **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
-- **Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
+- **Can wait (12):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, UNUSED-SET.
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 - Plain fault fix with no taste (1 of 5): PARSE-MOVE.
 - Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP.
 - Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+- Pass 116 adds decision 29 UNUSED-SET from `docs/UNUSED-MODULES.md`: 225 unused modules sorted into 125 direct Studio scripts, 59 test-only, 4 runtime name strings and 37 truly unreferenced; safest later group is 12. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, UNUSED-SET later`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
@@ -307,16 +308,26 @@ Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related c
 
 Card Audit Pass 80 added rows 17 to 23 for the seven card text calls from `docs/CARD-TEXT-AUDIT.md`, kept rows 1 to 16 unchanged, added a contents line and anchors for all 23 labels, and updated the one-screen summary. TEXT-ROLE, TEXT-DASH and TEXT-PLACE are plain consistency faults marked no decision needed, fixed; TEXT-CASE, TEXT-BOND, TEXT-HINT and TEXT-HERIT stay open taste choices for Arslan. Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data untouched.
 
+
+<a id="UNUSED-SET"></a>
+## 29. UNUSED-SET - Remove the safest unreferenced modules later? (Needs your call, can wait)
+
+- **Question:** Do you want a later pass to remove the safest group of modules that nothing requires now?
+- **Options:** A = yes, a later pass removes only the safest 12 files in `docs/UNUSED-MODULES.md` after a fresh check. B = no, keep all 225 unused files as they are. C = wait, mark the 12 for review but remove nothing yet.
+- **Real files and lines:** `docs/UNUSED-MODULES.md` has all 225 `UNUSED` files from `captures/pickaxe-feel-pass114/module-audit.log`: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced. The 37 split into 7 old copies of live files, 18 parked helpers and the safest 12 leftover experiments: `Shared/HGDebug.luau`, `Shared/HG_WriteProbe.luau` (0 bytes each), `Shared/MapOre.luau`, `assets/original/pickaxe-swing/rbxmx-to-rbxm.luau`, `Server/DebugProbe.luau`, `beta/src/server/DebugProbe.luau`, `Server/FindTruth.luau`, `beta/src/server/FindTruth.luau`, `Server/FloorPatch.luau`, `beta/src/server/FloorPatch.luau`, `Server/RouteScan.luau`, `beta/src/server/RouteScan.luau`.
+- **If we do nothing:** Nothing breaks and no file is deleted. The repo keeps 225 modules nothing requires, and the new warning line in `scripts/luau_audits.py` shows `UNUSED WARNING: 225 modules nothing requires` on every run. The 12 safe files stay as small leftover clutter.
+- **Recommendation:** **A**. A later pass removes only the safest 12 leftover experiments after a fresh audit check. Keep the 206 must-stay files (125 Studio scripts, 59 test assets, 4 runtime name strings and 18 parked), and keep the 7 old copies for now.
+
 ## Pass 115 close-out (2026-12-19 22:38 CST (Saturday))
 
 Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80 rows 17 to 23 stay in place. Docs only: no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data changed. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 - Decision count is now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14; can wait is 11.
-- Count mirror: `11358` tests.
+- Count mirror: `11378` tests.
 - 20 `pickaxe feel pass 115` TEST ONLY ledger rows.
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Proof logs: `captures/pickaxe-feel-pass115/logs/fail-first.txt` and `captures/pickaxe-feel-pass115/logs/tests.txt`.
-- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after merge is `11358` tests.
+- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after that merge was `11318` tests; after Pass 116 and fresh origin `cc533e6b7` (NPC audit pass 69) merged keeping both sides, final count mirror is `11378` tests after Card Audit Pass 81 merged keeping both sides.
 
 
