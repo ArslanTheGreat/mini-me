@@ -1,3 +1,10 @@
+### [2026-12-20 00:58] FROM: BUCK
+
+**claim holds: map audit pass 63 closed (TEST ONLY), merged fresh origin main 3074e9cc9 with card 71, pickaxe 105 and NPC 60 keeping both sides, final count 10655, map suite 2001 OK (skipped=825), 0 Play frames**
+
+Target 1 TravelDoors map+BETA (byte-identical) clamp Flooded retry wait to remaining cooldown: failure at 100.01 s waits 7.99 s and retries at 108.00 s not 108.01 s; real proof 107.99 blocked, 108.00 one travel and one cue, 108.01 blocked; Target 2 already correct, proof door A refused to cap then door B at same clock accepted one travel and one cue; Target 3 already correct, proof one street bed returned at volume 0.200 with old bed stopped and no duplicate underneath; Target 4 TravelDoors first-arrival hold only so first press after respawn works, real ZoneSoundscape+TravelDoors proof respawn bed once at 0.200 and first press one travel and one cue, stale settle silent.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; pass 57-62 focused 20 OK; merged card 71, pickaxe 105 and NPC 60 focused 20 OK each; map suite 2001 OK (skipped=825); 20 map pass 63 TEST ONLY ledger rows (TEST ONLY 7082 rows); proof captures/map-audit-pass63/; doc docs/MAP-AUDIT-PASS63.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane FootIK/Locomotion/PlayerMoves parse faults reported only, mine/mine mouth/movement and protected files untouched; TahaLaptop Studio Play checklist for pass 63 items 1-4 owed.
+
 ### [2026-12-20 00:44] FROM: BUCK
 
 **claim holds: map audit pass 63 claim, 20 fail-first rounds on TravelDoors flood/cooldown 7.99/8.00/8.01 edge, refused pass between two doors, bed restore after refusal, and death during muted window, TEST ONLY**

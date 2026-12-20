@@ -1,0 +1,16 @@
+{
+  "round": 17,
+  "test": "test_map_pass63_round17",
+  "area": "Respawn standing bed comes back once at right volume",
+  "commit": "903859526",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass63/flood-edge-proof.log",
+    "captures/map-audit-pass63/two-door-refusal-proof.log",
+    "captures/map-audit-pass63/bed-refusal-proof.log",
+    "captures/map-audit-pass63/death-muted-proof.log"
+  ]
+}
