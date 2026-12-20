@@ -1,3 +1,10 @@
+### [2026-12-19 23:55] FROM: BUCK
+
+**claim holds: map audit pass 60 claim, 20 fail-first rounds on TravelDoors headless proof, ten zone changes folder and Sound cleanup, missing SoundAsset id warning and player leave mid-cue cleanup, TEST ONLY 0 Play frames**
+
+Targets: full TravelDoors headless run with real data proves walk cue, ride cue, fast retry no double play, disabled door silent and rolloff at edge range saved under captures; ten zone changes keep exactly one wildlife audio folder per player with one set of Sounds and no leak; a missing SoundAsset id skips quietly with at most one warning without breaking zone audio; a player leaving mid-cue stops cue and cleans folder while other players hear no change.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 465331df4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 23:54] FROM: BUCK
 
 **claim holds: map audit pass 59 closed after fresh origin merge**
