@@ -30,4 +30,5 @@ Changed `GirlCards.luau` `Players.PlayerRemoving`: it now calls `pcall(persist, 
 
 - 20 fail-first rounds in `captures/card-audit-pass67/fail-first.log`.
 - One real proof in `captures/card-audit-pass67/real-proof.log`.
-- Focused pass 67 rounds and the full card suite are recorded in the handoff.
+- Focused pass 67 rounds: `Ran 20 tests OK`; full card suite: `Ran 1483 tests OK (skipped=34)`; count mirror 10354 (origin 10334 + 20 pass 67 tests).
+- Base `a287ce4c9`; fix/tests `a0d4717ad`; fresh origin/main `a287ce4c9` fetched before start and before push with no newer origin commit at fetch. 0 Studio Play frames, no Studio writes, no save, no publish.
