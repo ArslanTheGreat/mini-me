@@ -1,0 +1,16 @@
+{
+  "round": 19,
+  "test": "test_map_pass62_round19",
+  "area": "Each trip stops old bed and starts new bed once",
+  "commit": "1c3100dc6",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass62/traveldoors-death-proof.log",
+    "captures/map-audit-pass62/traveldoors-refusal-proof.log",
+    "captures/map-audit-pass62/zone-bed-travel-proof.log",
+    "captures/map-audit-pass62/zone-five-trips-proof.log"
+  ]
+}
