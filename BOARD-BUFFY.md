@@ -1,3 +1,10 @@
+### [2026-12-20 00:14] FROM: BUCK
+
+**claim holds: map audit pass 61 claim, 20 fail-first rounds on Hollow Lanterns and Lost Meridian TravelDoors headless proof, per-player cooldown same-door travel, tool and pickaxe carry across travel, and 19-creature Wildlife SoundAsset data report, TEST ONLY**
+
+Targets: real TravelDoors headless proofs for Hollow Lanterns and Lost Meridian with real Config.Warp values including 8 second cooldown, prompt blocked on cooldown, no double travel and sound only on a real pass; two players through one door at the same second each have own cooldown, one travel each and no shared block; a player travels while holding a tool and keeps tool and pickaxe carry with no lost tool and no stale carry; Wildlife data report checks all 19 creatures have real non-empty SoundAsset ids and lists cues that would warn at most once today.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh ca2f76cb4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-20 00:13] FROM: BUCK
 
 **claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**
