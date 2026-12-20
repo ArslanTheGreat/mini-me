@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Recent close guard helpers exist",
+  "fault": "A leftover same-press event after a second-press close could reopen talk.",
+  "fix": "Added lastClose, samePressClose and markPressClose with 0.35 second window.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

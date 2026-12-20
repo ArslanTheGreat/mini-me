@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "BETA and map copies stay identical with all four fixes",
+  "fault": "Both copies must match and pass 61 markers must exist.",
+  "fix": "Six pairs match byte-for-byte; pass 61 markers present.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "TalkBox edge state helpers and map parity",
+  "fault": "The prompt edge had hysteresis only for held restore, not for live movement.",
+  "fix": "Added edge base, distance, clear and update helpers with show and clear counters.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

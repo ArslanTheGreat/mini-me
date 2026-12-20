@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "Watch updates live prompt edges and keeps old gate pin",
+  "fault": "The live prompt edge must update with movement every frame.",
+  "fix": "Added edge loop beside the old refreshTalkPrompts call.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

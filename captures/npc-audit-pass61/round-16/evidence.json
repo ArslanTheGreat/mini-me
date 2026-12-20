@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "Range watcher constants and position helpers",
+  "fault": "Speaker walk range was not watched on the server.",
+  "fix": "Added RANGE_MARGIN and speaker/player position reads.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

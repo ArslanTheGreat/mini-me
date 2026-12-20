@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "Strafe across edge and band gives one open and one clear per cycle",
+  "fault": "Movement across 10 and 10.75 could flicker or double open.",
+  "fix": "Model proves 1 open and 1 clear around 10 to 10.7 and 10.8 exit, 2 and 2 over two cycles.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

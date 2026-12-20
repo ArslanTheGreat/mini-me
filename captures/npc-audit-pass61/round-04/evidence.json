@@ -1,0 +1,10 @@
+{
+  "round": 4,
+  "title": "promptInRange uses stored base and keeps pass 60 pins",
+  "fault": "Dynamic band radius could change the base talk distance for range checks.",
+  "fix": "Base radius read from edge state; old enter and margin lines stay.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

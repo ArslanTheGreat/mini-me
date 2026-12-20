@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "Ride state stays equal after talk lifecycle",
+  "fault": "Closing talk must leave ride exactly as before the talk.",
+  "fix": "Model proves zero writes when ride state is unchanged and restore calls are present.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

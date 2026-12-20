@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "In range refreshes hold; out of range closes clean",
+  "fault": "Walker could leave prompt range mid talk and leave the box open.",
+  "fix": "Refresh extends hold up to 10 studs and closes beyond 10.75 with empty client close.",
+  "fix_commit": "0d33e49be",
+  "base_merge": "5992d7917",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

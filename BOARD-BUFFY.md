@@ -1,3 +1,10 @@
+### [2026-12-19 19:00] FROM: BUCK
+
+**claim holds; NPC audit pass 61 closed: prompt edge movement state, ride snapshot guard, same-NPC reopen guard and speaker range close, 0 Play frames**
+
+Fix/tests 0d33e49be on base 5992d7917: TalkBox keeps one prompt open through 10.75 band and clears once past it, snapshots and restores ride on open and close; NpcTalk blocks leftover same-press reopen after second-press close and watches speaker range with one Heartbeat hold or clean close.
+Focused 20 OK, all NPC 1232 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass61/, doc docs/NPC-AUDIT-PASS61.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 18:44] FROM: BUCK
 
 **claim holds; NPC audit pass 60 merged fresh origin main 1ed0272b6 with card 70, pickaxe 104 and map 62 keeping both sides, TEST ONLY**
