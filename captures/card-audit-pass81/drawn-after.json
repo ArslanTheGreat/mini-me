@@ -1,0 +1,3635 @@
+{
+  "count": 43,
+  "duplicates": [],
+  "girls": [
+    {
+      "collar_contrast": 6.72,
+      "collar_edge_contrast": 12.74,
+      "colours": {
+        "cloth": [
+          221,
+          214,
+          196
+        ],
+        "collar": [
+          74,
+          63,
+          92
+        ],
+        "eye": [
+          168,
+          112,
+          42
+        ],
+        "hair": [
+          28,
+          26,
+          30
+        ],
+        "skin": [
+          240,
+          216,
+          200
+        ]
+      },
+      "crest_colour": [
+        84,
+        70,
+        100
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.06,
+      "eye_edge_contrast": 13.51,
+      "family": "Umbra",
+      "family_colour": [
+        84,
+        70,
+        100
+      ],
+      "family_colour_visible": true,
+      "family_crest": "moon",
+      "fringe_edge_contrast": 13.51,
+      "hair_contrast": 11.92,
+      "hair_edge_contrast": 12.74,
+      "hidden_old_crest": true,
+      "id": "sable",
+      "letter": "S",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.36,
+      "mouth_edge_contrast": 13.51,
+      "name": "Sable Vane",
+      "name_full": true,
+      "rank": "S",
+      "rank_colour": [
+        255,
+        255,
+        255
+      ],
+      "rarity": "Prism",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 12.49,
+      "text_worst": "Hero stats",
+      "texts": {
+        "ability": "Nightglass",
+        "name": "Sable Vane",
+        "name_size": 16,
+        "rank": "S",
+        "rarity": "PRISM",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.48,
+      "collar_edge_contrast": 14.32,
+      "colours": {
+        "cloth": [
+          236,
+          226,
+          200
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          207,
+          210,
+          212
+        ],
+        "skin": [
+          245,
+          224,
+          210
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.94,
+      "eye_edge_contrast": 14.49,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 14.49,
+      "hair_contrast": 1.18,
+      "hair_edge_contrast": 14.32,
+      "hidden_old_crest": true,
+      "id": "orla",
+      "letter": "O",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.75,
+      "mouth_edge_contrast": 14.49,
+      "name": "Orla Quill",
+      "name_full": true,
+      "rank": "S",
+      "rank_colour": [
+        255,
+        255,
+        255
+      ],
+      "rarity": "Prism",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 12.49,
+      "text_worst": "Hero stats",
+      "texts": {
+        "ability": "Dawn Quill",
+        "name": "Orla Quill",
+        "name_size": 16,
+        "rank": "S",
+        "rarity": "PRISM",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.22,
+      "collar_edge_contrast": 5.92,
+      "colours": {
+        "cloth": [
+          168,
+          60,
+          42
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          138,
+          90,
+          48
+        ],
+        "hair": [
+          138,
+          59,
+          42
+        ],
+        "skin": [
+          217,
+          169,
+          126
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.77,
+      "eye_edge_contrast": 8.73,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 8.73,
+      "hair_contrast": 1.22,
+      "hair_edge_contrast": 5.92,
+      "hidden_old_crest": true,
+      "id": "ines",
+      "letter": "I",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.46,
+      "mouth_edge_contrast": 8.73,
+      "name": "Ines Marrow",
+      "name_full": true,
+      "rank": "A",
+      "rank_colour": [
+        176,
+        132,
+        242
+      ],
+      "rarity": "Radiant",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 5.42,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Hot Chisel",
+        "name": "Ines Marrow",
+        "name_size": 14,
+        "rank": "A",
+        "rarity": "RADIANT",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 3.21,
+      "collar_edge_contrast": 12.1,
+      "colours": {
+        "cloth": [
+          207,
+          210,
+          205
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          138,
+          143,
+          150
+        ],
+        "hair": [
+          216,
+          216,
+          214
+        ],
+        "skin": [
+          241,
+          222,
+          210
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.5,
+      "eye_edge_contrast": 14.18,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 14.18,
+      "hair_contrast": 1.07,
+      "hair_edge_contrast": 12.1,
+      "hidden_old_crest": true,
+      "id": "brannoc",
+      "letter": "B",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.62,
+      "mouth_edge_contrast": 14.18,
+      "name": "Brannoc Wisp",
+      "name_full": true,
+      "rank": "A",
+      "rank_colour": [
+        176,
+        132,
+        242
+      ],
+      "rarity": "Radiant",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 5.42,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Long Sight",
+        "name": "Brannoc Wisp",
+        "name_size": 14,
+        "rank": "A",
+        "rarity": "RADIANT",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.01,
+      "collar_edge_contrast": 5.72,
+      "colours": {
+        "cloth": [
+          74,
+          107,
+          60
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          95,
+          132,
+          71
+        ],
+        "hair": [
+          90,
+          59,
+          38
+        ],
+        "skin": [
+          176,
+          122,
+          82
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.18,
+      "eye_edge_contrast": 3.44,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 3.44,
+      "hair_contrast": 1.66,
+      "hair_edge_contrast": 5.72,
+      "hidden_old_crest": true,
+      "id": "ysolde",
+      "letter": "Y",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.01,
+      "mouth_edge_contrast": 3.44,
+      "name": "Ysolde Fen",
+      "name_full": true,
+      "rank": "A",
+      "rank_colour": [
+        176,
+        132,
+        242
+      ],
+      "rarity": "Radiant",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 5.42,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Root Tonic",
+        "name": "Ysolde Fen",
+        "name_size": 16,
+        "rank": "A",
+        "rarity": "RADIANT",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.17,
+      "collar_edge_contrast": 6.27,
+      "colours": {
+        "cloth": [
+          63,
+          95,
+          128
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          63,
+          100,
+          132
+        ],
+        "hair": [
+          58,
+          42,
+          34
+        ],
+        "skin": [
+          138,
+          84,
+          51
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.01,
+      "eye_edge_contrast": 5.83,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 5.83,
+      "hair_contrast": 2.06,
+      "hair_edge_contrast": 6.27,
+      "hidden_old_crest": true,
+      "id": "corin",
+      "letter": "C",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.18,
+      "mouth_edge_contrast": 5.83,
+      "name": "Corin Slate",
+      "name_full": true,
+      "rank": "A",
+      "rank_colour": [
+        176,
+        132,
+        242
+      ],
+      "rarity": "Radiant",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 5.42,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Tide Wall",
+        "name": "Corin Slate",
+        "name_size": 16,
+        "rank": "A",
+        "rarity": "RADIANT",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.02,
+      "collar_edge_contrast": 7.46,
+      "colours": {
+        "cloth": [
+          47,
+          85,
+          112
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          217,
+          196,
+          138
+        ],
+        "skin": [
+          240,
+          220,
+          203
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.78,
+      "eye_edge_contrast": 13.9,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 13.9,
+      "hair_contrast": 4.6,
+      "hair_edge_contrast": 7.46,
+      "hidden_old_crest": true,
+      "id": "wrenna",
+      "letter": "W",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.51,
+      "mouth_edge_contrast": 13.9,
+      "name": "Wrenna Pike",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Quick Ear",
+        "name": "Wrenna Pike",
+        "name_size": 14,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.13,
+      "collar_edge_contrast": 6.4,
+      "colours": {
+        "cloth": [
+          158,
+          58,
+          44
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          122,
+          83,
+          52
+        ],
+        "hair": [
+          110,
+          51,
+          36
+        ],
+        "skin": [
+          211,
+          161,
+          115
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.93,
+      "eye_edge_contrast": 8.02,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 8.02,
+      "hair_contrast": 1.43,
+      "hair_edge_contrast": 6.4,
+      "hidden_old_crest": true,
+      "id": "cass",
+      "letter": "C",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.18,
+      "mouth_edge_contrast": 8.02,
+      "name": "Cass Loom",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Full Sack",
+        "name": "Cass Loom",
+        "name_size": 16,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.21,
+      "collar_edge_contrast": 4.67,
+      "colours": {
+        "cloth": [
+          85,
+          122,
+          62
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          107,
+          143,
+          74
+        ],
+        "hair": [
+          74,
+          51,
+          36
+        ],
+        "skin": [
+          162,
+          110,
+          72
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.16,
+      "eye_edge_contrast": 4.07,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 4.07,
+      "hair_contrast": 2.37,
+      "hair_edge_contrast": 4.67,
+      "hidden_old_crest": true,
+      "id": "nell",
+      "letter": "N",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.7,
+      "mouth_edge_contrast": 4.07,
+      "name": "Nell Farrow",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Green Hand",
+        "name": "Nell Farrow",
+        "name_size": 14,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 3.04,
+      "collar_edge_contrast": 11.44,
+      "colours": {
+        "cloth": [
+          201,
+          205,
+          196
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          169,
+          176,
+          180
+        ],
+        "hair": [
+          123,
+          106,
+          88
+        ],
+        "skin": [
+          197,
+          140,
+          94
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.31,
+      "eye_edge_contrast": 6.41,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 6.41,
+      "hair_contrast": 3.22,
+      "hair_edge_contrast": 11.44,
+      "hidden_old_crest": true,
+      "id": "ode",
+      "letter": "O",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.54,
+      "mouth_edge_contrast": 6.41,
+      "name": "Ode Ashby",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Light Step",
+        "name": "Ode Ashby",
+        "name_size": 16,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.16,
+      "collar_edge_contrast": 10.62,
+      "colours": {
+        "cloth": [
+          59,
+          58,
+          64
+        ],
+        "collar": [
+          74,
+          63,
+          92
+        ],
+        "eye": [
+          123,
+          106,
+          147
+        ],
+        "hair": [
+          34,
+          31,
+          36
+        ],
+        "skin": [
+          95,
+          58,
+          34
+        ]
+      },
+      "crest_colour": [
+        84,
+        70,
+        100
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.05,
+      "eye_edge_contrast": 9.36,
+      "family": "Umbra",
+      "family_colour": [
+        84,
+        70,
+        100
+      ],
+      "family_colour_visible": true,
+      "family_crest": "moon",
+      "fringe_edge_contrast": 9.36,
+      "hair_contrast": 1.45,
+      "hair_edge_contrast": 10.62,
+      "hidden_old_crest": true,
+      "id": "tamsin",
+      "letter": "T",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.36,
+      "mouth_edge_contrast": 9.36,
+      "name": "Tamsin Vell",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Shade Guard",
+        "name": "Tamsin Vell",
+        "name_size": 16,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.28,
+      "collar_edge_contrast": 13.15,
+      "colours": {
+        "cloth": [
+          227,
+          217,
+          192
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          176,
+          122,
+          44
+        ],
+        "hair": [
+          213,
+          216,
+          218
+        ],
+        "skin": [
+          242,
+          214,
+          189
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.67,
+      "eye_edge_contrast": 13.31,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 13.31,
+      "hair_contrast": 1.02,
+      "hair_edge_contrast": 13.15,
+      "hidden_old_crest": true,
+      "id": "rook",
+      "letter": "R",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.28,
+      "mouth_edge_contrast": 13.31,
+      "name": "Rook Halloway",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Lamp Hand",
+        "name": "Rook Halloway",
+        "name_size": 13,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.26,
+      "collar_edge_contrast": 3.26,
+      "colours": {
+        "cloth": [
+          107,
+          143,
+          163
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          92,
+          134,
+          166
+        ],
+        "hair": [
+          201,
+          169,
+          120
+        ],
+        "skin": [
+          223,
+          178,
+          135
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.0,
+      "eye_edge_contrast": 9.55,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 9.55,
+      "hair_contrast": 1.55,
+      "hair_edge_contrast": 3.26,
+      "hidden_old_crest": true,
+      "id": "mira",
+      "letter": "M",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.79,
+      "mouth_edge_contrast": 9.55,
+      "name": "Mira Sedge",
+      "name_full": true,
+      "rank": "B",
+      "rank_colour": [
+        78,
+        224,
+        230
+      ],
+      "rarity": "Lustrous",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 9.57,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Salt Cloth",
+        "name": "Mira Sedge",
+        "name_size": 16,
+        "rank": "B",
+        "rarity": "LUSTROUS",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.34,
+      "collar_edge_contrast": 7.7,
+      "colours": {
+        "cloth": [
+          201,
+          162,
+          74
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          216,
+          180,
+          92
+        ],
+        "skin": [
+          243,
+          221,
+          198
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.82,
+      "eye_edge_contrast": 14.04,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 14.04,
+      "hair_contrast": 1.21,
+      "hair_edge_contrast": 7.7,
+      "hidden_old_crest": true,
+      "id": "pippa",
+      "letter": "P",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.57,
+      "mouth_edge_contrast": 14.04,
+      "name": "Pippa Posy",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Brave Stand",
+        "name": "Pippa Posy",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.03,
+      "collar_edge_contrast": 7.06,
+      "colours": {
+        "cloth": [
+          143,
+          58,
+          40
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          138,
+          90,
+          48
+        ],
+        "hair": [
+          147,
+          65,
+          44
+        ],
+        "skin": [
+          238,
+          195,
+          166
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.62,
+      "eye_edge_contrast": 11.43,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 11.43,
+      "hair_contrast": 1.08,
+      "hair_edge_contrast": 7.06,
+      "hidden_old_crest": true,
+      "id": "bess",
+      "letter": "B",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 4.53,
+      "mouth_edge_contrast": 11.43,
+      "name": "Bess Crag",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Sure Blow",
+        "name": "Bess Crag",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.08,
+      "collar_edge_contrast": 7.9,
+      "colours": {
+        "cloth": [
+          52,
+          80,
+          107
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          63,
+          100,
+          132
+        ],
+        "hair": [
+          59,
+          43,
+          36
+        ],
+        "skin": [
+          201,
+          155,
+          108
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.49,
+      "eye_edge_contrast": 7.38,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 7.38,
+      "hair_contrast": 1.61,
+      "hair_edge_contrast": 7.9,
+      "hidden_old_crest": true,
+      "id": "ivo",
+      "letter": "I",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.93,
+      "mouth_edge_contrast": 7.38,
+      "name": "Ivo Penn",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Brace",
+        "name": "Ivo Penn",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.17,
+      "collar_edge_contrast": 6.61,
+      "colours": {
+        "cloth": [
+          70,
+          96,
+          58
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          107,
+          143,
+          74
+        ],
+        "hair": [
+          91,
+          63,
+          42
+        ],
+        "skin": [
+          107,
+          66,
+          39
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.32,
+      "eye_edge_contrast": 8.14,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 8.14,
+      "hair_contrast": 1.37,
+      "hair_edge_contrast": 6.61,
+      "hidden_old_crest": true,
+      "id": "lune",
+      "letter": "L",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.18,
+      "mouth_edge_contrast": 8.14,
+      "name": "Lune Mock",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Soft Fall",
+        "name": "Lune Mock",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.62,
+      "collar_edge_contrast": 9.87,
+      "colours": {
+        "cloth": [
+          185,
+          191,
+          186
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          138,
+          143,
+          150
+        ],
+        "hair": [
+          169,
+          176,
+          172
+        ],
+        "skin": [
+          244,
+          220,
+          196
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.46,
+      "eye_edge_contrast": 13.97,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 13.97,
+      "hair_contrast": 1.18,
+      "hair_edge_contrast": 9.87,
+      "hidden_old_crest": true,
+      "id": "sera",
+      "letter": "S",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.54,
+      "mouth_edge_contrast": 13.97,
+      "name": "Sera Thistle",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Wind Read",
+        "name": "Sera Thistle",
+        "name_size": 14,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.27,
+      "collar_edge_contrast": 11.66,
+      "colours": {
+        "cloth": [
+          52,
+          52,
+          58
+        ],
+        "collar": [
+          74,
+          63,
+          92
+        ],
+        "eye": [
+          123,
+          106,
+          147
+        ],
+        "hair": [
+          30,
+          28,
+          32
+        ],
+        "skin": [
+          83,
+          49,
+          29
+        ]
+      },
+      "crest_colour": [
+        84,
+        70,
+        100
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.37,
+      "eye_edge_contrast": 10.85,
+      "family": "Umbra",
+      "family_colour": [
+        84,
+        70,
+        100
+      ],
+      "family_colour_visible": true,
+      "family_crest": "moon",
+      "fringe_edge_contrast": 10.85,
+      "hair_contrast": 1.37,
+      "hair_edge_contrast": 11.66,
+      "hidden_old_crest": true,
+      "id": "odile",
+      "letter": "O",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.57,
+      "mouth_edge_contrast": 10.85,
+      "name": "Odile Nett",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Quiet Cut",
+        "name": "Odile Nett",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.35,
+      "collar_edge_contrast": 13.54,
+      "colours": {
+        "cloth": [
+          230,
+          220,
+          196
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          176,
+          122,
+          44
+        ],
+        "hair": [
+          210,
+          214,
+          214
+        ],
+        "skin": [
+          169,
+          115,
+          71
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.08,
+      "eye_edge_contrast": 3.79,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 3.79,
+      "hair_contrast": 1.07,
+      "hair_edge_contrast": 13.54,
+      "hidden_old_crest": true,
+      "id": "fen",
+      "letter": "F",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.82,
+      "mouth_edge_contrast": 3.79,
+      "name": "Fen Marlowe",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Warm Cup",
+        "name": "Fen Marlowe",
+        "name_size": 14,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.07,
+      "collar_edge_contrast": 6.75,
+      "colours": {
+        "cloth": [
+          150,
+          58,
+          42
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          122,
+          83,
+          52
+        ],
+        "hair": [
+          122,
+          51,
+          35
+        ],
+        "skin": [
+          234,
+          192,
+          164
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 4.04,
+      "eye_edge_contrast": 11.06,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 11.06,
+      "hair_contrast": 1.26,
+      "hair_edge_contrast": 6.75,
+      "hidden_old_crest": true,
+      "id": "greta",
+      "letter": "G",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 4.39,
+      "mouth_edge_contrast": 11.06,
+      "name": "Greta Sorrel",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Iron Back",
+        "name": "Greta Sorrel",
+        "name_size": 14,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.47,
+      "collar_edge_contrast": 4.98,
+      "colours": {
+        "cloth": [
+          74,
+          112,
+          138
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          92,
+          134,
+          166
+        ],
+        "hair": [
+          203,
+          176,
+          122
+        ],
+        "skin": [
+          236,
+          208,
+          182
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.63,
+      "eye_edge_contrast": 12.54,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 12.54,
+      "hair_contrast": 2.52,
+      "hair_edge_contrast": 4.98,
+      "hidden_old_crest": true,
+      "id": "pip",
+      "letter": "P",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 4.98,
+      "mouth_edge_contrast": 12.54,
+      "name": "Pip Wexley",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Low Tide",
+        "name": "Pip Wexley",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.11,
+      "collar_edge_contrast": 5.12,
+      "colours": {
+        "cloth": [
+          82,
+          114,
+          74
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          87,
+          59,
+          38
+        ],
+        "skin": [
+          122,
+          74,
+          43
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.47,
+      "eye_edge_contrast": 6.97,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 6.97,
+      "hair_contrast": 1.88,
+      "hair_edge_contrast": 5.12,
+      "hidden_old_crest": true,
+      "id": "anwe",
+      "letter": "A",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.01,
+      "mouth_edge_contrast": 6.97,
+      "name": "Anwe Hatch",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Bark Skin",
+        "name": "Anwe Hatch",
+        "name_size": 14,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.93,
+      "collar_edge_contrast": 11.04,
+      "colours": {
+        "cloth": [
+          195,
+          203,
+          184
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          138,
+          143,
+          150
+        ],
+        "hair": [
+          216,
+          203,
+          166
+        ],
+        "skin": [
+          215,
+          168,
+          124
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.52,
+      "eye_edge_contrast": 8.6,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 8.6,
+      "hair_contrast": 1.04,
+      "hair_edge_contrast": 11.04,
+      "hidden_old_crest": true,
+      "id": "dora",
+      "letter": "D",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.41,
+      "mouth_edge_contrast": 8.6,
+      "name": "Dora Penry",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Tall Stack",
+        "name": "Dora Penry",
+        "name_size": 16,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.43,
+      "collar_edge_contrast": 14.02,
+      "colours": {
+        "cloth": [
+          232,
+          224,
+          201
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          92,
+          134,
+          166
+        ],
+        "hair": [
+          224,
+          211,
+          174
+        ],
+        "skin": [
+          184,
+          122,
+          76
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.09,
+      "eye_edge_contrast": 3.34,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 3.34,
+      "hair_contrast": 1.13,
+      "hair_edge_contrast": 14.02,
+      "hidden_old_crest": true,
+      "id": "tove",
+      "letter": "T",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.07,
+      "mouth_edge_contrast": 3.34,
+      "name": "Tove Sandry",
+      "name_full": true,
+      "rank": "C",
+      "rank_colour": [
+        138,
+        206,
+        120
+      ],
+      "rarity": "Polished",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 8.15,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Clean Break",
+        "name": "Tove Sandry",
+        "name_size": 14,
+        "rank": "C",
+        "rarity": "POLISHED",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.25,
+      "collar_edge_contrast": 4.52,
+      "colours": {
+        "cloth": [
+          88,
+          124,
+          68
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          107,
+          74,
+          46
+        ],
+        "skin": [
+          113,
+          69,
+          42
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.62,
+      "eye_edge_contrast": 7.65,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 7.65,
+      "hair_contrast": 1.66,
+      "hair_edge_contrast": 4.52,
+      "hidden_old_crest": true,
+      "id": "mica",
+      "letter": "M",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.11,
+      "mouth_edge_contrast": 7.65,
+      "name": "Mica Vale",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Steady Hand",
+        "name": "Mica Vale",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.44,
+      "collar_edge_contrast": 5.04,
+      "colours": {
+        "cloth": [
+          180,
+          73,
+          44
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          138,
+          90,
+          48
+        ],
+        "hair": [
+          162,
+          80,
+          44
+        ],
+        "skin": [
+          207,
+          154,
+          106
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.37,
+      "eye_edge_contrast": 7.46,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 7.46,
+      "hair_contrast": 1.06,
+      "hair_edge_contrast": 5.04,
+      "hidden_old_crest": true,
+      "id": "tavi",
+      "letter": "T",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.96,
+      "mouth_edge_contrast": 7.46,
+      "name": "Tavi Flint",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Flint Spark",
+        "name": "Tavi Flint",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.02,
+      "collar_edge_contrast": 7.13,
+      "colours": {
+        "cloth": [
+          140,
+          59,
+          43
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          122,
+          83,
+          52
+        ],
+        "hair": [
+          111,
+          53,
+          36
+        ],
+        "skin": [
+          231,
+          185,
+          148
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.78,
+      "eye_edge_contrast": 10.35,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 10.35,
+      "hair_contrast": 1.26,
+      "hair_edge_contrast": 7.13,
+      "hidden_old_crest": true,
+      "id": "hild",
+      "letter": "H",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 4.1,
+      "mouth_edge_contrast": 10.35,
+      "name": "Hild Fenwick",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Sure Grip",
+        "name": "Hild Fenwick",
+        "name_size": 14,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.08,
+      "collar_edge_contrast": 6.78,
+      "colours": {
+        "cloth": [
+          61,
+          90,
+          118
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          63,
+          100,
+          132
+        ],
+        "hair": [
+          36,
+          36,
+          46
+        ],
+        "skin": [
+          245,
+          220,
+          198
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 4.73,
+      "eye_edge_contrast": 14.01,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 14.01,
+      "hair_contrast": 2.14,
+      "hair_edge_contrast": 6.78,
+      "hidden_old_crest": true,
+      "id": "mara",
+      "letter": "M",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.56,
+      "mouth_edge_contrast": 14.01,
+      "name": "Mara Copp",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Wet Stone",
+        "name": "Mara Copp",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.28,
+      "collar_edge_contrast": 7.26,
+      "colours": {
+        "cloth": [
+          67,
+          89,
+          58
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          107,
+          143,
+          74
+        ],
+        "hair": [
+          68,
+          46,
+          32
+        ],
+        "skin": [
+          168,
+          106,
+          65
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.18,
+      "eye_edge_contrast": 4.12,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 4.12,
+      "hair_contrast": 1.65,
+      "hair_edge_contrast": 7.26,
+      "hidden_old_crest": true,
+      "id": "nan",
+      "letter": "N",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.68,
+      "mouth_edge_contrast": 4.12,
+      "name": "Nan Sill",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Moss Pack",
+        "name": "Nan Sill",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.67,
+      "collar_edge_contrast": 6.29,
+      "colours": {
+        "cloth": [
+          141,
+          154,
+          143
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          169,
+          176,
+          180
+        ],
+        "hair": [
+          138,
+          128,
+          113
+        ],
+        "skin": [
+          205,
+          158,
+          112
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.1,
+      "eye_edge_contrast": 7.67,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 7.67,
+      "hair_contrast": 1.32,
+      "hair_edge_contrast": 6.29,
+      "hidden_old_crest": true,
+      "id": "tobit",
+      "letter": "T",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.04,
+      "mouth_edge_contrast": 7.67,
+      "name": "Tobit Rye",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Watch",
+        "name": "Tobit Rye",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.4,
+      "collar_edge_contrast": 12.86,
+      "colours": {
+        "cloth": [
+          46,
+          45,
+          51
+        ],
+        "collar": [
+          74,
+          63,
+          92
+        ],
+        "eye": [
+          123,
+          106,
+          147
+        ],
+        "hair": [
+          27,
+          26,
+          32
+        ],
+        "skin": [
+          70,
+          48,
+          31
+        ]
+      },
+      "crest_colour": [
+        84,
+        70,
+        100
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.54,
+      "eye_edge_contrast": 11.63,
+      "family": "Umbra",
+      "family_colour": [
+        84,
+        70,
+        100
+      ],
+      "family_colour_visible": true,
+      "family_crest": "moon",
+      "fringe_edge_contrast": 11.63,
+      "hair_contrast": 1.27,
+      "hair_edge_contrast": 12.86,
+      "hidden_old_crest": true,
+      "id": "elska",
+      "letter": "E",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.68,
+      "mouth_edge_contrast": 11.63,
+      "name": "Elska Dimm",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Dark Eyes",
+        "name": "Elska Dimm",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.42,
+      "collar_edge_contrast": 13.93,
+      "colours": {
+        "cloth": [
+          233,
+          223,
+          198
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          92,
+          134,
+          166
+        ],
+        "hair": [
+          226,
+          201,
+          135
+        ],
+        "skin": [
+          242,
+          219,
+          196
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.9,
+      "eye_edge_contrast": 13.81,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 13.81,
+      "hair_contrast": 1.22,
+      "hair_edge_contrast": 13.93,
+      "hidden_old_crest": true,
+      "id": "wren",
+      "letter": "W",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.48,
+      "mouth_edge_contrast": 13.81,
+      "name": "Wren Stub",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Small Light",
+        "name": "Wren Stub",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.52,
+      "collar_edge_contrast": 4.75,
+      "colours": {
+        "cloth": [
+          184,
+          78,
+          44
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          168,
+          84,
+          47
+        ],
+        "skin": [
+          216,
+          163,
+          115
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.25,
+      "eye_edge_contrast": 8.27,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 8.27,
+      "hair_contrast": 1.05,
+      "hair_edge_contrast": 4.75,
+      "hidden_old_crest": true,
+      "id": "kit",
+      "letter": "K",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.28,
+      "mouth_edge_contrast": 8.27,
+      "name": "Kit Tolley",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "short",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Cinder Trail",
+        "name": "Kit Tolley",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.74,
+      "collar_edge_contrast": 4.21,
+      "colours": {
+        "cloth": [
+          78,
+          127,
+          134
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          122,
+          83,
+          52
+        ],
+        "hair": [
+          61,
+          44,
+          36
+        ],
+        "skin": [
+          239,
+          211,
+          185
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 4.72,
+      "eye_edge_contrast": 12.92,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 12.92,
+      "hair_contrast": 2.97,
+      "hair_edge_contrast": 4.21,
+      "hidden_old_crest": true,
+      "id": "sook",
+      "letter": "S",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.12,
+      "mouth_edge_contrast": 12.92,
+      "name": "Sook Fern",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Cool Cloth",
+        "name": "Sook Fern",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 3.05,
+      "collar_edge_contrast": 9.39,
+      "colours": {
+        "cloth": [
+          168,
+          192,
+          154
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          107,
+          143,
+          74
+        ],
+        "hair": [
+          220,
+          199,
+          154
+        ],
+        "skin": [
+          184,
+          131,
+          90
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.14,
+      "eye_edge_contrast": 3.08,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 3.08,
+      "hair_contrast": 1.19,
+      "hair_edge_contrast": 9.39,
+      "hidden_old_crest": true,
+      "id": "bree",
+      "letter": "B",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.24,
+      "mouth_edge_contrast": 3.08,
+      "name": "Bree Odam",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Hedge Path",
+        "name": "Bree Odam",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.24,
+      "collar_edge_contrast": 8.45,
+      "colours": {
+        "cloth": [
+          168,
+          179,
+          159
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          138,
+          143,
+          150
+        ],
+        "hair": [
+          194,
+          168,
+          121
+        ],
+        "skin": [
+          143,
+          92,
+          55
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.72,
+      "eye_edge_contrast": 5.27,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 5.27,
+      "hair_contrast": 1.05,
+      "hair_edge_contrast": 8.45,
+      "hidden_old_crest": true,
+      "id": "coby",
+      "letter": "C",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.31,
+      "mouth_edge_contrast": 5.27,
+      "name": "Coby Hobb",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Even Load",
+        "name": "Coby Hobb",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.04,
+      "collar_edge_contrast": 9.51,
+      "colours": {
+        "cloth": [
+          59,
+          66,
+          80
+        ],
+        "collar": [
+          74,
+          63,
+          92
+        ],
+        "eye": [
+          123,
+          106,
+          147
+        ],
+        "hair": [
+          32,
+          31,
+          38
+        ],
+        "skin": [
+          232,
+          201,
+          173
+        ]
+      },
+      "crest_colour": [
+        84,
+        70,
+        100
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 3.1,
+      "eye_edge_contrast": 11.78,
+      "family": "Umbra",
+      "family_colour": [
+        84,
+        70,
+        100
+      ],
+      "family_colour_visible": true,
+      "family_crest": "moon",
+      "fringe_edge_contrast": 11.78,
+      "hair_contrast": 1.62,
+      "hair_edge_contrast": 9.51,
+      "hidden_old_crest": true,
+      "id": "lyn",
+      "letter": "L",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 4.67,
+      "mouth_edge_contrast": 11.78,
+      "name": "Lyn Sallow",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "bob",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Low Guard",
+        "name": "Lyn Sallow",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.23,
+      "collar_edge_contrast": 12.82,
+      "colours": {
+        "cloth": [
+          231,
+          214,
+          168
+        ],
+        "collar": [
+          176,
+          138,
+          62
+        ],
+        "eye": [
+          138,
+          90,
+          48
+        ],
+        "hair": [
+          217,
+          185,
+          99
+        ],
+        "skin": [
+          217,
+          172,
+          128
+        ]
+      },
+      "crest_colour": [
+        196,
+        168,
+        108
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.83,
+      "eye_edge_contrast": 8.94,
+      "family": "Radiant",
+      "family_colour": [
+        196,
+        168,
+        108
+      ],
+      "family_colour_visible": true,
+      "family_crest": "sun",
+      "fringe_edge_contrast": 8.94,
+      "hair_contrast": 1.32,
+      "hair_edge_contrast": 12.82,
+      "hidden_old_crest": true,
+      "id": "peg",
+      "letter": "P",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 3.55,
+      "mouth_edge_contrast": 8.94,
+      "name": "Peg Doss",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Bright Load",
+        "name": "Peg Doss",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.13,
+      "collar_edge_contrast": 8.19,
+      "colours": {
+        "cloth": [
+          127,
+          52,
+          36
+        ],
+        "collar": [
+          138,
+          59,
+          38
+        ],
+        "eye": [
+          122,
+          83,
+          52
+        ],
+        "hair": [
+          122,
+          58,
+          36
+        ],
+        "skin": [
+          192,
+          144,
+          95
+        ]
+      },
+      "crest_colour": [
+        168,
+        84,
+        58
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.37,
+      "eye_edge_contrast": 6.5,
+      "family": "Ember",
+      "family_colour": [
+        168,
+        84,
+        58
+      ],
+      "family_colour_visible": true,
+      "family_crest": "flame",
+      "fringe_edge_contrast": 6.5,
+      "hair_contrast": 1.02,
+      "hair_edge_contrast": 8.19,
+      "hidden_old_crest": true,
+      "id": "letty",
+      "letter": "L",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 2.58,
+      "mouth_edge_contrast": 6.5,
+      "name": "Letty Brim",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Hearth Guard",
+        "name": "Letty Brim",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.06,
+      "collar_edge_contrast": 6.96,
+      "colours": {
+        "cloth": [
+          63,
+          88,
+          113
+        ],
+        "collar": [
+          51,
+          86,
+          110
+        ],
+        "eye": [
+          63,
+          100,
+          132
+        ],
+        "hair": [
+          34,
+          33,
+          42
+        ],
+        "skin": [
+          156,
+          97,
+          54
+        ]
+      },
+      "crest_colour": [
+        74,
+        108,
+        122
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.24,
+      "eye_edge_contrast": 4.74,
+      "family": "Tide",
+      "family_colour": [
+        74,
+        108,
+        122
+      ],
+      "family_colour_visible": true,
+      "family_crest": "wave",
+      "fringe_edge_contrast": 4.74,
+      "hair_contrast": 2.16,
+      "hair_edge_contrast": 6.96,
+      "hidden_old_crest": true,
+      "id": "ria",
+      "letter": "R",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.46,
+      "mouth_edge_contrast": 4.74,
+      "name": "Ria Tull",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "braid",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Wave Step",
+        "name": "Ria Tull",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 1.17,
+      "collar_edge_contrast": 6.62,
+      "colours": {
+        "cloth": [
+          69,
+          96,
+          60
+        ],
+        "collar": [
+          79,
+          107,
+          58
+        ],
+        "eye": [
+          78,
+          122,
+          63
+        ],
+        "hair": [
+          67,
+          48,
+          31
+        ],
+        "skin": [
+          164,
+          113,
+          74
+        ]
+      },
+      "crest_colour": [
+        96,
+        124,
+        78
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 1.21,
+      "eye_edge_contrast": 3.93,
+      "family": "Verdant",
+      "family_colour": [
+        96,
+        124,
+        78
+      ],
+      "family_colour_visible": true,
+      "family_crest": "leaf",
+      "fringe_edge_contrast": 3.93,
+      "hair_contrast": 1.78,
+      "hair_edge_contrast": 6.62,
+      "hidden_old_crest": true,
+      "id": "june",
+      "letter": "J",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 1.76,
+      "mouth_edge_contrast": 3.93,
+      "name": "June Moss",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "long",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Root Cut",
+        "name": "June Moss",
+        "name_size": 16,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    },
+    {
+      "collar_contrast": 2.54,
+      "collar_edge_contrast": 9.56,
+      "colours": {
+        "cloth": [
+          181,
+          188,
+          187
+        ],
+        "collar": [
+          111,
+          114,
+          104
+        ],
+        "eye": [
+          138,
+          143,
+          150
+        ],
+        "hair": [
+          179,
+          184,
+          182
+        ],
+        "skin": [
+          241,
+          221,
+          205
+        ]
+      },
+      "crest_colour": [
+        142,
+        140,
+        124
+      ],
+      "crest_exact": true,
+      "drawn": true,
+      "edge_nodes_ok": true,
+      "eye_contrast": 2.48,
+      "eye_edge_contrast": 14.04,
+      "family": "Gale",
+      "family_colour": [
+        142,
+        140,
+        124
+      ],
+      "family_colour_visible": true,
+      "family_crest": "feather",
+      "fringe_edge_contrast": 14.04,
+      "hair_contrast": 1.04,
+      "hair_edge_contrast": 9.56,
+      "hidden_old_crest": true,
+      "id": "ede",
+      "letter": "E",
+      "letter_ok": true,
+      "letter_pos": "0:106:0:4",
+      "letter_size": "0:18:0:18",
+      "mouth_contrast": 5.57,
+      "mouth_edge_contrast": 14.04,
+      "name": "Ede Prowse",
+      "name_full": true,
+      "rank": "D",
+      "rank_colour": [
+        206,
+        212,
+        214
+      ],
+      "rarity": "Rough",
+      "scale132": 1.0,
+      "scale264": 2.0,
+      "style": "tied",
+      "text_min_contrast": 10.22,
+      "text_worst": "Hero rank",
+      "texts": {
+        "ability": "Thin Edge",
+        "name": "Ede Prowse",
+        "name_size": 14,
+        "rank": "D",
+        "rarity": "ROUGH",
+        "stats": "LV 3 - BOND 50%"
+      },
+      "visible_crest": true
+    }
+  ],
+  "luau": "/tmp/luau-pass77/luau",
+  "near_pairs": [
+    {
+      "a": "bess",
+      "b": "greta",
+      "rarity": "Polished",
+      "style": "tied/bob",
+      "sum_distance": 60.6
+    },
+    {
+      "a": "lune",
+      "b": "anwe",
+      "rarity": "Polished",
+      "style": "long/tied",
+      "sum_distance": 88.8
+    },
+    {
+      "a": "tavi",
+      "b": "kit",
+      "rarity": "Rough",
+      "style": "short/short",
+      "sum_distance": 99.4
+    },
+    {
+      "a": "hild",
+      "b": "letty",
+      "rarity": "Rough",
+      "style": "braid/long",
+      "sum_distance": 106.0
+    },
+    {
+      "a": "nan",
+      "b": "june",
+      "rarity": "Rough",
+      "style": "short/long",
+      "sum_distance": 59.5
+    }
+  ],
+  "summary": {
+    "collar_low_before_outline": 39,
+    "crest_exact": 43,
+    "drawn": 43,
+    "edge_min": 3.08,
+    "edges_ok": 43,
+    "eye_low_before_outline": 33,
+    "family_colour_visible": 43,
+    "girls": 43,
+    "hair_low_before_outline": 40,
+    "letters_ok": 43,
+    "mouth_low_before_outline": 20,
+    "names_full": 43,
+    "scale132": [
+      1.0
+    ],
+    "scale264": [
+      2.0
+    ],
+    "text_min": 5.42,
+    "visible_crest": 43
+  }
+}

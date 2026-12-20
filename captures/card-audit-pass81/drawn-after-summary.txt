@@ -1,0 +1,1 @@
+CARD FALLBACK AUDIT: girls=43 drawn=43 crest=43 crest_exact=43 family_visible=43 letters=43 names=43 text_min=5.42 edges=43 edge_min=3.08 duplicates=0 scale132=[1.0] scale264=[2.0]

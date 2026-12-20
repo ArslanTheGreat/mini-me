@@ -1,0 +1,9 @@
+round 13 missing TEST ONLY
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: TEST ONLY
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

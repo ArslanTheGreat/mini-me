@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 11,
+  "title": "wrong test name",
+  "mutation": "| test_closeout (test_card_pass77_round20.T.test_closeout) | newest FROM BUCK he -> | renamed_closeout (test_card_pass77_round20.T.test_closeout) | newest FROM BUCK",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - row 1 mismatch: doc=('renamed_closeout (test_card_pass77_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 77 or a later card pass', 'card') want=('test_closeout (test_card_pass77_round20.T.test_closeout)', 'newest FROM BUCK heading must carry pass 77 or a later card pass', 'card')"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

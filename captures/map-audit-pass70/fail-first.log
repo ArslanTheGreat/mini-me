@@ -1,0 +1,20 @@
+round 01 FAIL-FIRST wrong total tests: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 02 FAIL-FIRST wrong failures count: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 03 FAIL-FIRST wrong errors count: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 04 FAIL-FIRST wrong skipped count: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 05 FAIL-FIRST missing failure row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 06 FAIL-FIRST extra failure row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 07 FAIL-FIRST wrong lane in row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 08 FAIL-FIRST wrong at-origin flag in row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 09 FAIL-FIRST wrong status in row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 10 FAIL-FIRST wrong fault text: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 11 FAIL-FIRST wrong test name: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 12 FAIL-FIRST missing lane rule heading: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 13 FAIL-FIRST missing TEST ONLY: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 14 FAIL-FIRST wrong origin commit: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 15 FAIL-FIRST wrong run command: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 16 FAIL-FIRST missing NPC 66 regression mark: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 17 FAIL-FIRST wrong capture path: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 18 FAIL-FIRST wrong card lane count: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 19 FAIL-FIRST wrong total lane count: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED
+round 20 FAIL-FIRST missing suite lane count row: exit=1 FAILED=True output=SUITE HEALTH CHECK FAILED

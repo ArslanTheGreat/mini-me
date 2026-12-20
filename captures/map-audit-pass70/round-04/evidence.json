@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 4,
+  "title": "wrong skipped count",
+  "mutation": "Skipped: 1592 -> Skipped: 1591",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - page missing required text: Skipped: 1592"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

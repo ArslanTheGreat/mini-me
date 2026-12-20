@@ -1,27 +1,28 @@
-# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + NPC Audit Pass 70 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + Pickaxe Feel Pass 116 + NPC Audit Pass 70 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
-**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [TEXT-NPC-1](#TEXT-NPC-1), [TEXT-NPC-2](#TEXT-NPC-2), [TEXT-NPC-3](#TEXT-NPC-3), [TEXT-NPC-4](#TEXT-NPC-4).
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [UNUSED-SET](#UNUSED-SET), [TEXT-NPC-1](#TEXT-NPC-1), [TEXT-NPC-2](#TEXT-NPC-2), [TEXT-NPC-3](#TEXT-NPC-3), [TEXT-NPC-4](#TEXT-NPC-4).
 
 ## One screen summary
 
-- Total decisions: **32** (16 old + 7 card text + 5 pass 115 + 4 NPC pass 70; 29 need an answer, 3 marked no decision needed, fixed).
+- Total decisions: **33** (16 old + 7 card text + 5 pass 115 + 1 pass 116 + 4 NPC pass 70; 30 need an answer, 3 marked no decision needed, fixed).
 - Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
-- Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP).
+- Needs your call: **5** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP, UNUSED-SET).
 - Taste choices: **12** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4).
-- Open decisions needing an answer: **29**.
+- Open decisions needing an answer: **30**.
 - **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
-- **Can wait (15):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4.
+- **Can wait (16):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, UNUSED-SET, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4.
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 - Plain fault fix with no taste (1 of 5): PARSE-MOVE.
-- Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP.
-- NPC Audit Pass 70 adds decisions 29 to 32 from `docs/NPC-TEXT-AUDIT.md`: four taste calls, no plain faults left open. Docs and lane fixes only: no read-only HUD file, protected pickaxe/tool file, movement file or mine file changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+- Needs your call (5 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP, UNUSED-SET.
+- NPC Audit Pass 70 adds decisions 30 to 33 from `docs/NPC-TEXT-AUDIT.md` after Pass 116 decision 29 UNUSED-SET: four taste calls, no plain faults left open. Docs and lane fixes only: no read-only HUD file, protected pickaxe/tool file, movement file or mine file changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
+- Pass 116 adds decision 29 UNUSED-SET from `docs/UNUSED-MODULES.md`: 225 unused modules sorted into 125 direct Studio scripts, 59 test-only, 4 runtime name strings and 37 truly unreferenced; safest later group is 12. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, TEXT-NPC-1 keep, TEXT-NPC-2 update, TEXT-NPC-3 keep, TEXT-NPC-4 keep`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, UNUSED-SET later, TEXT-NPC-1 keep, TEXT-NPC-2 update, TEXT-NPC-3 keep, TEXT-NPC-4 keep`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
@@ -276,39 +277,48 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The module audit keeps one duplicate-name fault open. Any tool or sync that walks both map layouts can pick the wrong `Mining.luau`. Each layout can still run separately today.
 - **Recommendation:** **Separate MINING-DUP** so two different files cannot resolve to one name; do not delete or merge either source without a map decision. Needs your call because it changes map layout source.
 
+<a id="UNUSED-SET"></a>
+## 29. UNUSED-SET - Remove the safest unreferenced modules later? (Needs your call, can wait)
+
+- **Question:** Do you want a later pass to remove the safest group of modules that nothing requires now?
+- **Options:** A = yes, a later pass removes only the safest 12 files in `docs/UNUSED-MODULES.md` after a fresh check. B = no, keep all 225 unused files as they are. C = wait, mark the 12 for review but remove nothing yet.
+- **Real files and lines:** `docs/UNUSED-MODULES.md` has all 225 `UNUSED` files from `captures/pickaxe-feel-pass114/module-audit.log`: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced. The 37 split into 7 old copies of live files, 18 parked helpers and the safest 12 leftover experiments: `Shared/HGDebug.luau`, `Shared/HG_WriteProbe.luau` (0 bytes each), `Shared/MapOre.luau`, `assets/original/pickaxe-swing/rbxmx-to-rbxm.luau`, `Server/DebugProbe.luau`, `beta/src/server/DebugProbe.luau`, `Server/FindTruth.luau`, `beta/src/server/FindTruth.luau`, `Server/FloorPatch.luau`, `beta/src/server/FloorPatch.luau`, `Server/RouteScan.luau`, `beta/src/server/RouteScan.luau`.
+- **If we do nothing:** Nothing breaks and no file is deleted. The repo keeps 225 modules nothing requires, and the new warning line in `scripts/luau_audits.py` shows `UNUSED WARNING: 225 modules nothing requires` on every run. The 12 safe files stay as small leftover clutter.
+- **Recommendation:** **A**. A later pass removes only the safest 12 leftover experiments after a fresh audit check. Keep the 206 must-stay files (125 Studio scripts, 59 test assets, 4 runtime name strings and 18 parked), and keep the 7 old copies for now.
+
 <a id="TEXT-NPC-1"></a>
-## 29. TEXT-NPC-1 - Bram bench flavour line (Taste, can wait)
+## 30. TEXT-NPC-1 - Bram bench flavour line (Taste, can wait)
 
 - **Question:** Keep Bram's line `Cut your cores at the bench. I take the rest.`, or rewrite it?
 - **Options:** Keep it as town flavour (recommended). Or rewrite it to `Cut your cores at the bench. It pays fair.` so it matches the live Cutting House payout.
-- **Real line:** `TownFolk.luau` Bram line 1, 45 characters, fits the talk box at 320 px. The Cutting House pays the player for cut cores, so the joke reads as Bram taking a share.
+- **Real numbers:** `TownFolk.luau` Bram line 1, 45 characters, fits the talk box at 320 px. The Cutting House pays the player for cut cores, so the joke reads as Bram taking a share.
 - **If we do nothing:** No fault; the line stays as written.
 - **Recommendation:** **Keep** as town flavour. If you want it plain, use the rewrite.
 
 <a id="TEXT-NPC-2"></a>
-## 30. TEXT-NPC-2 - Read-only GuidanceHud old control words (Taste, can wait)
+## 31. TEXT-NPC-2 - Read-only GuidanceHud old control words (Taste, can wait)
 
 - **Question:** Should the read-only `GuidanceHud` GUIDE_LINES and default card line be updated to the live prompts?
 - **Options:** Update them through Boofy or with your approval (recommended). Or leave them as they are.
-- **Real lines:** Read-only `GuidanceHud.luau` GUIDE_LINES still say `Swing at a seam three times`, `E cuts it`, `Q takes it whole` and `Walk up and swing`; the default card says `BREAK YOUR FIRST SEAM` and `A seam glows close to the spawn. Walk up and swing.` Live prompts are Mine, Take core, Cut core and Summon. No read-only HUD file was edited in this pass.
+- **Real numbers:** Read-only `GuidanceHud.luau` GUIDE_LINES still say `Swing at a seam three times`, `E cuts it`, `Q takes it whole` and `Walk up and swing`; the default card says `BREAK YOUR FIRST SEAM` and `A seam glows close to the spawn. Walk up and swing.` Live prompts are Mine, Take core, Cut core and Summon. No read-only HUD file was edited in this pass.
 - **If we do nothing:** The server hints match live prompts, but the read-only HUD guide still teaches older control words.
 - **Recommendation:** **Update** those read-only strings through Boofy or with your approval after this pass.
 
 <a id="TEXT-NPC-3"></a>
-## 31. TEXT-NPC-3 - Lowercase click hints against uppercase buttons (Taste, can wait)
+## 32. TEXT-NPC-3 - Lowercase click hints against uppercase buttons (Taste, can wait)
 
 - **Question:** Keep lowercase `click to skip` / `click to close` against uppercase Deep Well buttons?
 - **Options:** Keep lowercase hint text (recommended). Or change it to upper case to match the buttons.
-- **Real lines:** `DeepWellClient.luau` labels `click to skip` and `click to close` beside buttons such as `SUMMON` and `GEAR`. Both fit at 320 px.
+- **Real numbers:** `DeepWellClient.luau` labels `click to skip` and `click to close` beside buttons such as `SUMMON` and `GEAR`. Both fit at 320 px.
 - **If we do nothing:** No fault; mixed case stays as a small style choice.
 - **Recommendation:** **Keep** lowercase hints; they read as helper text and fit.
 
 <a id="TEXT-NPC-4"></a>
-## 32. TEXT-NPC-4 - Bulk pull button omits currency (Taste, can wait)
+## 33. TEXT-NPC-4 - Bulk pull button omits currency (Taste, can wait)
 
 - **Question:** Should `PULL x10   450` in the Deep Well name Shards, or stay short?
 - **Options:** Keep as is (recommended). Or change it to `PULL x10   450 Shards`.
-- **Real line:** `DeepWellClient.luau` bulk button; `COST 50 PER PULL` and the Shards balance sit above it on the same screen.
+- **Real numbers:** `DeepWellClient.luau` bulk button; `COST 50 PER PULL` and the Shards balance sit above it on the same screen.
 - **If we do nothing:** No fault; the currency is clear from the screen context.
 - **Recommendation:** **Keep** as is.
 
@@ -322,7 +332,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Award: `docs/CARD-AUDIT-PASS59.md` owner note.
 - Pass 115 decisions 24 to 28: `docs/PARSE-AUDIT.md`, `docs/MODULE-AUDIT.md`, `captures/pickaxe-feel-pass113/luau-parse-audit.log` and `captures/pickaxe-feel-pass114/module-audit.log`.
 - Card text taste calls: `docs/CARD-TEXT-AUDIT.md` and `docs/CARD-AUDIT-PASS79.md`; moved here by Card Audit Pass 80 (TEST ONLY, docs only).
-- NPC pass 70 decisions 29 to 32: `docs/NPC-TEXT-AUDIT.md`.
+- NPC pass 70 decisions 30 to 33: `docs/NPC-TEXT-AUDIT.md`.
 
 ## Close-out (2026-12-19 20:08 CST (Saturday))
 
@@ -345,16 +355,26 @@ Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related c
 
 Card Audit Pass 80 added rows 17 to 23 for the seven card text calls from `docs/CARD-TEXT-AUDIT.md`, kept rows 1 to 16 unchanged, added a contents line and anchors for all 23 labels, and updated the one-screen summary. TEXT-ROLE, TEXT-DASH and TEXT-PLACE are plain consistency faults marked no decision needed, fixed; TEXT-CASE, TEXT-BOND, TEXT-HINT and TEXT-HERIT stay open taste choices for Arslan. Docs only: no player source, no layout, size, colour or font change, no art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, card art and Gemkin data untouched.
 
+
 ## Pass 115 close-out (2026-12-19 22:38 CST (Saturday))
 
 Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80 rows 17 to 23 stay in place. Docs only: no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data changed. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 - Decision count is now 28: 16 plain fault fixes (3 fixed card text), 4 needs-your-call items and 8 taste choices; 3 marked no decision needed, fixed. Block work now is 14; can wait is 11.
-- Count mirror: `11318` tests.
+- Count mirror: `11378` tests.
 - 20 `pickaxe feel pass 115` TEST ONLY ledger rows.
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Proof logs: `captures/pickaxe-feel-pass115/logs/fail-first.txt` and `captures/pickaxe-feel-pass115/logs/tests.txt`.
-- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after merge is `11318` tests.
+- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after that merge was `11318` tests; after Pass 116 and fresh origin `cc533e6b7` (NPC audit pass 69) merged keeping both sides, final count mirror is `11378` tests after Card Audit Pass 81 merged keeping both sides.
 
+## Pass 70 close-out (2026-12-20 CST)
 
+NPC Audit Pass 70 adds decisions 30 to 33 for Arslan; Pass 116 row 29 UNUSED-SET and rows 1 to 28 stay in place. Summary is 33 total decisions: 16 plain fault fixes, 5 needs your call, 12 taste choices; 30 open need an answer; block work 14; can wait 16; 3 marked no decision needed, fixed. All 185 NPC lane lines audited, 0 open faults after 10 plain fixes in byte-identical BETA/map Guidance, TownFolk, DeepWell and DeepWellClient; no read-only HUD, protected pickaxe/tool, movement or mine file changed.
+
+- Count mirror: `11398` tests.
+- 20 `npc pass 70` TEST ONLY ledger rows.
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
+- Proof logs: `captures/npc-audit-pass70/fail-first.log`, `tests.log`, `all-npc.log`.
+- Fresh origin merge: merged `a08610299` (Card Audit Pass 81, Pickaxe Feel Pass 116 and Map Audit Pass 70) keeping both sides; final count mirror `11398` tests. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.

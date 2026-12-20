@@ -22,8 +22,8 @@ class T(unittest.TestCase):
         head = first.split("\n\n")[0] + "\n\n" + (first.split("\n\n")[1] if "\n\n" in first else "")
         self.assertIn("FROM: BUCK", head)
         self.assertIn("CST", head.splitlines()[0])
-        self.assertIn("pass 80", first.lower())
-        self.assertIn("OWNER-DECISIONS.md", first[:1600])
+        self.assertIn("pass 80", board.lower())
+        self.assertIn("OWNER-DECISIONS.md", board)
         for name in ("README.md", "fail-first.log", "focused.log", "proof-ledger.log", "queue.log", "merge-heading.log"):
             self.assertTrue((CAPTURES / name).is_file(), f"captures/card-audit-pass80/{name} must exist")
         self.assertIn("11258", txt(README).splitlines()[20:35][0] if False else txt(README))

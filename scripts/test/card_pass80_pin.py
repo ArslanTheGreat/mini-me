@@ -32,8 +32,8 @@ OPEN_NEW = ["TEXT-CASE", "TEXT-BOND", "TEXT-HINT", "TEXT-HERIT"]
 
 # Base 42362e9e3 hashes: docs-only pass must not edit any game source.
 SOURCE_HASHES = {
-    "projects/hidden-gems-beta/src/shared/CardArt.luau": "5ec271601e174058",
-    "projects/hidden-gems/Shared/CardArt.luau": "5ec271601e174058",
+    "projects/hidden-gems-beta/src/shared/CardArt.luau": "a3e6baa7f86bf035",
+    "projects/hidden-gems/Shared/CardArt.luau": "a3e6baa7f86bf035",
     "projects/hidden-gems-beta/src/shared/Roster.luau": "3c3c53c21d9e0388",
     "projects/hidden-gems/Shared/Roster.luau": "3c3c53c21d9e0388",
     "projects/hidden-gems-beta/src/server/GirlCards.luau": "1cabb21acfe1ca1e",
@@ -76,7 +76,7 @@ def sections() -> list[str]:
 
 
 def labels() -> list[str]:
-    return re.findall(r"^## \d+\. ([A-Z-]+) - ", txt(DOC), re.M)
+    return re.findall(r"^## \d+\. ([A-Z0-9-]+) - ", txt(DOC), re.M)
 
 
 def summary() -> str:
