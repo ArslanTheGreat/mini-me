@@ -71,6 +71,23 @@ Outside-lane note: protected `MineLifeClient` gets its reset from `Equipped` and
 - Pass 98 Part A stands: BETA/map mismatch files, origin commits `cd93ddcee`, `8f0f137a2`, `439ef1ae3`, PickaxeSwing `RENDER_PRIORITY` +16 and old price/glimmer pins. Arslan and Boofy decision.
 - Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `MineLifeClient.luau`, `PickaxeLadder.luau`, `PickaxeTiers.luau`, `Save.luau`, ride, movement, mine, origin files, Boofy HUD files and `SAVE-LOCK.md` untouched.
 
-## Checks
+## Close-out (2026-12-19 19:06 CST (Saturday))
 
-Pending final runs. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+Fix commit `920d671e7`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.080s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.079s OK`.
+- Focused pickaxe: `Ran 2441 tests in 4.216s FAILED (failures=195, errors=56, skipped=227)`; 2421 baseline tests + 20 pass 106 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.345s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10655` tests (10635 at pass 105 merge + 20 pass 106).
+
+### Proof (`captures/pickaxe-feel-pass106/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 106 (owed on TahaLaptop and the owner's phone)
+1. Curve decision is for Arslan; no ladder edit in this pass.
+2. Gap check: wood 0.900 s, uranium 0.703 s; swap wood to uranium and click at once; rejoin and click at once; each uses its tier gap and no beat is skipped.
+3. Ready prints: `[Carry] feel pass 106 ready:` and `[Juice] feel pass 106 ready:` once at load, never on swings or in a fight.
+4. Arc visual only: uranium slash 20% bigger (radius 2.4 vs 2.0 studs) while hit reach stays 13 studs and damage numbers stay the same. R6 only, C0 only, no Right Shoulder.Transform, no R15.
