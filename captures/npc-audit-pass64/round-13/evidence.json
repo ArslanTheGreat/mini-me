@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Narrow two-row phone stays clear",
+  "fault": "Narrow 320x568 uses two bottom rows and must keep talk box clear.",
+  "fix": "Model confirms two-row bar, live rect and fit clear of banner, guide panel and bar.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

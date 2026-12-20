@@ -1,7 +1,15 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75 fresh origin merge `dc9a9d3d7` in `731d8ba9a` keeping both sides: count mirror 10958, status OK with art contract line
+
+- NPC audit pass 64 kept with card audit pass 75; merged count mirror 10958; status CARD LANE STATUS: OK with ART CONTRACT line; focused pass 75 20 OK; proof ledger clean; QUEUE OK; TEST ONLY, 0 Studio Play frames.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75 closed: artist art contract `docs/CARD-ART-CONTRACT.md`, dropped-art checker `python3 scripts/test/card_art_check.py <folder>`, scratch proof in captures/card-audit-pass75/, count mirror 10938, TEST ONLY
 
 - **Pass 75 closed (TEST ONLY).** Artifact `38a411c98`. Contract for all 43 girls with exact file name, folder, JPEG format, 132 x 200 px and 33:50 aspect, 512 KB max and one plain look sentence each; checker reports missing ids, wrong names, wrong aspect or size, too large and non-image files with one OK/FAIL summary; scratch proof in `/tmp` showed each case correctly and a 43-file perfect folder passed; nothing added under `assets/card-art`. Exact command and contract path in handoff/current and printed by `card_lane_status.py`. 20 fail-first then focused 20 OK, card suite 1647 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
 
+## Update 2026-12-19 19:48 CST (Saturday) (BUCK) - NPC audit pass 64 closed: banner active/clear attributes, shown-hint rect publish, live TalkBox fit and scratch hash guard proof, focused 20 OK, all NPC 1292 OK (skipped=172), count mirror 10875 (TEST ONLY)
+
+- **Pass 64 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS64.md`: base `647cd1e69`, fix/tests `8deda5ed2`. GuidanceHud publishes `HintBannerActive` and clears X/Y/W/H to 0 when no banner is drawn (clear, timer, guide hidden, GUI disabled); showNextHint publishes the shown hint's live rect and bannerRectNow matches layout; TalkBox reads active live rect only. Narrow 320/360 two-row phone fit checked; HudLayout untouched at ffa0; manifest updates only GuidanceHud hash; scratch one-byte HudLayout and Shop copies fail then restore with real files unchanged.
+- **Checks:** fail-first 20 of 20 failed; focused 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK (skipped=17); pass 60/61 40 OK; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass64/; 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Studio Play checklist owed.
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 third fresh origin merge `c7c55d0e3` in `5188c8b74` keeping both sides: count mirror 10918, status CARD LANE STATUS: OK
 
 - Map audit pass 66 kept with pass 74; merged count mirror 10918; status reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.

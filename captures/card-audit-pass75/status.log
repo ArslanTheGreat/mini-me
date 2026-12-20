@@ -8,7 +8,7 @@ PAIR FindGround: SAME
 PAIR Roster: SAME
 DRIFT GUARD OK
 CURRENCY GUARD OK
-COUNT MIRROR real=10938 readme=10938 feed=10938 OK
+COUNT MIRROR real=10958 readme=10958 feed=10958 OK
 ART CONTRACT: docs/CARD-ART-CONTRACT.md - check dropped art with: python3 scripts/test/card_art_check.py <folder>
 OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
 OPEN OWNER ITEM 2: HG_TalkOpen has no writer (reported only, outside lane).

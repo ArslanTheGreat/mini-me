@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "HUD pairs identical and pass 63 contract kept",
+  "fault": "BETA and map copies must stay byte-identical with the pass 63 contract.",
+  "fix": "GuidanceHud, TalkBox and HudLayout pairs match; active attributes and pass 63 publication remain.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

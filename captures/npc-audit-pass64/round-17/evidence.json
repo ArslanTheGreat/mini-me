@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "Scratch Shop one byte fails then restores",
+  "fault": "Guard proof must cover another read-only file on a scratch copy only.",
+  "fix": "Temp copy of Shop passes, one flipped byte fails, restore passes; real sha256 unchanged.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

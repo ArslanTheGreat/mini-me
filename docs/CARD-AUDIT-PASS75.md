@@ -1,6 +1,6 @@
 # Card Audit Pass 75 — artist art contract and dropped-art checker
 
-Base: `8a3c46632` (Card Audit Pass 74). Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. Nothing was added under `assets/card-art` in the repo.
+Base: `8a3c46632` (Card Audit Pass 74). Fresh origin `dc9a9d3d7` (NPC pass 64) merged keeping both sides in `731d8ba9a` before push. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround and Roster plus their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. Nothing was added under `assets/card-art` in the repo.
 
 ## Target 1 — art contract written for the artist
 
@@ -118,6 +118,6 @@ So pBuf and Arslan find the lane status, the contract and the checker in one pla
 ## Proof and close-out
 
 - 20 fail-first rounds ran on clean base `8a3c46632` and all failed before pass 75 artifacts existed (`captures/card-audit-pass75/fail-first.log`, `failures=20`).
-- Focused pass 75 tests: 20 OK. Full card suite: see captures. Count mirror updated in close-out.
+- Focused pass 75 tests: 20 OK. Full card suite: see captures. Count mirror 10958 after the fresh origin merge.
 - Scratch proof logs and checker output: `captures/card-audit-pass75/scratch.log`, `captures/card-audit-pass75/perfect.log`.
 - 20 TEST ONLY ledger rows, proof ledger check, queue check, board heading and count mirror handled in the close-out. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.

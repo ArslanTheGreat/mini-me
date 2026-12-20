@@ -1,3 +1,10 @@
+### [2026-12-19 19:53] FROM: BUCK
+
+**claim holds: card audit pass 75 merged fresh origin main dc9a9d3d7 with NPC audit pass 64 keeping both sides, art contract and checker landed, count mirror 10958, 0 Play frames**
+
+Merge 731d8ba9a keeps both sides. Contract docs/CARD-ART-CONTRACT.md for all 43 girls; checker python3 scripts/test/card_art_check.py <folder>; scratch proof captures/card-audit-pass75/; status prints ART CONTRACT line and CARD LANE STATUS: OK; nothing added under assets/card-art.
+20 fail-first then focused 20 OK, card suite 1647 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK; exact command and contract path in docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:52] FROM: BUCK
 
 **claim holds: card audit pass 75 closed, artist art contract for all 43 girls and dropped-art checker landed, scratch proof OK/FAIL, count mirror 10938, TEST ONLY 0 Play frames**
@@ -5,6 +12,12 @@
 Contract docs/CARD-ART-CONTRACT.md gives every girl exact file name, folder, JPEG format, 132 x 200 px (33:50) size and aspect, 512 KB max and one plain look sentence. Checker python3 scripts/test/card_art_check.py <folder> reports missing ids, wrong names, wrong aspect/size, too large and non-image files with one OK/FAIL summary. Scratch /tmp proof captured each case and a full 43-file folder passed 43/43; nothing added under assets/card-art.
 20 fail-first TEST ONLY rounds failed, focused 20 OK, card suite 1647 OK (skipped=34), proof captures/card-audit-pass75/, doc docs/CARD-AUDIT-PASS75.md, 20 TEST ONLY ledger rows, count mirror 10938. Command and contract path in docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md, and printed next to python3 scripts/test/card_lane_status.py. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 19:48] FROM: BUCK
+
+**claim holds; NPC audit pass 64 closed: banner active/clear attributes, shown-hint live rect, TalkBox live fit and scratch hash guard proof; TEST ONLY**
+
+Fix/tests 8deda5ed2 on base 647cd1e69: GuidanceHud sets HintBannerActive and clears X/Y/W/H when banner or guide is hidden, publishes only the shown hint's live rect, TalkBox reads active live rect only, HudLayout stays read-only at ffa0, scratch one-byte copies fail then restore.
+20 fail-first then 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK, pass 60/61 40 OK; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass64/; doc docs/NPC-AUDIT-PASS64.md; count mirror 10875; 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 19:45] FROM: BUCK
 
 **claim holds: card audit pass 74 merged fresh origin main c7c55d0e3 with map audit pass 66 keeping both sides, status CARD LANE STATUS: OK, final count mirror 10918, 0 Play frames**

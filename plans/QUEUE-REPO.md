@@ -1,4 +1,9 @@
+## Update 2026-12-20 CST (BUCK) - card audit pass 75 fresh origin merge `dc9a9d3d7` keeping both sides in `731d8ba9a`, merged count mirror 10958, status CARD LANE STATUS: OK with art contract line
+
 ## Update 2026-12-20 CST (BUCK) - card audit pass 75 closed: artist art contract for 43 girls, dropped-art checker and scratch proof in captures/card-audit-pass75/, count mirror 10938 (TEST ONLY)
+## 2026-12-19 19:48 CST (Saturday) - NPC audit pass 64 closed (TEST ONLY)
+
+- NPC audit pass 64 landed on base 647cd1e69 with fix/tests 8deda5ed2: HintBannerActive plus cleared HintBannerX/Y/W/H when guide hidden or banner down, live rect published only for the hint that actually shows, TalkBox reads the active live rect only, narrow two-row phone fit checked, and scratch one-byte hash guard proof fails then restores; HudLayout read-only and untouched; 20 fail-first then focused 20 OK, all NPC 1292 OK (skipped=172), count mirror 10875, proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/npc-audit-pass64/, doc NPC-AUDIT-PASS64.md.
 
 ## Update 2026-12-20 CST (BUCK) - card audit pass 74 third fresh origin merge `c7c55d0e3` keeping both sides in `5188c8b74`, merged count mirror 10918, status CARD LANE STATUS: OK
 

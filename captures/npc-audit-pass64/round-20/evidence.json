@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "Pass 64 end-to-end static contract",
+  "fault": "Final check of active attributes, shown-hint rect, live fit and guard.",
+  "fix": "All target markers present, inactive attrs null, scratch guard model passes, narrow live fit clear.",
+  "fix_commit": "8deda5ed2",
+  "base_merge": "647cd1e69",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

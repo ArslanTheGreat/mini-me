@@ -755,6 +755,7 @@ end
 -- Pass 51: HudLayout.talkBox still measures the old fixed guideRect. Use the real guide panel for
 -- the current viewport so the box never sits on the guide card or its hint at 320 px wide.
 -- Pass 63 target 1: read the banner rect GuidanceHud publishes on its own GUI.
+-- Pass 64 target 3: read the live rect only and ignore it when GuidanceHud says no banner is up.
 local function publishedHintBanner()
 	local okRect, hintRect = pcall(function()
 		local ph = playerGui
@@ -762,11 +763,12 @@ local function publishedHintBanner()
 			ph = player:WaitForChild("PlayerGui", 1)
 		end
 		local guide = ph and ph:FindFirstChild("GuideHud")
+		local active = guide and guide:GetAttribute("HintBannerActive")
 		local x = guide and guide:GetAttribute("HintBannerX")
 		local y = guide and guide:GetAttribute("HintBannerY")
 		local w = guide and guide:GetAttribute("HintBannerW")
 		local h = guide and guide:GetAttribute("HintBannerH")
-		if type(x) == "number" and type(y) == "number" and type(w) == "number" and type(h) == "number" then
+		if active == true and type(x) == "number" and type(y) == "number" and type(w) == "number" and type(h) == "number" and w > 0 and h > 0 then
 			return { x = x, y = y, w = w, h = h }
 		end
 		return nil
