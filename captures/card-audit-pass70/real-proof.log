@@ -1,0 +1,52 @@
+Card Audit Pass 70 real proof
+Sun Dec 20 00:34:01 UTC 2026
+--- base
+b2ab1200c
+--- mirror
+GirlCompanions BETA/map byte-identical
+--- source guards
+54:local ZONE_SNAP_DISTANCE = 48
+56:local RIDE_FOLLOW_RATE = 18
+57:local RIDE_CLEARANCE = 4.2
+58:local NPC_CLEARANCE = 4.5
+59:local NPC_NEAR = 14
+814:local function isRiding(rootPart)
+854:local function rideAsideCFrame(rootPart, target, index, riding)
+870:	local need = RIDE_CLEARANCE + (slot - 1) * 0.8
+882:local function collectNpcPrompts(now)
+902:local function avoidNpcCFrame(rootPart, target, now)
+907:	local prompts = collectNpcPrompts(now)
+909:	local best = NPC_NEAR * NPC_NEAR
+926:	if dist < NPC_CLEARANCE then
+933:		cand = Vector3.new(nearest.X + flatDir.X * NPC_CLEARANCE, cand.Y, nearest.Z + flatDir.Z * NPC_CLEARANCE)
+941:		if along > 0 and side < NPC_CLEARANCE then
+948:			cand = Vector3.new(rootPos.X + dir.X * along + rightFlat.X * NPC_CLEARANCE, cand.Y, rootPos.Z + dir.Z * along + rightFlat.Z * NPC_CLEARANCE)
+961:local function enforceSingleCards()
+989:local function snapCompanionFollow()
+991:	enforceSingleCards()
+1013:	enforceSingleCards()
+1203:	enforceSingleCards()
+1295:	enforceSingleCards()
+1303:	enforceSingleCards()
+1309:	workspace:GetAttributeChangedSignal("HG_Zone"):Connect(function()
+1311:		snapCompanionFollow()
+1317:	player:GetAttributeChangedSignal("BETA_TravelState"):Connect(function()
+1319:		snapCompanionFollow()
+1362:		if lastRootPos and (rootPos - lastRootPos).Magnitude > ZONE_SNAP_DISTANCE then
+1363:			snapCompanionFollow()
+1366:		local riding = isRiding(r)
+1393:			target = rideAsideCFrame(r, target, i, riding)
+1394:			target = avoidNpcCFrame(r, target, t0 + t)
+1400:				local followRate = if riding then RIDE_FOLLOW_RATE else FOLLOW_RATE
+--- pass70 tests
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+--- full card suite
+.................................................................ssssssss...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................sssss.......ssssssssssssssssss........................sss...
+----------------------------------------------------------------------
+Ran 1544 tests in 2.158s
+
+OK (skipped=34)

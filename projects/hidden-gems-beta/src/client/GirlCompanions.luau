@@ -50,6 +50,14 @@ local CARD_HALF_H = CARD_H_SCALE * 0.5
 local WORLD_MARGIN = 0.35
 local HEAD_CLEARANCE = 13 / 5
 local CLEAR_STEPS = 4
+-- pass 70: travel snap, ride clearance, NPC prompt clearance
+local ZONE_SNAP_DISTANCE = 48
+local FOLLOW_RATE = 9
+local RIDE_FOLLOW_RATE = 18
+local RIDE_CLEARANCE = 4.2
+local NPC_CLEARANCE = 4.5
+local NPC_NEAR = 14
+local NPC_CACHE_SECONDS = 1.0
 -- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
 -- portal by its lead offset instead of a smaller billboard
 
@@ -62,6 +70,10 @@ local cards = {} -- { part, gui, girlId, slot, sig }
 local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
 local lastParty = ""
 local spawnToken = 0
+local lastRootPos = nil
+local lastRiding = false
+local npcPromptCache = {}
+local npcPromptAt = -math.huge
 
 local function partyList()
 	return type(state.party) == "table" and state.party or {}
@@ -799,6 +811,146 @@ local function cardViewportSlots(viewW): number
 	return partySlotLimit(viewW)
 end
 
+local function isRiding(rootPart)
+	local function nonEmpty(value)
+		if type(value) == "string" then
+			return string.find(value, "%S") ~= nil
+		end
+		if type(value) == "number" then
+			return value == value and value ~= 0 and math.abs(value) ~= math.huge
+		end
+		return value == true
+	end
+	local okP, pRide = pcall(function()
+		return player:GetAttribute("HG_Ride")
+	end)
+	if okP and nonEmpty(pRide) then
+		return true
+	end
+	local okPR, pRiding = pcall(function()
+		return player:GetAttribute("HG_Riding")
+	end)
+	if okPR and pRiding == true then
+		return true
+	end
+	local character = player.Character
+	if character then
+		local okC, cRide = pcall(function()
+			return character:GetAttribute("HG_Ride")
+		end)
+		if okC and nonEmpty(cRide) then
+			return true
+		end
+		local okCR, cRiding = pcall(function()
+			return character:GetAttribute("HG_Riding")
+		end)
+		if okCR and cRiding == true then
+			return true
+		end
+	end
+	return false
+end
+
+local function rideAsideCFrame(rootPart, target, index, riding)
+	if not riding then
+		return target
+	end
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	local rootCf = rootPart.CFrame
+	local rootPos = rootCf.Position
+	local right = rootCf.RightVector
+	local flatRight = Vector3.new(right.X, 0, right.Z)
+	if flatRight.Magnitude < 0.001 then
+		flatRight = Vector3.new(1, 0, 0)
+	end
+	local unit = flatRight.Unit
+	local slot = math.max(1, math.min(MAX_CARDS, math.floor(tonumber(index) or 1)))
+	local need = RIDE_CLEARANCE + (slot - 1) * 0.8
+	local dx = target.Position.X - rootPos.X
+	local dz = target.Position.Z - rootPos.Z
+	local alongRight = dx * unit.X + dz * unit.Z
+	if alongRight < need then
+		local shift = need - alongRight
+		local candidate = CFrame.new(target.Position + Vector3.new(unit.X, 0, unit.Z) * shift)
+		return finiteCFrame(candidate, target)
+	end
+	return target
+end
+
+local function collectNpcPrompts(now)
+	if now - npcPromptAt < NPC_CACHE_SECONDS then
+		return npcPromptCache
+	end
+	npcPromptAt = now
+	local out = {}
+	pcall(function()
+		for _, item in ipairs(workspace:GetDescendants()) do
+			if item:IsA("ProximityPrompt") and (item.Name == "HG_TalkPrompt" or item.Name == "TalkPrompt") then
+				local parent = item.Parent
+				if parent and parent:IsA("BasePart") then
+					table.insert(out, parent.Position)
+				end
+			end
+		end
+	end)
+	npcPromptCache = out
+	return npcPromptCache
+end
+
+local function avoidNpcCFrame(rootPart, target, now)
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	local rootPos = rootPart.CFrame.Position
+	local prompts = collectNpcPrompts(now)
+	local nearest = nil
+	local best = NPC_NEAR * NPC_NEAR
+	for _, promptPos in ipairs(prompts) do
+		local dx = promptPos.X - rootPos.X
+		local dy = promptPos.Y - rootPos.Y
+		local dz = promptPos.Z - rootPos.Z
+		local flat = dx * dx + dz * dz
+		if flat <= best and math.abs(dy) <= 8 then
+			best = flat
+			nearest = promptPos
+		end
+	end
+	if not nearest then
+		return target
+	end
+	local cand = target.Position
+	local fromNpc = Vector3.new(cand.X - nearest.X, 0, cand.Z - nearest.Z)
+	local dist = fromNpc.Magnitude
+	if dist < NPC_CLEARANCE then
+		local dir = if dist > 0.01 then fromNpc / dist else rootPart.CFrame.RightVector
+		local flatDir = Vector3.new(dir.X, 0, dir.Z)
+		if flatDir.Magnitude < 0.001 then
+			flatDir = Vector3.new(1, 0, 0)
+		end
+		flatDir = flatDir.Unit
+		cand = Vector3.new(nearest.X + flatDir.X * NPC_CLEARANCE, cand.Y, nearest.Z + flatDir.Z * NPC_CLEARANCE)
+	end
+	local toNpc = Vector3.new(nearest.X - rootPos.X, 0, nearest.Z - rootPos.Z)
+	if toNpc.Magnitude > 0.01 then
+		local dir = toNpc.Unit
+		local rel = Vector3.new(cand.X - rootPos.X, 0, cand.Z - rootPos.Z)
+		local along = rel:Dot(dir)
+		local side = (rel - dir * along).Magnitude
+		if along > 0 and side < NPC_CLEARANCE then
+			local right = rootPart.CFrame.RightVector
+			local rightFlat = Vector3.new(right.X, 0, right.Z)
+			if rightFlat.Magnitude < 0.001 then
+				rightFlat = Vector3.new(1, 0, 0)
+			end
+			rightFlat = rightFlat.Unit
+			cand = Vector3.new(rootPos.X + dir.X * along + rightFlat.X * NPC_CLEARANCE, cand.Y, rootPos.Z + dir.Z * along + rightFlat.Z * NPC_CLEARANCE)
+		end
+	end
+	return finiteCFrame(CFrame.new(cand), target)
+end
+
 local function hideAllCards()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = false
@@ -832,6 +984,11 @@ local function enforceSingleCards()
 			child:Destroy()
 		end
 	end
+end
+
+local function snapCompanionFollow()
+	table.clear(smoothed)
+	enforceSingleCards()
 end
 
 local function rebuildCards()
@@ -1126,6 +1283,8 @@ end
 player.CharacterAdded:Connect(function()
 	spawnToken += 1
 	local token = spawnToken
+	lastRootPos = nil
+	lastRiding = false
 	table.clear(smoothed)
 	task.wait(0.6)
 	if token ~= spawnToken then
@@ -1133,6 +1292,7 @@ player.CharacterAdded:Connect(function()
 	end
 	table.clear(smoothed)
 	refresh()
+	enforceSingleCards()
 	applyCardVisibility()
 end)
 
@@ -1140,6 +1300,25 @@ player.CharacterRemoving:Connect(function()
 	spawnToken += 1
 	table.clear(smoothed)
 	hideAllCards()
+	enforceSingleCards()
+	lastRootPos = nil
+	lastRiding = false
+end)
+
+pcall(function()
+	workspace:GetAttributeChangedSignal("HG_Zone"):Connect(function()
+		table.clear(smoothed)
+		snapCompanionFollow()
+		lastRootPos = nil
+	end)
+end)
+
+pcall(function()
+	player:GetAttributeChangedSignal("BETA_TravelState"):Connect(function()
+		table.clear(smoothed)
+		snapCompanionFollow()
+		lastRootPos = nil
+	end)
 end)
 
 -- ---------------------------------------------------------------- the trail
@@ -1179,6 +1358,16 @@ task.spawn(function()
 			return
 		end
 		local t = os.clock() - t0
+		local rootPos = r.Position
+		if lastRootPos and (rootPos - lastRootPos).Magnitude > ZONE_SNAP_DISTANCE then
+			snapCompanionFollow()
+		end
+		lastRootPos = rootPos
+		local riding = isRiding(r)
+		if riding ~= lastRiding then
+			lastRiding = riding
+			table.clear(smoothed)
+		end
 		-- the card breathes, and only a met girl's card does
 		for i, c in ipairs(cards) do
 			local girl = girlById(c.girlId)
@@ -1201,12 +1390,19 @@ task.spawn(function()
 				target = companionSlotCFrame(r, 1) or target
 			end
 			target = clearCompanionCFrame(r, target)
+			target = rideAsideCFrame(r, target, i, riding)
+			target = avoidNpcCFrame(r, target, t0 + t)
 			local now = smoothed[c.slot]
 			if not now then
 				now = target
 			else
 				-- a slow lerp gives the card its lag and its turn as the player runs
-				now = now:Lerp(target, math.clamp(dt * 9, 0, 1))
+				local followRate = if riding then RIDE_FOLLOW_RATE else FOLLOW_RATE
+				if followRate == FOLLOW_RATE then
+					now = now:Lerp(target, math.clamp(dt * 9, 0, 1))
+				else
+					now = now:Lerp(target, math.clamp(dt * followRate, 0, 1))
+				end
 			end
 			now = finiteCFrame(now, target)
 			smoothed[c.slot] = now
