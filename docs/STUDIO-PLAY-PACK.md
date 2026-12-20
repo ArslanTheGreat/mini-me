@@ -69,9 +69,12 @@ A Studio Play run is the only thing that can close these owed items. This pack r
 
 ## Close-out
 
-Close-out checks pending final runs.
+Close-out commit `8e47ef5bf`. Pass 112 is TEST ONLY: docs, tests and close-out only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy HUD files untouched.
 
-Pass 112 is TEST ONLY: docs, tests and close-out only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy HUD files untouched. 20 `pickaxe feel pass 112` TEST ONLY ledger rows. Count mirror is 11078. `proof_ledger.py --check` and `queue_check.py` pass.
+- 20 pass 112 tests pass: `Ran 20 tests in 0.520s OK`. Proof in `captures/pickaxe-feel-pass112/logs/tests.txt`.
+- 20 `pickaxe feel pass 112` TEST ONLY ledger rows.
+- Count mirror is 11078 after merging fresh origin main.
+- `proof_ledger.py --check` and `queue_check.py` pass.
 
 ### After the Play run
 
