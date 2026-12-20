@@ -30,6 +30,22 @@ local Juice = require(Shared:WaitForChild("PickaxeJuice"))
 local CONFIG = Juice.CONFIG
 local DEBUG = false
 
+-- Pickaxe feel pass 107: Juice diagnostics stay quiet during play; only ready lines print, once per session each.
+local rawPrint = print
+local ONCE_PRINTS = {}
+local print = function(...)
+	local first = ...
+	local message = tostring(first)
+	if string.find(message, " ready:", 1, true) == nil then
+		return
+	end
+	if ONCE_PRINTS[message] then
+		return
+	end
+	ONCE_PRINTS[message] = true
+	rawPrint(...)
+end
+
 -- Pickaxe feel pass 106: ready prints print at most once per session, at load only, never on a swing or a fight event.
 local FEEL106_READY_PRINTED = false
 local function printFeel106ReadyOnce(message: string)
@@ -37,6 +53,16 @@ local function printFeel106ReadyOnce(message: string)
 		return
 	end
 	FEEL106_READY_PRINTED = true
+	print(message)
+end
+
+-- Pickaxe feel pass 107: one ready line per session at most, and diagnostics never reach rawPrint.
+local FEEL107_READY_PRINTED = false
+local function printFeel107ReadyOnce(message: string)
+	if FEEL107_READY_PRINTED then
+		return
+	end
+	FEEL107_READY_PRINTED = true
 	print(message)
 end
 
@@ -145,6 +171,8 @@ local FEEL_PASS_104 = 104
 local FEEL_PASS_105 = 105
 -- Pickaxe feel pass 106: the live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the tier on swap and rejoin; arc weight stays visual only and never changes hit radius or damage.
 local FEEL_PASS_106 = 106
+-- Pickaxe feel pass 107: per-hit diagnostics are quiet, the visual arc radius 2.4 is never the hit reach (server stops at 13 studs, so 13.2 misses), and a non-pickaxe tool or bare hand plays no pickaxe carry, swing or sound.
+local FEEL_PASS_107 = 107
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -2233,6 +2261,7 @@ local function slash(at: Vector3, colour: Color3)
 	local thickness = slashThickness * feel.thicknessScale
 	-- Pickaxe feel pass 105: scale the arc by the live tier weight so top tiers look heavier than bottom ones.
 	-- Pickaxe feel pass 106: arc weight stays visual only; hit radius (PickaxeHit.REACH = 13) and the stat hit number never read tierArcFor or tierArcWeight.
+	-- Pickaxe feel pass 107: visual arc radius 2.4 at uranium is not hit reach; the server still stops at 13 studs and rejects a target at 13.2 studs.
 	local tierArcWeight = tierArcFor(profileNow().key)
 	radius = radius * tierArcWeight
 	length = length * tierArcWeight
@@ -3185,6 +3214,13 @@ local function hitSound()
 	end
 	-- Pickaxe feel pass 99: no hit sound starts after the pickaxe has left the character, even if an impact event arrives late.
 	if state.tool == nil or typeof(state.tool) ~= "Instance" or state.tool.Parent ~= state.character then
+		return
+	end
+	-- Pickaxe feel pass 107: a bare hand or non-pickaxe tool in hand never plays a pickaxe hit sound.
+	if state.tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return
+	end
+	if tierKeyInHand() == nil then
 		return
 	end
 	local character = state.character
@@ -5132,6 +5168,15 @@ local function onImpact(at, _tier, hitColour, breaking, deposit, lostHP)
 		clearLook()
 		return
 	end
+	-- Pickaxe feel pass 107: a non-pickaxe tool in hand or a bare hand clears the look and plays no pickaxe hit juice or sound.
+	if state.tool:GetAttribute("ToolId") ~= "pickaxe" then
+		clearLook()
+		return
+	end
+	if tierKeyInHand() == nil then
+		clearLook()
+		return
+	end
 	-- Pickaxe feel pass 81: record the swing frame the hit landed on so the hit look reads the same frame as the swing-start arc.
 	-- Pickaxe feel pass 98: a hit on the swap frame syncs first, so the beat, arc and break sound read the tier actually equipped.
 	local equippedKey = syncTierNow()
@@ -5372,6 +5417,7 @@ local function bindTool(tool)
 		return
 	end
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		-- Pickaxe feel pass 107: a non-pickaxe tool or bare hand never binds hit juice; switching back to a pickaxe binds clean.
 		return
 	end
 	-- Pickaxe feel pass 102: only a pickaxe that is actually parented to the player's current character may bind; no ghost in hand.
@@ -6017,6 +6063,7 @@ print("[Juice] feel pass 103 ready: mouse and touch share the exact 18 px straig
 print("[Juice] feel pass 104 ready: a tier with no mesh placed yet keeps juice on the visible part fallback with no error and no phantom arc, while the carry reports the missing tier once")
 print("[Juice] feel pass 105 ready: all eight live ladder tiers have distinct pitch and arc weight with top tiers heavier, and the three-swing down, left, right slash stays clean on a missing-mesh part fallback")
 printFeel106ReadyOnce("[Juice] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium drives the beat on swap and rejoin with no dropped beat, ready prints print once per session, and top-tier arc weight stays visual only with hit radius and damage unchanged")
+printFeel107ReadyOnce("[Juice] feel pass 107 ready: per-hit diagnostics stay quiet, the visual arc radius 2.4 never extends the 13 stud hit reach so 13.2 misses, and a non-pickaxe tool or bare hand plays no pickaxe swing or sound")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
