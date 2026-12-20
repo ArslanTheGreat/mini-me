@@ -1,3 +1,7 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 79 fresh origin merge `1eeb1d148` (NPC audit pass 67) keeping both sides in `301fad246`, merged count mirror 11238, status OK, TEST ONLY
+
+- **Pass 79 fresh origin merge (TEST ONLY).** Origin `1eeb1d148` (NPC audit pass 67) merged keeping both sides in `301fad246`; merged count mirror `11238` Python tests (origin 11218 + 20 pass 79); focused 20 OK, proof ledger clean, QUEUE OK, `CARD LANE STATUS: OK` 8/8 pairs SAME. 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## 2026-12-19 22:09 CST (Saturday) (BUCK) - NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt arbitration, phone touch clearance and travel wait gate, focused 20 OK, all NPC 1347 OK (skipped=172), count mirror 11218 (TEST ONLY)
 
 - **Pass 67 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS67.md`: base `b0fddc0f7`, fix/tests `71dfa6175`, fresh origin `5ce298add` (pickaxe 113, map 69; card 78 not present) merged in `59073a4ea` keeping both sides. Target 1: card page, shop and outfitters hide the DeepWell prompt, which appears once after close only in range. Target 2: NPC and DeepWell prompts at 320x568 show exactly one, nearer wins, other shows after walking away with no stack or loss. Target 3: 296x44 button clear of stick, jump, bottom row and party card edge; hidden GUI steals no tap, near empty taps reach camera. Target 4: prompt waits for travel wait line, shows once after, stops clean with no ghost if travelling away mid-wait.

@@ -87,3 +87,7 @@ No layout, size, colour or font edit was made. No real art file was added.
 - Taste calls for Arslan are listed in `docs/CARD-TEXT-AUDIT.md` with a one line recommendation each; no taste change was made.
 - The 21 missing girls still need real Roblox image ids in `docs/CARD-ART-UPLOAD.md`; do not invent an id.
 - TahaLaptop Studio Play checks are still owed: full card lane, Great Tree route/death/travel, card page overlay and older phone checks.
+
+## Fresh origin check before push
+
+Origin `1eeb1d148` (NPC audit pass 67) merged keeping both sides in `301fad246`. Conflicting board, README, handoff, current, queue and progress checks kept both sides; merged count mirror `11238` Python tests (origin 11218 + 20 pass 79). Focused pass 79 20 OK; proof ledger clean; `QUEUE OK`; `CARD LANE STATUS: OK` 8/8 pairs SAME, count mirror OK. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
