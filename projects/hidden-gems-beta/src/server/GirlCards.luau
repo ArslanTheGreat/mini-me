@@ -28,8 +28,8 @@ local FIND_CREST_LIFT = 2.4
 local FIND_LABEL_LIFT = 3.4
 local FIND_LIGHT_RANGE = math.sqrt(MEET_RADIUS * MEET_RADIUS + FIND_CREST_LIFT * FIND_CREST_LIFT)
 -- Pass 59: a first find pays Shards and EXP once; a repeat find pays nothing.
-local FIRST_FIND_SHARDS = 25
-local FIRST_FIND_EXP = 3
+local FIRST_FIND_SHARDS = Roster.firstFindAward.shards
+local FIRST_FIND_EXP = Roster.firstFindAward.exp
 -- Pass 59: old saves used the first three ids before the 43 girl table landed.
 local LEGACY_IDS = { miner = "mica", fighter = "pippa" }
 
@@ -440,13 +440,13 @@ local function awardFirstFind(player, g)
 	end
 	local source = "first find " .. tostring(g.id)
 	local okShards, shardResult, shardErr = pcall(function()
-		return Wallet.add(player, "shards", FIRST_FIND_SHARDS, source)
+		return Wallet.add(player, Roster.walletKeys.shards, FIRST_FIND_SHARDS, source)
 	end)
 	if not okShards then
 		print("[Cards] first find shards failed: " .. tostring(shardResult))
 	end
 	local okExp, expResult, expErr = pcall(function()
-		return Wallet.add(player, "exp", FIRST_FIND_EXP, source)
+		return Wallet.add(player, Roster.walletKeys.exp, FIRST_FIND_EXP, source)
 	end)
 	if not okExp then
 		print("[Cards] first find exp failed: " .. tostring(expResult))

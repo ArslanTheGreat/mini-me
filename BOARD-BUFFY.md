@@ -1,9 +1,29 @@
 ### [2026-12-19 18:19] FROM: BUCK
 
+**claim holds; NPC audit pass 58 merged fresh origin main  with card 68, pickaxe 103 and map 60 keeping both sides, TEST ONLY**
+
+Merged pass 58 close-out cd71213b9 with origin main ; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10435.
+Focused 20 OK, all NPC 1172 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:19] FROM: BUCK
+
 **claim holds; NPC audit pass 58 closed: 20 fresh TEST ONLY hint gap clear, held prompt range, shared E cooldown and cached facing ray budget, 0 Play frames**
 
 Fix/tests bb099e726 on base d35355ce0: Guidance clear cancels queued hints and ghost banners; TalkBox restores a held prompt once only in range; shared E cooldown returns the talk prompt next press; People caches facing rays with a 4-ray unit per 0.25s.
 Focused 20 OK, all NPC 1172 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc docs/NPC-AUDIT-PASS58.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 00:13] FROM: BUCK
+
+**claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**
+
+Fix/tests 9e47005fd; merge fresh origin main d35355ce0 in 566cadb65 keeping card audit passes 66 and 67, Pickaxe Feel pass 102, NPC audit pass 57 and map audit pass 60; map suite 1941 OK (skipped=825); focused 20 OK; real TravelDoors and Wildlife audio headless proofs OK; count mirror 10394 (origin 10374 + 20); proof ledger clean; QUEUE OK.
+Wildlife.luau map-only with no BETA copy; TravelDoors map and BETA copies byte-identical with the same disabled-door guard and no mine block difference; 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Studio Play checklist for pass 60 items 1-4 plus owed pass 45-59 items; mine, mine mouth, movement, Boofy read-only files and protected Pickaxe/Tools/PickaxeJuice untouched.
+
+### [2026-12-19 23:55] FROM: BUCK
+
+**claim holds: map audit pass 60 claim, 20 fail-first rounds on TravelDoors headless proof, ten zone changes folder and Sound cleanup, missing SoundAsset id warning and player leave mid-cue cleanup, TEST ONLY 0 Play frames**
+
+Targets: full TravelDoors headless run with real data proves walk cue, ride cue, fast retry no double play, disabled door silent and rolloff at edge range saved under captures; ten zone changes keep exactly one wildlife audio folder per player with one set of Sounds and no leak; a missing SoundAsset id skips quietly with at most one warning without breaking zone audio; a player leaving mid-cue stops cue and cleans folder while other players hear no change.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 465331df4; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ### [2026-12-19 18:08] FROM: BUCK
 
@@ -18,6 +38,13 @@ Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Merged pass 57 origin merge 1655e86c4 with origin main a287ce4c9; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10354.
 Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+### [2026-12-19 18:15] FROM: BUCK
+
+**claim holds: card audit pass 68 closed, first find pays 25 Shards + 3 EXP not Glimmer, live exp key proof, old glimmer save loads exp, W_EXP HUD path, currency drift guard, 20 rounds OK, card suite 1504 OK (skipped=34), count mirror 10415, 0 Play frames**
+
+Target 1 live keys shards/exp/lumen, award writes key exp; glimmer active keys 0, legacy migration aliases only. Target 2 take pays exp, HUD reads W_EXP, old save loads exp. Target 3 lane glimmer 0 and exp lines reported; Save/HUD/Gemkin report only.
+Target 4 Roster one key source + drift guard fails on mismatch. Fresh origin 55971c75a checked; proof ledger clean, QUEUE OK; Android phone Play check and corrected pass 59 25 Shards + 3 EXP once confirmation owed.
+
 ### [2026-12-19 18:05] FROM: BUCK
 
 **claim holds: card audit pass 67 closed, 1.5 margin walk flips once, named tap takes prompt girl both sides, full party phone swap clean, disconnect saves find, 20 rounds OK, card suite 1483 OK (skipped=34), count mirror 10354, 0 Play frames**

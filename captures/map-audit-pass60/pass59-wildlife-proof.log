@@ -1,0 +1,9 @@
+REAL Wildlife.luau LOADED: creatures=19
+OUT OF RANGE NEVER PLAYS: 0
+IN RANGE PLAYS: 1
+NO ARRIVAL BURST: 1
+ARRIVAL CLEAN SET: 1
+TWO PLAYERS OWN ZONE OK: 1
+TWO PLAYERS OWN ZONE: WildlifeCue_sky_ray | WildlifeCue_pine_stag
+OUTSIDE PLAYER NEVER PLAYED: 0
+PASS59 WILDLIFE HEADLESS PROOF OK: in range plays, out of range never plays, no arrival burst, two players own zone

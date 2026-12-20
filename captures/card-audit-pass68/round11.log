@@ -1,0 +1,17 @@
+test_one_key_source (__main__.T.test_one_key_source) ... FAIL
+
+======================================================================
+FAIL: test_one_key_source (__main__.T.test_one_key_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass68_round11.py", line 10, in test_one_key_source
+    doc = report_text(self)
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass68_pin.py", line 37, in report_text
+    case.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS68.md must exist with the pass 68 report")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS68.md must exist with the pass 68 report
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
