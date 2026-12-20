@@ -15,6 +15,15 @@ Checks:
 - Pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
 - Map suite: `map-suite.log` -> `Ran 1981 tests in 0.946s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited TravelDoors and ZoneSoundscape files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported only.
-- Count mirror: 10515 (origin 10495 + 20) before any late origin merge.
+- Count mirror: 10555 (origin 10535 + 20) after origin `0596b8e77` merged keeping both sides in `4b3d27e10` before any late origin merge.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 62` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS62.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
+
+
+## Merged checks after fresh origin `0596b8e77`
+
+- Fresh origin `main` advanced to `0596b8e77` (pickaxe feel pass 104, NPC audit pass 59 and their merges) before push; merged keeping both sides in `4b3d27e10`.
+- `merged-focused.log`: `Ran 20 tests in 0.002s OK`.
+- `merged-map-suite.log`: `Ran 1981 tests in 0.879s OK (skipped=825)`.
+- `merged-pickaxe104-focused.log`, `merged-npc59-focused.log`: each `Ran 20 tests ... OK`.
+- Final count mirror 10555 (origin 10535 + 20); README has one clean count line 10555; TravelDoors map/BETA byte-identical; ZoneSoundscape map-only; PickaxeCarry and ToolOwn unchanged from origin.

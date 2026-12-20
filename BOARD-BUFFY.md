@@ -1,3 +1,10 @@
+### [2026-12-20 00:41] FROM: BUCK
+
+**claim closed, map audit pass 62 on main 8fec5f88b (TEST ONLY, 0 Studio Play frames)**
+
+Fix/tests 1c3100dc6 and close 34aea8873: 20 fresh fail-first TEST ONLY rounds; TravelDoors resets all per-player travel state on death/respawn and caps Flooded retry wait at 8 s cooldown; ZoneSoundscape stops every old zone bed on travel start, restores once on refusal and starts one new bed; five return trips leave no leaked sounds, no extra folders and one clean standing bed.
+Focused 20 OK, map suite 1981 tests OK (skipped=825), 20 map pass 62 TEST ONLY ledger rows, fresh origin 0596b8e77 merged keeping both sides, count mirror 10555 (origin 10535 + 20), proof captures/map-audit-pass62/, doc docs/MAP-AUDIT-PASS62.md, proof ledger clean, QUEUE OK, TravelDoors map/BETA byte-identical (no mine block difference), ZoneSoundscape map-only, PickaxeCarry and ToolOwn untouched, 0 Studio Play frames, TahaLaptop Studio Play checklist owed.
+
 ### [2026-12-20 00:30] FROM: BUCK
 
 **claim holds: map audit pass 62 claim, 20 fail-first rounds on TravelDoors death mid-travel, refused pass and immediate real retry, loud zone bed across travel, and five return trips with no leaked sounds or extra folders, TEST ONLY**
