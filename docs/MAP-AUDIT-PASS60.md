@@ -2,7 +2,7 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `465331df4` after a fresh origin fetch (origin unchanged at `465331df4`).
 - **Fix/tests commit:** `9e47005fd`.
-- **Status:** repo side closed; push pending final fresh origin fetch and merge.
+- **Status:** repo side closed; fresh origin/main `d35355ce0` (card audit passes 66 and 67, Pickaxe Feel pass 102, NPC audit pass 57) merged keeping both sides in `566cadb65`; final count mirror 10394 (origin 10374 + 20); push pending final fresh origin fetch.
 - **Scope:** map sound lanes only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Targets and result
@@ -22,7 +22,7 @@
 - Pass 59 Wildlife proof OK (`pass59-wildlife-proof.log`); pass 59 respawn proof OK (`pass59-respawn-proof.log`).
 - Map suite: `Ran 1941 tests in 1.028s OK (skipped=825)` (`map-suite.log`), 0 failures, 0 errors.
 - Luau parse check on edited files: 0 SyntaxError lines (`luau-parse.log`; unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
-- Count mirror: 10314 (origin 10294 + 20 pass 60 tests) before any late origin merge.
+- Count mirror: 10394 after origin d35355ce0 merged keeping both sides in 566cadb65 (origin 10374 + 20 pass 60 tests).
 - 20 `map pass 60` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Remaining map-suite failures

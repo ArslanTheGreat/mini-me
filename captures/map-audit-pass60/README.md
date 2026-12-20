@@ -14,6 +14,7 @@ Checks:
 - Pass 59 respawn headless proof still OK: `pass59-respawn-proof.log` -> `PASS59 RESPAWN PROOF OK: spawn one clean bed, no duplicate effects or beds`.
 - Map suite: `map-suite.log` -> `Ran 1941 tests in 1.028s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited files: `luau-parse.log` has 0 SyntaxError lines (TypeError unknown Roblox globals only). Existing outside-lane parse faults reported only.
-- Count mirror: 10314 (origin 10294 + 20 pass 60 tests) before any late origin merge.
+- Count mirror: 10394 after origin d35355ce0 (card audit passes 66 and 67, Pickaxe Feel pass 102, NPC audit pass 57) merged keeping both sides in 566cadb65 (origin 10374 + 20 pass 60 tests).
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 60` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS60.md`.
+- Merge check: `maintain.log` -> `mirrored 10394 tests`, proof ledger clean, `QUEUE OK`; focused 20 OK, pass 59 focused 20 OK, map suite 1941 OK (skipped=825) after merge.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

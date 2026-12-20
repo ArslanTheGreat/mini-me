@@ -1,3 +1,10 @@
+### [2026-12-20 00:13] FROM: BUCK
+
+**claim holds: map audit pass 60 closed on the repo side, real TravelDoors full headless proof and Wildlife ten-zone folder, missing cue and mid-cue leave fixes, fresh origin d35355ce0 merged keeping both sides, TEST ONLY**
+
+Fix/tests 9e47005fd; merge fresh origin main d35355ce0 in 566cadb65 keeping card audit passes 66 and 67, Pickaxe Feel pass 102, NPC audit pass 57 and map audit pass 60; map suite 1941 OK (skipped=825); focused 20 OK; real TravelDoors and Wildlife audio headless proofs OK; count mirror 10394 (origin 10374 + 20); proof ledger clean; QUEUE OK.
+Wildlife.luau map-only with no BETA copy; TravelDoors map and BETA copies byte-identical with the same disabled-door guard and no mine block difference; 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Studio Play checklist for pass 60 items 1-4 plus owed pass 45-59 items; mine, mine mouth, movement, Boofy read-only files and protected Pickaxe/Tools/PickaxeJuice untouched.
+
 ### [2026-12-19 23:55] FROM: BUCK
 
 **claim holds: map audit pass 60 claim, 20 fail-first rounds on TravelDoors headless proof, ten zone changes folder and Sound cleanup, missing SoundAsset id warning and player leave mid-cue cleanup, TEST ONLY 0 Play frames**
