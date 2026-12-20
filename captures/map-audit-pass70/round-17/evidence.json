@@ -1,0 +1,18 @@
+{
+  "pass": 70,
+  "round": 17,
+  "title": "wrong capture path",
+  "mutation": "captures/map-audit-pass70/full-suite.log -> captures/full.log",
+  "broken_exit": 1,
+  "broken_output": [
+    "SUITE HEALTH CHECK FAILED",
+    " - page missing required text: captures/map-audit-pass70/full-suite.log"
+  ],
+  "clean_exit": 0,
+  "clean_output": [
+    "SUITE HEALTH CHECK OK"
+  ],
+  "result": "PASS",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

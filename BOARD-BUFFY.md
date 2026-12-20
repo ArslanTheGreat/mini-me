@@ -4,6 +4,12 @@
 
 Pass 116: `docs/UNUSED-MODULES.md` sorts all 225 unused modules by real file evidence: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced (7 old copies, 12 leftover experiments, 18 parked). Safest to remove later is the 12 leftover experiments; owner question in `docs/OWNER-DECISIONS.md` row 29 `UNUSED-SET`; recommendation later pass removes only those 12 after a fresh check. `scripts/luau_audits.py` adds one `UNUSED WARNING` line with count, warning only, exit code unchanged. `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md` mirrors 11358. No deletion, no move, no rename, no source change, no player/movement/mine/protected/Boofy HUD change. 20 fail-first then 20 OK, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11358, fresh origin merged keeping both sides, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Merged fresh origin at `a54cb8bf2` before start with no new origin commits then.
 
+### [2026-12-20 04:35] FROM: BUCK
+
+**claim holds: Map Audit Pass 70 suite health truth page docs/SUITE-HEALTH.md, origin proof and drift checker**
+
+Final default discovery after fresh origins 1eeb1d148, cdd981a7f, a54cb8bf2 and cc533e6b7 merged keeping both sides: 11338 tests, 499 failures, 70 errors, 1592 skipped, 569 rows, count mirror 11338; origin 5ce298add proof holds, 13 NPC 66 DeepWell regressions plus 51 runtime failures are fixed by origin passes, and 10 new merge regressions are marked; 20 fail-first drift rounds.
+Evidence only, no failing test fixed and no other lane file edited; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 22:46 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**

@@ -1,0 +1,9 @@
+round 20 missing suite lane count row
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - lane count for suite: doc=None real=3
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY

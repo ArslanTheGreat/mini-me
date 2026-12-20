@@ -1,0 +1,9 @@
+round 04 wrong skipped count
+fail-first exit=1
+SUITE HEALTH CHECK FAILED
+ - page missing required text: Skipped: 1592
+
+clean exit=0
+SUITE HEALTH CHECK OK
+
+TEST ONLY
