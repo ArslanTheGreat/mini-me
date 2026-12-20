@@ -231,6 +231,52 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 	return out
 end
 
+-- Pass 60 target 4: no prompt can open with an empty or placeholder line.
+local PLACEHOLDER_LINES = { [""] = true, ["..."] = true, ["tbd"] = true, ["todo"] = true, ["placeholder"] = true, ["line"] = true, ["text"] = true, ["villager"] = true, ["humanoid"] = true }
+local function talkLineUsable(value: any): boolean
+	local ok, line = pcall(clipLine, value)
+	if not ok or type(line) ~= "string" or line == "" then
+		return false
+	end
+	local okLower, lower = pcall(string.lower, line)
+	if not okLower or type(lower) ~= "string" or PLACEHOLDER_LINES[lower] == true then
+		return false
+	end
+	return true
+end
+local function sanitizeTalkLines(lines: any): { string }
+	local out = {}
+	local seen = {}
+	if type(lines) == "table" then
+		for _, value in ipairs(lines) do
+			if talkLineUsable(value) then
+				local ok, line = pcall(clipLine, value)
+				if ok and type(line) == "string" and line ~= "" and not seen[line] then
+					seen[line] = true
+					table.insert(out, line)
+					if #out >= NpcTalk.MAX_TOTAL then
+						break
+					end
+				end
+			end
+		end
+	end
+	if #out == 0 then
+		for _, value in ipairs(NpcTalk.DEFAULT) do
+			if talkLineUsable(value) then
+				local ok, line = pcall(clipLine, value)
+				if ok and type(line) == "string" and line ~= "" then
+					table.insert(out, line)
+				end
+			end
+		end
+	end
+	if #out == 0 then
+		return { "Morning." }
+	end
+	return out
+end
+
 -- The people: a model with a Humanoid that is not a player's character. Card-only girls are skipped.
 local function inTownFolk(model): boolean
 	local okHere, start = pcall(function()
@@ -857,6 +903,8 @@ local function clickSpeak(player, model)
 	if not okLines or type(lines) ~= "table" then
 		lines = NpcTalk.DEFAULT
 	end
+	-- Pass 60 target 4: filter empty and placeholder lines on the click route too.
+	lines = sanitizeTalkLines(lines)
 	pcall(function()
 		said.Value = table.concat(lines, " / ")
 	end)
@@ -1742,6 +1790,8 @@ function NpcTalk.start()
 						if #lines == 0 then
 							lines = NpcTalk.DEFAULT
 						end
+						-- Pass 60 target 4: filter empty and placeholder lines before the prompt opens.
+						lines = sanitizeTalkLines(lines)
 						-- Pass 19 round 13: guard the said line write inside pcall.
 						pcall(function()
 							said.Value = table.concat(lines, " / ")

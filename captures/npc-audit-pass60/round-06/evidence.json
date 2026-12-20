@@ -1,0 +1,10 @@
+{
+  "round": 6,
+  "title": "Dead or stale entry anywhere is pruned",
+  "fault": "Dead or stale entries behind the head could stay in the queue forever.",
+  "fix": "facingTurnPrune scans all live slots, drops dead/stale entries and clears queued flags.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

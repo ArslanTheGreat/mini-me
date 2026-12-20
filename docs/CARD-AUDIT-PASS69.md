@@ -26,6 +26,7 @@ Target 2 already correct. Check run: scanned all 2792 quoted string literals acr
 
 - Every string checked: 2792 literals in `CardArt.luau`, `GirlCardsClient.luau`, `GirlCompanions.luau`, `GirlCards.luau`, `FindTruth.luau`, `FindGround.luau` and `Roster.luau`. No card text says Glimmer anywhere on the page, the detail line or the award message.
 - Pass 70 update: `GirlCompanions.luau` gained 17 guard strings for travel, ride and NPC prompt avoidance; the current lane string count is 2809 (2792 at the pass 69 scan), still zero Glimmer.
+- Pass 71 update: `GirlCompanions.luau` gained 14 guard strings for party spacing, stair clamp, idle settle and find plinth anchors; the current lane string count is 2823 (2809 at pass 70, 2792 at the pass 69 scan), still zero Glimmer.
 - Visible card page/detail strings: `GirlCardsClient.luau:705` `"YOUR CARDS"`, `:739` `"tap a card to flip"`, `:1388` `"CARD"`, `:2028` `"CARD - " .. detailName`, `:2031` `CardArt.LOCKED_TITLE` — none say Glimmer.
 - Visible find/reveal strings: `GirlCardsClient.luau:264` prompt `"Take " .. name .. " - " .. rank .. " " .. rarity`, `:3110` `"her card is yours  -  tap to skip"`, `:3212` `"New card"`, `:3369` `"New card: " .. name .. "  -  tap"` — none say Glimmer.
 - The award path says EXP: `WalletLogic.luau:10` names exp as `"EXP"`; `HudClient.luau:37` shows chip `"EXP"`; `HudClient.luau:48-51` reads `EXP = { "W_EXP", "BETA_EXP", "EXP" }`; `Save.luau:153` publishes `W_EXP`; `GirlCards.luau:443,449` writes shards and exp.

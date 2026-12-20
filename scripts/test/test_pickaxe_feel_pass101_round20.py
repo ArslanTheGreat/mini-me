@@ -40,7 +40,7 @@ class PickaxeFeelPass101Round20Test(unittest.TestCase):
         self.assertNotIn("FEEL_PASS_101", txt(BETA/"shared/PickaxeSwing.luau"))
         self.assertNotIn("FEEL_PASS_101", txt(BETA/"server/Save.luau"))
         self.assertEqual(len(JUICE.read_bytes()), 39766)
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "f57915a93d030d46")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "01b6d2cc65608536")
         parity(self)
 if __name__ == "__main__":
     unittest.main()

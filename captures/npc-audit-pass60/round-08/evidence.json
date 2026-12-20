@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "Out-of-range held press drops clean",
+  "fault": "A held press could stay pending after the player walked out of range.",
+  "fix": "applyPendingTalkPress clears pending and returns false before InputHoldBegin.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

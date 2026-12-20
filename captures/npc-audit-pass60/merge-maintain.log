@@ -1,0 +1,14 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: test suite failed:
+FAIL: test_both_functions_guard_before_arithmetic (test_world_pass9_round13.T.test_both_functions_guard_before_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_world_pass9_round13.py", line 24, in test_both_functions_guard_before_arithmetic
+    self.assertEqual(B.read_text(encoding="utf-8"), M.read_text(encoding="utf-8"))
+AssertionError: '--!s[236 chars]s", "exp", "lumen" }\n\nWalletLogic.NAMES = { [4101 chars]ic\n' != '--!s[236 chars]s", "glimmer", "lumen" }\n\nWalletLogic.NAMES [4117 chars]ic\n'
+Diff is 4824 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 10595 tests in 125.973s
+
+FAILED (failures=438, errors=68, skipped=1884)

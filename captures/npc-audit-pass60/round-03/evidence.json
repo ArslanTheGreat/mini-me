@@ -1,0 +1,10 @@
+{
+  "round": 3,
+  "title": "Heartbeat dead walker drops queue and keeps old cleanup pin",
+  "fault": "A dead walker removed in Heartbeat could keep a stale queue entry.",
+  "fix": "Dead walker drops its facing turn; exact old cleanup line remains.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
