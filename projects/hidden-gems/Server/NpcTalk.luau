@@ -1153,6 +1153,10 @@ local function closeLostSpeakers()
 		end)
 		if not okAlive or not alive then
 			if previous ~= nil and previous.who ~= nil then
+				-- Pass 62 target 4: a replaced or respawned speaker releases the old hold at once.
+				pcall(function()
+					releaseHold(player, previous.who)
+				end)
 				pcall(function()
 					endTalkFace(previous.who)
 				end)
@@ -1280,6 +1284,8 @@ local function closeRangeTalk(player, previous)
 	end)
 end
 local function refreshTalkRanges()
+	-- Pass 62 target 4: close a talk whose speaker model vanished or was replaced.
+	pcall(closeLostSpeakers)
 	local now = os.clock()
 	local outOfRange = {}
 	for player, previous in pairs(last) do
@@ -1315,6 +1321,27 @@ local function refreshTalkRanges()
 		pcall(function()
 			closeRangeTalk(item.player, item.previous)
 		end)
+	end
+end
+
+-- Pass 62 target 4: a newly added or respawned NPC model is wired talkable straight away.
+local relinkWired = false
+local relinkLink = nil
+local relinkQueued = false
+local function queueRelink()
+	if relinkQueued then
+		return
+	end
+	relinkQueued = true
+	local function run()
+		relinkQueued = false
+		pcall(closeLostSpeakers)
+		pcall(NpcTalk.start)
+	end
+	if task and task.defer then
+		pcall(task.defer, run)
+	else
+		run()
 	end
 end
 
@@ -2052,6 +2079,22 @@ function NpcTalk.start()
 		end)
 		if okClickGone and clickGone then
 			wiredClicks[detector] = nil
+		end
+	end
+	-- Pass 62 target 4: watch for a replaced or respawned NPC model and wire it at once.
+	if not relinkWired then
+		local okRelink, link = pcall(function()
+			return workspace.DescendantAdded:Connect(function(item)
+				pcall(function()
+					if item ~= nil and item:IsA("Model") and (isPerson(item) or isCastNpc(item)) then
+						queueRelink()
+					end
+				end)
+			end)
+		end)
+		if okRelink and link then
+			relinkWired = true
+			relinkLink = link
 		end
 	end
 	-- Pass 61 target 4: start one heartbeat range watcher for speaker hold and out-of-range close.
