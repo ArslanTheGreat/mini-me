@@ -1,0 +1,22 @@
+.........E.........F
+======================================================================
+ERROR: test_round10 (scripts.test.test_card_pass79_round10.T.test_round10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round10.py", line 24, in test_round10
+    self.assertEqual(server, read(MAP_SERVER))
+                                  ^^^^^^^^^^
+NameError: name 'MAP_SERVER' is not defined
+
+======================================================================
+FAIL: test_round20 (scripts.test.test_card_pass79_round20.T.test_round20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass79_round20.py", line 14, in test_round20
+    self.assertTrue(REPORT.is_file(), "docs/CARD-AUDIT-PASS79.md must exist")
+AssertionError: False is not true : docs/CARD-AUDIT-PASS79.md must exist
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.584s
+
+FAILED (failures=1, errors=1)
