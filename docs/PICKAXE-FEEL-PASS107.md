@@ -51,6 +51,23 @@ Pass 107 makes Juice bind a local `print` wrapper (`rawPrint` + `ONCE_PRINTS`) a
 - Protected `MineLifeClient.luau` owner faults stand: mouse press repeat, touch-only drag cancel in `finishPress`, no `HG_PickSwingReset` listener. No edit.
 - Pass 98 Part A stands: BETA/map mismatch files, origin commits `cd93ddcee`, `8f0f137a2`, `439ef1ae3`, PickaxeSwing `RENDER_PRIORITY` +16 and old price/glimmer pins. Arslan and Boofy decision.
 
-## Checks
+## Close-out (2026-12-19 19:17 CST (Saturday))
 
-Pending final runs. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+Fix commit `7c846bbdc`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.072s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.055s OK`.
+- Focused pickaxe: `Ran 2461 tests in 3.434s FAILED (failures=195, errors=56, skipped=227)`; 2441 baseline tests + 20 pass 107 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.213s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.002s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10735` tests (10715 at pass 106 merge + 20 pass 107).
+
+### Proof (`captures/pickaxe-feel-pass107/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 107 (owed on TahaLaptop and the owner's phone)
+1. Output check: swing in a fight; no Juice per-hit, per-swap, failed or cancel lines; pass 107 ready lines once at load. Protected `[Mining]` and `[Swing]` lines may stay.
+2. Reach check: 13.0 studs hits, 13.2 studs misses with wood and uranium; uranium slash looks 20% bigger but does not reach farther.
+3. Two-player seam check: both swings at the same moment land; each player's next click waits only on their own gap; one break and one core between them.
+4. Tool check: non-pickaxe and bare hand carry nothing, swing nothing, play no pickaxe sound; switching back returns clean. R6 only, C0 only, no Right Shoulder.Transform, no R15.
