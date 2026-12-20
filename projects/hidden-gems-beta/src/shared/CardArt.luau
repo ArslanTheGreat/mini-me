@@ -140,6 +140,8 @@ end
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
 CardArt.W = 132
 CardArt.H = 200
+-- Pass 76: the largest dropped art file the checker accepts, one byte limit in the lane source.
+CardArt.ART_MAX_BYTES = 512 * 1024
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.FRAME_W = 2
