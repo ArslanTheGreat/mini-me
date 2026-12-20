@@ -1,3 +1,9 @@
+### [2026-12-19 22:39 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 21 total decisions**
+
+Decisions page: docs/OWNER-DECISIONS.md. Added PARSE-MOVE, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP as rows 17 to 21; old rows 1 to 16 stay. Total 21 decisions: 13 plain fault fixes, 4 needs your call, 4 taste choices; block now 14, can wait 7. PARSE-MOVE is the plain fault fix with no taste. Recommendation: fix parse typos, keep guarded hooks and optional probe, separate duplicate Mining. Docs only; no source, movement, mine, protected, card art or Gemkin data changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:22 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 114 module audit docs/MODULE-AUDIT.md: 553 files, 547 clean modules, 5 faults left for owner**

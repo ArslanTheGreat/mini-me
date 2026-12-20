@@ -45,8 +45,9 @@ class PickaxeFeelPass111Round04Test(unittest.TestCase):
         linked(self)
         doc = txt(DOC)
         for part in sections():
-            for field in ("**Question:**", "**Options:**", "**Real numbers:**", "**If we do nothing:**", "**Recommendation:**"):
+            for field in ("**Question:**", "**Options:**", "**If we do nothing:**", "**Recommendation:**"):
                 self.assertIn(field, part, part.splitlines()[0])
-        self.assertGreaterEqual(doc.count("**Recommendation:**"), 16)
+            self.assertTrue("**Real numbers:**" in part or "**Real files and lines:**" in part, part.splitlines()[0])
+        self.assertGreaterEqual(doc.count("**Recommendation:**"), 21)
 if __name__ == "__main__":
     unittest.main()

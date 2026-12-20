@@ -45,8 +45,8 @@ class PickaxeFeelPass111Round01Test(unittest.TestCase):
         linked(self)
         doc = txt(DOC)
         self.assertIn("## One screen summary", doc)
-        self.assertIn("Total decisions: **16**", doc)
+        self.assertIn("Total decisions: **21**", doc)
         self.assertLess(doc.index("## One screen summary"), doc.index("## 1. CURVE"))
-        self.assertEqual(len(sections()), 16)
+        self.assertEqual(len(sections()), 21)
 if __name__ == "__main__":
     unittest.main()
