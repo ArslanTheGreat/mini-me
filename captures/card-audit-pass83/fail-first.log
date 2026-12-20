@@ -1,0 +1,285 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round01 (scripts.test.test_card_pass83_round01.T.test_round01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round01.py", line 11, in test_round01
+    run_round(1, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 93, in round01
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round02 (scripts.test.test_card_pass83_round02.T.test_round02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round02.py", line 11, in test_round02
+    run_round(2, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 103, in round02
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round03 (scripts.test.test_card_pass83_round03.T.test_round03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round03.py", line 11, in test_round03
+    run_round(3, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 115, in round03
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round04 (scripts.test.test_card_pass83_round04.T.test_round04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round04.py", line 11, in test_round04
+    run_round(4, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 129, in round04
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round05 (scripts.test.test_card_pass83_round05.T.test_round05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round05.py", line 11, in test_round05
+    run_round(5, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 161, in round05
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round06 (scripts.test.test_card_pass83_round06.T.test_round06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round06.py", line 11, in test_round06
+    run_round(6, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 177, in round06
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round07 (scripts.test.test_card_pass83_round07.T.test_round07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round07.py", line 11, in test_round07
+    run_round(7, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 195, in round07
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round08 (scripts.test.test_card_pass83_round08.T.test_round08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round08.py", line 11, in test_round08
+    run_round(8, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 213, in round08
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round09 (scripts.test.test_card_pass83_round09.T.test_round09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round09.py", line 11, in test_round09
+    run_round(9, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 233, in round09
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round10 (scripts.test.test_card_pass83_round10.T.test_round10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round10.py", line 11, in test_round10
+    run_round(10, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 246, in round10
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round11 (scripts.test.test_card_pass83_round11.T.test_round11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round11.py", line 11, in test_round11
+    run_round(11, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 256, in round11
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round12 (scripts.test.test_card_pass83_round12.T.test_round12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round12.py", line 11, in test_round12
+    run_round(12, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 274, in round12
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round13 (scripts.test.test_card_pass83_round13.T.test_round13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round13.py", line 11, in test_round13
+    run_round(13, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 300, in round13
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round14 (scripts.test.test_card_pass83_round14.T.test_round14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round14.py", line 11, in test_round14
+    run_round(14, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 313, in round14
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round15 (scripts.test.test_card_pass83_round15.T.test_round15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round15.py", line 11, in test_round15
+    run_round(15, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 323, in round15
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round16 (scripts.test.test_card_pass83_round16.T.test_round16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round16.py", line 11, in test_round16
+    run_round(16, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 337, in round16
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round17 (scripts.test.test_card_pass83_round17.T.test_round17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round17.py", line 11, in test_round17
+    run_round(17, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 347, in round17
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round18 (scripts.test.test_card_pass83_round18.T.test_round18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round18.py", line 11, in test_round18
+    run_round(18, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 358, in round18
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round19 (scripts.test.test_card_pass83_round19.T.test_round19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round19.py", line 11, in test_round19
+    run_round(19, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 369, in round19
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+======================================================================
+FAIL: test_round20 (scripts.test.test_card_pass83_round20.T.test_round20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/test_card_pass83_round20.py", line 11, in test_round20
+    run_round(20, self)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 402, in run_round
+    ROUNDS[n - 1](case)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 380, in round20
+    pre(t)
+  File "/workspace/chats/2315876b652c5e8690dc59a7/scripts/test/card_pass83_pin.py", line 77, in pre
+    t.assertTrue(CHECKER.is_file(), "scripts/test/card_roster_check.py must exist")
+AssertionError: False is not true : scripts/test/card_roster_check.py must exist
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+FAILED (failures=20)

@@ -1,3 +1,9 @@
+## 2026-12-20 (Sunday) (BUCK) - Card audit pass 83 closed: roster data 43/43, 4 ROSTER decisions, checker (TEST ONLY)
+
+- **Pass 83 (TEST ONLY, 0 Studio Play frames).** Artifact `c1b90b756` on base `9a85d2e63`. Real `Roster.luau` data: rank counts 2/4/7/12/18 PASS, family counts Ember 8 Tide 8 Verdant 8 Gale 7 Umbra 5 Radiant 7 PASS, starter mica PASS, MEET_RADIUS 14 PASS, rank letters S/A/B/C/D PASS; 43 names 1-18 unique PASS, 43 family colours PASS, price pull 50 positive whole PASS, 43 abilities reachable (39 direct + 4 ROSTER decisions) PASS. 0 plain mismatches; 4 design differences (pippa/anwe/lyn/letty first ability names) left unchanged and put on `docs/OWNER-DECISIONS.md` rows 34-37 `ROSTER-1` to `ROSTER-4`, recommendation keep both.
+- **Checker/report:** `scripts/test/card_roster_check.py` prints `ROSTER CHECK: OK 43/43 girls ...`; `test_card_roster_check.py` 3 tests; `docs/CARD-ROSTER-AUDIT.md` one table 43 girls with pass/fail per check and counts.
+- **Checks:** 20 fail-first then focused 20 OK; card suite OK; proof ledger clean; QUEUE OK; count mirror 11443; 20 TEST ONLY ledger rows; captures/card-audit-pass83/; protected/HUD hashes and art files untouched.
+
 ## 2026-12-20 (Sunday) (BUCK) - Card audit pass 82 closed: card lane 7 rows green and drawn-card box checker (TEST ONLY)
 
 - **Pass 82 (TEST ONLY, 0 Studio Play frames).** Artifact `c204f83b4` on base `a08610299`. 7 health-table card rows run with real Luau PATH: 3 green after Pass 81, 4 stale tests fixed -> 7/7 green, 4 failed before -> 0 after. Fixed tests: `test_hud_icons.py` EXP chip, `test_play_fault_fixes.py` signed lead offset 4.8, -1.7, 5.8, `test_walkaround_run4.py` signed regex. No source/art/palette/font/contract change.

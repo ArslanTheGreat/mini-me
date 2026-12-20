@@ -16,9 +16,9 @@ class PickaxeFeelPass116Round15Test(unittest.TestCase):
         s = summary()
         self.assertIn("Needs your call: **5**", s)
         self.assertIn("UNUSED-SET", s)
-        self.assertIn("Open decisions needing an answer: **30**", s)
+        self.assertIn("Open decisions needing an answer: **34**", s)
         self.assertIn("**Block work now (14):**", s)
-        self.assertIn("**Can wait (16):**", s)
+        self.assertIn("**Can wait (20):**", s)
         self.assertIn("UNUSED-SET later", s)
 
 if __name__ == "__main__":

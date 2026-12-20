@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (BUCK) - Pass 83 closed: roster data audit 43/43 girls, checker ROSTER CHECK OK, 4 ROSTER decisions, artifact c1b90b756, focused 20 OK, count mirror 11443, TEST ONLY
+
 ## Update 2026-12-20 CST (BUCK) - Pass 82 closed: card lane 7 rows green (3 already green after Pass 81, 4 stale tests fixed), drawn-card box checker 43/43 at 132 and 264, artifact c204f83b4, focused 20 OK, count mirror 11420, TEST ONLY
 
 ## Update 2026-12-20 CST (BUCK) - Pass 81 closed: drawn fallback card fixed for all 43 girls (family crest/colour, first-letter badge, neutral outlines), artifact 31b602afc, fresh origin 02255e0a6 merged in fe79aedb7 and d7d7b80c8 merged in 97cfdb986, focused 20 OK, card suite OK, merged count mirror 11378, TEST ONLY

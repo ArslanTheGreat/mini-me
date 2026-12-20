@@ -404,7 +404,7 @@ Pass 115 adds decisions 24 to 28 for Arslan on this one page; Card Audit Pass 80
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
 - Proof logs: `captures/pickaxe-feel-pass115/logs/fail-first.txt` and `captures/pickaxe-feel-pass115/logs/tests.txt`.
-- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after that merge was `11318` tests; after Pass 116 and fresh origin `cc533e6b7` (NPC audit pass 69) merged keeping both sides, final count mirror is `11420` tests after Card Audit Pass 81, NPC Audit Pass 70 and Card Audit Pass 82 merged keeping both sides.
+- Fresh origin merge: merged `1620d9e78` (Card Audit Pass 80 landing) at merge commit `88e5ecc7a`, keeping card 80 rows 17 to 23 and pass 115 rows 24 to 28. Count mirror after that merge was `11318` tests; after Pass 116 and fresh origin `cc533e6b7` (NPC audit pass 69) merged keeping both sides, final count mirror is `11443` tests after Card Audit Pass 81, NPC Audit Pass 70, Card Audit Pass 82 and Card Audit Pass 83 merged keeping both sides.
 
 ## Pass 70 close-out (2026-12-20 CST)
 

@@ -1,0 +1,16 @@
+Card Audit Pass 83 before fixes on base 9a85d2e63 with real source data
+Roster ROWS: 43 girls
+rarity counts: Prism 2, Radiant 4, Lustrous 7, Polished 12, Rough 18
+family counts: Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7
+starter: mica
+MEET_RADIUS: 14 (GirlCards.luau BETA and map)
+rank letters: Prism S, Radiant A, Lustrous B, Polished C, Rough D
+names: 43 unique after case folding, lengths 1 to 18
+family colours: all 6 families present in Roster.familyColour
+price: no per-girl price field in Roster; Config.economy wellPull 50, wellPullBulk 450, duplicateRefund 25
+ability reachability: 39 of 43 Roster ability names match GemkinMining first ability names; 4 differ as design rows:
+pippa card Brave Stand vs live Spark Chorus
+anwe card Bark Skin vs live Bark Wrap
+lyn card Low Guard vs live Low Cradle
+letty card Hearth Guard vs live Hearth Bloom
+0 plain mismatches in the card lane data

@@ -1,5 +1,5 @@
 # Card Roster Audit - Card Audit Pass 83 (TEST ONLY)
-Base: `9a85d2e63` (Card Audit Pass 82). TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 83 checks the data behind the cards, not the look. No art, palette, font or art contract changed. Boofy's 13 read-only HUD files (26 hashes), `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine are untouched. The 21 cards without painted art stay on their drawn fallback.
+Base: `9a85d2e63` (Card Audit Pass 82). Artifact: `c1b90b756`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Pass 83 checks the data behind the cards, not the look. No art, palette, fonts or art contract changed. Boofy's 13 read-only HUD files (26 hashes), `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement and mine are untouched. The 21 cards without painted art stay on their drawn fallback.
 ## Target 1 - the 43-girl roster against the design Arslan set
 Source: `projects/hidden-gems-beta/src/shared/Roster.luau` ROWS (43 girls, byte-identical to `projects/hidden-gems/Shared/Roster.luau`). `MEET_RADIUS = 14` from `GirlCards.luau` (BETA and map byte-identical). Rank letters from `Roster.rankLetters`.
 | Design rule | Expected | Source value | Result |
@@ -11,7 +11,7 @@ Source: `projects/hidden-gems-beta/src/shared/Roster.luau` ROWS (43 girls, byte-
 | Lustrous | 7 | 7 | PASS |
 | Polished | 12 | 12 | PASS |
 | Rough | 18 | 18 | PASS |
-| Family counts | Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 | Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 | PASS |
+| Family counts | Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 | Ember 8, Tide 8, Verdant 8, Gale 7, Umbra 5, Radiant 7 (8 / 8 / 8 / 7 / 5 / 7) | PASS |
 | Starter | mica | mica | PASS |
 | MEET_RADIUS | 14 | 14 | PASS |
 | Rank letters | S Prism, A Radiant, B Lustrous, C Polished, D Rough | S Prism, A Radiant, B Lustrous, C Polished, D Rough | PASS |
