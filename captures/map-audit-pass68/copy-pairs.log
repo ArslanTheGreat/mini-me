@@ -1,0 +1,18 @@
+PAIR_TravelDoors=SAME map=projects/hidden-gems/Server/TravelDoors.luau beta=projects/hidden-gems-beta/src/server/TravelDoors.luau result=byte-identical
+PAIR_TravelDoorsClient=SAME map=projects/hidden-gems/Client/TravelDoorsClient.luau beta=projects/hidden-gems-beta/src/client/TravelDoorsClient.luau result=byte-identical
+PAIR_CreatureLife=SAME map=projects/hidden-gems/Server/CreatureLife.luau beta=projects/hidden-gems-beta/src/server/CreatureLife.luau result=byte-identical
+PAIR_AreaLight=BETA_MINE_BLOCK map=projects/hidden-gems/Server/AreaLight.luau beta=projects/hidden-gems-beta/src/server/AreaLight.luau result=differs only by origin BETA-only mine guard/removal block
+PAIR_DayCycle=SAME map=projects/hidden-gems/Server/DayCycle.luau beta=projects/hidden-gems-beta/src/server/DayCycle.luau result=byte-identical
+PAIR_ZoneLight=SAME map=projects/hidden-gems/Server/ZoneLight.luau beta=projects/hidden-gems-beta/src/server/ZoneLight.luau result=byte-identical
+PAIR_RusticLook=BETA_MINE_BLOCK map=projects/hidden-gems/Server/RusticLook.luau beta=projects/hidden-gems-beta/src/server/RusticLook.luau result=differs only by origin BETA-only mine light removal block
+PAIR_DeepWell=SAME map=projects/hidden-gems/Server/DeepWell.luau beta=projects/hidden-gems-beta/src/server/DeepWell.luau result=byte-identical
+PAIR_GreatTreeRoute=SAME map=projects/hidden-gems/Server/GreatTreeRoute.luau beta=projects/hidden-gems-beta/src/server/GreatTreeRoute.luau result=byte-identical
+PAIR_Hoverboard=SAME map=projects/hidden-gems/Server/Hoverboard.luau beta=projects/hidden-gems-beta/src/server/Hoverboard.luau result=byte-identical
+PAIR_Clutter=BETA_MINE_BLOCK map=projects/hidden-gems/Server/Clutter.luau beta=projects/hidden-gems-beta/src/server/Clutter.luau result=differs only by origin BETA-only mine clutter removal block
+PAIR_ToolOwn=SAME map=projects/hidden-gems/Server/ToolOwn.luau beta=projects/hidden-gems-beta/src/server/ToolOwn.luau result=byte-identical
+PAIR_GaleWind=SAME map=projects/hidden-gems/Client/GaleWind.luau beta=projects/hidden-gems-beta/src/client/GaleWind.luau result=byte-identical
+PAIR_PickaxeCarry=SAME map=projects/hidden-gems/Client/PickaxeCarry.luau beta=projects/hidden-gems-beta/src/client/PickaxeCarry.luau result=byte-identical
+PAIR_ZoneSoundscape=MAP_ONLY map=projects/hidden-gems/src/client/ZoneSoundscape.luau beta=none result=map-only no BETA copy
+PAIR_Wildlife=MAP_ONLY map=projects/hidden-gems/src/server/Wildlife.luau beta=none result=map-only no BETA copy
+PAIR_RideClient=MAP_ONLY map=projects/hidden-gems/Client/RideClient.luau beta=none result=map-only no BETA copy
+PASS68 COPY PAIRS OK

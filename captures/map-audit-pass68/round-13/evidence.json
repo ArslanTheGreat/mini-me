@@ -1,0 +1,17 @@
+{
+  "round": 13,
+  "test": "test_map_pass68_round13",
+  "area": "Target 4 Arslan summary has For Arslan, passes 43 to 67 and Studio checks still owed",
+  "detail": "Doc section says For Arslan, passes 43 to 67, Studio checks still owed.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

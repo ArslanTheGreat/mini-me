@@ -1,0 +1,17 @@
+{
+  "round": 2,
+  "test": "test_map_pass68_round02",
+  "area": "Target 1 walk to door, accepted travel, one travel cue and first arrival one cue",
+  "detail": "Real Wellmouth door prompt walk, travel accepted to Hollow Lanterns, pass cue once, arrival cue once.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}
