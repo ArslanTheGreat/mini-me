@@ -1,0 +1,22 @@
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x000065026f73e260 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x000065026f73e200 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailedLoad
+[TravelDoors] asked Roblox to move FailedLoad to LOST MERIDIAN (86033568702773)
+[TravelDoors] TeleportInitFailed on the server: FailedLoad result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] REFUSED FailedLoad -> LOST MERIDIAN (86033568702773): destination did not load and no retry options were offered
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailedLoad
+[TravelDoors] asked Roblox to move FailedLoad to WELLMOUTH (102583151469622)
+FAIL_OPTIONS_NIL=1
+FAIL_STATE=refused
+FAIL_NOTE_IS_PLAIN: 1
+FAIL_NOTE=This route is not open yet.
+NO_STUCK_TRAVEL=1
+NO_COOLDOWN_AFTER_FAIL=1
+NEXT_DOOR_WORKS=1
+NEXT_DOOR_TRAVELS=1
+NEXT_DOOR_CUES=1
+NO_FROZEN_INPUT=1
+PASS64 FAILED DESTINATION PROOF OK: failed destination ended refused with a plain line, no stuck state, no cooldown and next door works at once
