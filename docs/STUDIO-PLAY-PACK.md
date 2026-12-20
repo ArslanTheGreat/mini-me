@@ -124,6 +124,19 @@ Do these steps in one sitting on the phone. They are the same numbers as above, 
 - NPC lane: `docs/NPC-AUDIT-PASS63.md`, `docs/NPC-AUDIT-PASS64.md` (hint banner, talk box, live rect, narrow phone bar, red Output).
 - Map lane: `docs/MAP-AUDIT-PASS64.md` to `docs/MAP-AUDIT-PASS67.md` (Cutting House bench, travel doors, wait line, card open over line, failed route, sound mute, two doors, leaving zone), plus the bench and clue checks from `docs/MAP-AUDIT-PASS17.md` and `docs/MAP-AUDIT-PASS20.md`.
 
-## Close-out
+## Close-out (2026-12-19 20:16 CST (Saturday))
 
-Pass 112 is TEST ONLY: docs, tests and close-out only. No player source, protected file, card art, Gemkin data or ladder changed. 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched. Current checks: pending final runs.
+Close-out commit `183ac9c51`. Pass 112 is TEST ONLY: docs, tests and close-out only. Docs task only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy HUD files untouched.
+
+### Checks
+- Fail-first before links and board heading existed: `Ran 20 tests in 0.010s FAILED (failures=20)`.
+- After links and heading: `Ran 20 tests in 0.464s OK`.
+- Proof logs: `captures/pickaxe-feel-pass112/logs/fail-first.txt`, `tests.txt`.
+- 20 `pickaxe feel pass 112` TEST ONLY ledger rows.
+- Count mirror: `10935` tests (10915 at base `8f62314ed` + 20 pass 112).
+- `python3 scripts/proof_ledger.py --check`: clean.
+- `python3 scripts/queue_check.py`: `QUEUE OK`.
+
+### After the Play run
+
+Fill the tick boxes by step number only. A failed step closes when a later pass fixes it and the same step passes. The pack itself records no Play frames; only a real Studio Play run can close these owed items.

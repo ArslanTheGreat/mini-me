@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-FIX = "PASS112_COMMIT"
+FIX = "183ac9c51"
 now = datetime.now(ZoneInfo("America/Chicago"))
 STAMP = now.strftime("%Y-%m-%d %H:%M CST (%A)")
 
@@ -34,7 +34,7 @@ s = p.read_text()
 i = s.index("## Close-out")
 p.write_text(s[:i] + f'''## Close-out ({STAMP})
 
-Close-out commit `{FIX}`. Docs task only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy HUD files untouched.
+Close-out commit `{FIX}`. Pass 112 is TEST ONLY: docs, tests and close-out only. Docs task only. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source, protected file, card art, Gemkin data or ladder changed. Boofy HUD files untouched.
 
 ### Checks
 - Fail-first before links and board heading existed: `Ran 20 tests in 0.010s FAILED (failures=20)`.
