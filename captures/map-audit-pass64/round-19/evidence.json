@@ -1,0 +1,15 @@
+{
+  "round": 19,
+  "test": "test_map_pass64_round19",
+  "area": "Real arrival proof cue once and hold blocks",
+  "commit": "1c2737ef1",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass64/real-proof.log",
+    "captures/map-audit-pass64/failed-destination-proof.log",
+    "captures/map-audit-pass64/arrival-proof.log"
+  ]
+}

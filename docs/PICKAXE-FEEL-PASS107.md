@@ -71,3 +71,7 @@ Fix commit `7c846bbdc`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Reach check: 13.0 studs hits, 13.2 studs misses with wood and uranium; uranium slash looks 20% bigger but does not reach farther.
 3. Two-player seam check: both swings at the same moment land; each player's next click waits only on their own gap; one break and one core between them.
 4. Tool check: non-pickaxe and bare hand carry nothing, swing nothing, play no pickaxe sound; switching back returns clean. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+### Merge note (2026-12-19 19:19 CST (Saturday))
+
+Merged fresh origin main `bed80a7a1` into pass 107 keeping both sides (pickaxe feel pass 107 + map audit pass 64 + card audit pass 73); no side dropped. Count mirror updated to 10775 tests (origin 10755 + 20 pass 107 tests). Merged checks: pass 107 20 OK; focused pickaxe 2461 tests 195 failures 56 errors skipped 227 (same baseline, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; proof ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 7202); QUEUE OK. TEST ONLY.

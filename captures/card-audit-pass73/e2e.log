@@ -1,0 +1,10 @@
+STEP 1 OK cold_boot empty save -> cards 1 party [mica] wallet 0/0/0
+STEP 2 OK page_open -> Collection visible, EdgeMenu CARDS
+STEP 3 OK filter_switch -> family Verdant, 8 of 43 cards shown
+STEP 4 OK take_find -> took anwe by hand in radius 14, reward 25 shards and 3 EXP, one award, met 2/43
+STEP 5 OK reveal -> fires once at full bond, card now hers, cinema opened and closed
+STEP 6 OK party_swap -> party [anwe, mica], swap persisted
+STEP 7 OK hide_with_b -> 2 cards hidden, cards kept in slots, same list
+STEP 8 OK persist -> Save.push then Save.save, met 2, revealed 1, party 2, saves so far 3
+STEP 9 OK rejoin -> restored met 2 (mica, anwe), revealed 1, party [anwe, mica], PARTY 2 unique, cards visible, no files written
+ONE RUN: 9/9 steps OK in order
