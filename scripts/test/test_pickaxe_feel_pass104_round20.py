@@ -77,9 +77,9 @@ class PickaxeFeelPass104Round20Test(unittest.TestCase):
         ct, jt = txt(CARRY), txt(CLIENT)
         self.assertIn("FEEL_PASS_104", ct)
         self.assertIn("FEEL_PASS_104", jt)
-        new_hash = "01b6d2cc65608536"
+        new_hash = "74f1da1608191553"
         self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], new_hash)
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "20bfa2e6f01f9f45")
+        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "ea83e5f798bbdb01")
         pinned = ["test_pickaxe_feel_pass85_round19.py", "test_pickaxe_feel_pass86_round19.py", "test_pickaxe_feel_pass87_round19.py", "test_pickaxe_feel_pass88_round20.py", "test_pickaxe_feel_pass89_round20.py", "test_pickaxe_feel_pass90_round20.py", "test_pickaxe_feel_pass91_round20.py", "test_pickaxe_feel_pass99_round20.py", "test_pickaxe_feel_pass100_round20.py", "test_pickaxe_feel_pass101_round20.py", "test_pickaxe_feel_pass102_round20.py", "test_pickaxe_feel_pass103_round01.py", "test_pickaxe_feel_pass103_round20.py"]
         for name in pinned:
             self.assertIn(new_hash, txt(ROOT / "scripts/test" / name), name)

@@ -14,6 +14,16 @@ local player = Players.LocalPlayer
 
 local PickaxeCarry = {}
 
+-- Pickaxe feel pass 106: ready prints print at most once per session, at load only, never on a swing or a fight event.
+local FEEL106_READY_PRINTED = false
+local function printFeel106ReadyOnce(message: string)
+	if FEEL106_READY_PRINTED then
+		return
+	end
+	FEEL106_READY_PRINTED = true
+	print(message)
+end
+
 PickaxeCarry.RENDER_NAME = "HG_PickaxeCarry"
 PickaxeCarry.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 13
 PickaxeCarry.BLEND_SECONDS = 0.2
@@ -145,6 +155,9 @@ PickaxeCarry.FEEL_PASS_104 = 104
 -- Pickaxe feel pass 105: five missing tier meshes at once each report once per tier, keep one visible fallback with no ghost or drop, and keep the three-swing down/left/right pattern.
 local FEEL_PASS_105 = 105
 PickaxeCarry.FEEL_PASS_105 = 105
+-- Pickaxe feel pass 106: the live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the tier on swap and rejoin with no dropped beat; arc weight stays visual only.
+local FEEL_PASS_106 = 106
+PickaxeCarry.FEEL_PASS_106 = 106
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -3463,6 +3476,7 @@ local function noteTierChange(st, character, tool, tierNow)
 	local keepStow = stowedNow(st) and not thirdBeat
 	st.tierKey = tierNow
 	character:SetAttribute("HG_PickCarryTier", tierNow)
+	-- Pickaxe feel pass 106: a tier swap resets timing; protected MineLifeClient clears nextSwingAt on Equipped so the next click takes the new tier's live ladder gap with no dropped beat.
 	character:SetAttribute("HG_PickSwingReset", os.clock())
 	st.wasSwinging = false
 	st.shoulderWake = 0
@@ -4147,6 +4161,7 @@ function PickaxeCarry.attach(tool, character)
 	if promptOpenNow() then
 		st.suspended = true
 	end
+	-- Pickaxe feel pass 106: spawn or rejoin attach resets timing; protected MineLifeClient clears nextSwingAt on CharacterAdded so the first click reads the live tier gap.
 	character:SetAttribute("HG_PickCarryTier", tierKeyFor(tool))
 	-- Pickaxe feel pass 104: an attach on a tier with no MeshPart reports the missing tier once and keeps carry on the part fallback.
 	reportMissingTier(tool, tierKeyFor(tool))
@@ -4447,6 +4462,7 @@ print("[Carry] feel pass 102 ready: drag never arcs, only the equipped pickaxe c
 print("[Carry] feel pass 103 ready: window focus loss restores carry clean with no stuck motion or swing, and per-tier grip X measures the real longest handle axis for stowed carry")
 print("[Carry] feel pass 104 ready: a missing tier MeshPart reports once per tier with no error and no invisible pickaxe, while the visible part fallback carries and stows with grip on the longest handle axis")
 print("[Carry] feel pass 105 ready: five missing tier meshes at once each report once per tier with no ghost pickaxe and no tool drop, the three-swing pattern stays down, left, right on the visible part fallback")
+printFeel106ReadyOnce("[Carry] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the new tier on swap and rejoin with no dropped beat, ready prints print once per session, and the arc weight stays visual only")
 
 return PickaxeCarry
 
