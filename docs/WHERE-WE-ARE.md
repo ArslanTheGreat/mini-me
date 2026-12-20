@@ -1,3 +1,8 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 closed (TEST ONLY): focused 20 OK, card suite 1544 OK (skipped=34), count mirror 10535
+
+- Card audit pass 70 on base `b2ab1200c` at fix/tests `02d9ed294`, fresh origin/main `b09f7a88c` merged keeping both sides in `926499816`: travel/zone snap arrives once with no left-behind copy; riding keeps up or steps aside with no clipping or stuck pose; NPC prompt avoidance keeps card off walk path and prompt and never pushes into NPC; death/respawn hide + single-card cleanup leaves no ghost copy and B hide still works. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1544 OK (skipped=34), real proof OK, count mirror 10535 (origin 10515 + 20 pass 70 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 70 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed (TEST ONLY): focused 20 OK, all NPC 1192 OK (skipped=172), count mirror 10475 before origin merge
 
 NPC audit pass 59 landed on 9ebdae0d8 with fix/tests 29d446198; doc `docs/NPC-AUDIT-PASS59.md`, proof `captures/npc-audit-pass59/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.

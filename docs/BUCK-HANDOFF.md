@@ -1,3 +1,10 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 closed: travel/zone snap, ride clearance, NPC prompt avoidance and respawn cleanup, focused 20 OK, card suite 1544 OK (skipped=34), 0 Studio Play frames (TEST ONLY)
+
+- Pass 70 base `b2ab1200c`; fix/tests `02d9ed294`; fresh origin `b09f7a88c` merged keeping both sides in `926499816` (map 61 and NPC 59 kept). `docs/CARD-AUDIT-PASS70.md`; `GirlCompanions.luau` BETA/map byte-identical; Save, HUD, protected pickaxe files, card art, Gemkin data, movement and mine untouched.
+- Target 1: travel/zone snap with `ZONE_SNAP_DISTANCE = 48`, `snapCompanionFollow()` and `HG_Zone`/`BETA_TravelState` hooks arrives once in the right spot with no left-behind copy or duplicate. Target 2: `isRiding`, `RIDE_FOLLOW_RATE = 18` and `RIDE_CLEARANCE = 4.2` keeps up or steps aside with no clipping and upright card after unmount. Target 3: cached `HG_TalkPrompt`/`TalkPrompt` scan and `avoidNpcCFrame` with `NPC_CLEARANCE = 4.5` keeps card off NPC walk path and prompt and never pushes into NPC. Target 4: `CharacterRemoving` hide + `enforceSingleCards()` and `CharacterAdded` refresh + `enforceSingleCards()` leaves no ghost copy and B hide still works.
+- Checks: fail-first 20 failures then focused 20 OK; card suite `Ran 1544 tests OK (skipped=34)`; real proof `captures/card-audit-pass70/real-proof.log`; count mirror 10535 (origin 10515 + 20 pass 70 tests); 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`.
+- Owed: one real Android phone / TahaLaptop Studio Play check of pass 70 and earlier items; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## Update 2026-12-19 18:35 CST (Saturday) (BUCK) - NPC audit pass 59 closed: focused 20 OK, all NPC 1192 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
 
 - Pass 59 base 9ebdae0d8 after fresh origin merge ab49f1c30; fix/tests 29d446198; 20 fail-first rounds for fair facing turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup. No old pins changed.
