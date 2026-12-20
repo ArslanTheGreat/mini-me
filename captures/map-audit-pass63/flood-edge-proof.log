@@ -1,0 +1,24 @@
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x000056cb2cf3e080 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x000056cb2cf3e020 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Edge
+[TravelDoors] asked Roblox to move Edge to LOST MERIDIAN (86033568702773)
+[TravelDoors] TeleportInitFailed on the server: Edge result=TeleportResult.Flooded placeId=102583151469622 message=flooded
+failureClock=100.01
+floodWait=7.99
+retryDueAt=108.00
+oldWaitDueAt=108.01
+PROBE_7.99=blocked
+AT_7.99_BLOCKED: 1
+NO_EARLY_PASS: 1
+[TravelDoors] asked Roblox to move Edge to LOST MERIDIAN (86033568702773)
+PROBE_8.00=accepted
+AT_8.00_TRAVEL: 1
+PROBE_8.01=blocked
+AT_8.01_BLOCKED: 1
+ACCEPTED_TRAVELS=1
+CUES=1
+NO_DOUBLE_PENALTY: 1
+PASS63 FLOOD COOLDOWN EDGE PROOF OK: 7.99 blocked, 8.00 one travel and one cue, 8.01 blocked, no double penalty

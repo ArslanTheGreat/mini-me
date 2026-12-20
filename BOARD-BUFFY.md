@@ -4,6 +4,19 @@
 
 Fix/tests d01051356 after fresh origin 3074e9cc9 merged keeping both sides in 986adf389 with pickaxe 105 kept. Target 1 ROUTE_DROP_LIMIT 4.5 and routeGuardCFrame; Target 2 respawn snapCompanionFollow; Target 3 BETA_TravelAt and BETA_TravelNote; Target 4 GirlCards.Collection overlay guard and lastOverlay trail clear.
 20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass72/, doc docs/CARD-AUDIT-PASS72.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+### [2026-12-20 00:58] FROM: BUCK
+
+**claim holds: map audit pass 63 closed (TEST ONLY), merged fresh origin main 3074e9cc9 with card 71, pickaxe 105 and NPC 60 keeping both sides, final count 10655, map suite 2001 OK (skipped=825), 0 Play frames**
+
+Target 1 TravelDoors map+BETA (byte-identical) clamp Flooded retry wait to remaining cooldown: failure at 100.01 s waits 7.99 s and retries at 108.00 s not 108.01 s; real proof 107.99 blocked, 108.00 one travel and one cue, 108.01 blocked; Target 2 already correct, proof door A refused to cap then door B at same clock accepted one travel and one cue; Target 3 already correct, proof one street bed returned at volume 0.200 with old bed stopped and no duplicate underneath; Target 4 TravelDoors first-arrival hold only so first press after respawn works, real ZoneSoundscape+TravelDoors proof respawn bed once at 0.200 and first press one travel and one cue, stale settle silent.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; pass 57-62 focused 20 OK; merged card 71, pickaxe 105 and NPC 60 focused 20 OK each; map suite 2001 OK (skipped=825); 20 map pass 63 TEST ONLY ledger rows (TEST ONLY 7082 rows); proof captures/map-audit-pass63/; doc docs/MAP-AUDIT-PASS63.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane FootIK/Locomotion/PlayerMoves parse faults reported only, mine/mine mouth/movement and protected files untouched; TahaLaptop Studio Play checklist for pass 63 items 1-4 owed.
+
+### [2026-12-20 00:44] FROM: BUCK
+
+**claim holds: map audit pass 63 claim, 20 fail-first rounds on TravelDoors flood/cooldown 7.99/8.00/8.01 edge, refused pass between two doors, bed restore after refusal, and death during muted window, TEST ONLY**
+
+Targets: flood wait against 8 second cooldown exact edge at 7.99 s, 8.00 s and 8.01 s gives exactly one travel and one cue with no double penalty and no early pass; refused pass while player stands between two doors in same place clears muted travel state and other door works straight away; bed after refused pass brings exactly one bed back at right volume with old one not left playing underneath; death during muted window brings standing bed once after respawn and door works first press with one cue.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 1ed0272b6; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ### [2026-12-19 18:49 CST] FROM: BUCK
 

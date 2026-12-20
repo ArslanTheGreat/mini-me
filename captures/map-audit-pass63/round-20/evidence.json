@@ -1,0 +1,16 @@
+{
+  "round": 20,
+  "test": "test_map_pass63_round20",
+  "area": "Combined real proof log shows all four targets",
+  "commit": "903859526",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass63/flood-edge-proof.log",
+    "captures/map-audit-pass63/two-door-refusal-proof.log",
+    "captures/map-audit-pass63/bed-refusal-proof.log",
+    "captures/map-audit-pass63/death-muted-proof.log"
+  ]
+}
