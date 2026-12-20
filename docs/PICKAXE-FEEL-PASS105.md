@@ -95,6 +95,23 @@ Juice builds `PROFILES[key].trailWidth = 1.00 + 0.50 * k` from the live ladder o
 - Pass 98 Part A stands: BETA/map mismatch files, origin commits `cd93ddcee`, `8f0f137a2`, `439ef1ae3`, PickaxeSwing `RENDER_PRIORITY` +16 and old price/glimmer pins. Arslan and Boofy decision.
 - Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, `MineLifeClient.luau`, `PickaxeLadder.luau`, `PickaxeTiers.luau`, `Save.luau`, ride, movement, mine, origin files, Boofy HUD files and `SAVE-LOCK.md` untouched.
 
-## Checks
+## Close-out (2026-12-19 18:49 CST (Saturday))
 
-Pending final runs. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+Fix commit `970a3d6a0`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.069s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.051s OK`.
+- Focused pickaxe: `Ran 2421 tests in 2.860s FAILED (failures=195, errors=56, skipped=227)`; 2401 baseline tests + 20 pass 105 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.422s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10555` tests (10535 at pass 104 + 20 pass 105).
+
+### Proof (`captures/pickaxe-feel-pass105/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 105 (owed on TahaLaptop and the owner's phone)
+1. All five borrowed meshes missing: swap all eight tiers, visible part fallback, 8 one-time tier reports, no ghost, no drop, quiet return to a real mesh.
+2. Fallback three swings: down, left, right, clean visual.
+3. Wood vs uranium: wood higher pitch and smaller arc, uranium lower pitch and bigger arc; every neighbour differs.
+4. Ready prints: `[Carry] feel pass 105 ready:` and `[Juice] feel pass 105 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
