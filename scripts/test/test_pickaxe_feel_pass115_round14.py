@@ -34,7 +34,7 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round14Test(unittest.TestCase):
     def test_round_14_classification(self):
@@ -42,7 +42,7 @@ class PickaxeFeelPass115Round14Test(unittest.TestCase):
         s = summary()
         self.assertIn("Plain fault fix with no taste (1 of 5): PARSE-MOVE", s)
         self.assertIn("Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP", s)
-        self.assertIn("## 17. PARSE-MOVE - Five movement parse faults (Plain fault fix, block now)", txt(DOC))
+        self.assertIn("## 24. PARSE-MOVE - Five movement parse faults (Plain fault fix, block now)", txt(DOC))
         for label in ("MOVE-LAYER","LIVE-PARTY","GEMKIN-MAP","MINING-DUP"):
             self.assertIn("Needs your call", sec(label), label)
 

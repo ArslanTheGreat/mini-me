@@ -34,16 +34,16 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round03Test(unittest.TestCase):
     def test_round_03_split(self):
         pre(self)
         s = summary()
-        self.assertIn("Plain fault fixes: **13**", s)
-        self.assertIn("PARSE-MOVE", s.split("Plain fault fixes: **13**",1)[1].splitlines()[0])
+        self.assertIn("Plain fault fixes: **16**", s)
+        self.assertIn("PARSE-MOVE", s.split("Plain fault fixes: **16**",1)[1].splitlines()[0])
         self.assertIn("Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP)", s)
-        self.assertIn("Taste choices: **4** (CURVE, SPACING, AWARD, SHAPE)", s)
+        self.assertIn("Taste choices: **8** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT)", s)
 
 if __name__ == "__main__":
     unittest.main()

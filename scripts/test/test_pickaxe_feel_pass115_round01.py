@@ -34,14 +34,14 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round01Test(unittest.TestCase):
     def test_round_01_total(self):
         pre(self)
-        self.assertEqual(len(sections()), 21)
+        self.assertEqual(len(sections()), 28)
         doc = txt(DOC)
-        for n, label in ((1,"CURVE"),(2,"GRIP"),(16,"SHAPE"),(17,"PARSE-MOVE"),(18,"MOVE-LAYER"),(19,"LIVE-PARTY"),(20,"GEMKIN-MAP"),(21,"MINING-DUP")):
+        for n, label in ((1,"CURVE"),(2,"GRIP"),(16,"SHAPE"),(17,"TEXT-CASE"),(18,"TEXT-ROLE"),(23,"TEXT-HERIT"),(24,"PARSE-MOVE"),(25,"MOVE-LAYER"),(26,"LIVE-PARTY"),(27,"GEMKIN-MAP"),(28,"MINING-DUP")):
             self.assertRegex(doc, rf"(?m)^## {n}\. {label} - ")
 
 if __name__ == "__main__":

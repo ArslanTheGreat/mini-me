@@ -34,12 +34,12 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round02Test(unittest.TestCase):
     def test_round_02_labels(self):
         pre(self)
-        for n, label in enumerate(NEW, 17):
+        for n, label in enumerate(NEW, 24):
             part = sec(label)
             self.assertTrue(part, label)
             self.assertTrue(part.splitlines()[0].startswith(f"{label} - ") or f"## {n}. {label} - " in txt(DOC), label)

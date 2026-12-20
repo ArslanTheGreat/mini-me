@@ -34,18 +34,18 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round15Test(unittest.TestCase):
     def test_round_15_old_rows(self):
         pre(self)
         doc = txt(DOC)
-        old = doc[doc.index("## 1. CURVE"):doc.index("## 17. PARSE-MOVE")]
+        old = doc[doc.index("## 1. CURVE"):doc.index("## 17. TEXT-CASE")]
         for n in range(1, 17):
             self.assertRegex(old, rf"(?m)^## {n}\. ")
         self.assertIn("## 1. CURVE - Pickaxe tier curve (Taste, block now)", old)
         self.assertIn("## 16. SHAPE - Eight tier pickaxe meshes share one silhouette (Taste, can wait)", old)
-        self.assertEqual([l for l in old.splitlines() if l.startswith("## ")][:1], ["## 1. CURVE - Pickaxe tier curve (Taste, block now)"])
+        self.assertEqual(len([l for l in old.splitlines() if l.startswith("## ")]), 16)
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,7 +34,7 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round06Test(unittest.TestCase):
     def test_round_06_parse_slips(self):
@@ -45,7 +45,7 @@ class PickaxeFeelPass115Round06Test(unittest.TestCase):
         self.assertIn("extra end", low)
         self.assertIn("broken if", low)
         self.assertIn("stops that file loading", low)
-        self.assertRegex(txt(DOC), r"(?m)^## 17\. PARSE-MOVE - ")
+        self.assertRegex(txt(DOC), r"(?m)^## 24\. PARSE-MOVE - ")
 
 if __name__ == "__main__":
     unittest.main()

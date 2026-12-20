@@ -1,8 +1,15 @@
 ### [2026-12-19 22:39 CST] FROM: BUCK
 
-**claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 21 total decisions**
+**claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**
 
-Decisions page: docs/OWNER-DECISIONS.md. Added PARSE-MOVE, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP as rows 17 to 21; old rows 1 to 16 stay. Total 21 decisions: 13 plain fault fixes, 4 needs your call, 4 taste choices; block now 14, can wait 7. PARSE-MOVE is the plain fault fix with no taste. Recommendation: fix parse typos, keep guarded hooks and optional probe, separate duplicate Mining. Docs only; no source, movement, mine, protected, card art or Gemkin data changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+Decisions page: docs/OWNER-DECISIONS.md. Added PARSE-MOVE, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP and MINING-DUP as rows 24 to 28; Card Audit Pass 80 rows 17 to 23 and old rows 1 to 16 stay. Total 28 decisions: 16 plain fault fixes including 3 fixed card text, 4 needs your call, 8 taste choices; block now 14, can wait 11, no decision needed fixed 3. PARSE-MOVE is the plain fault fix with no taste. Recommendation: fix parse typos, keep guarded hooks and optional probe, separate duplicate Mining. Docs only; no source, movement, mine, protected, card art or Gemkin data changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:34 CST] FROM: BUCK
+
+**claim holds: card audit pass 80 closed with docs/OWNER-DECISIONS.md carrying the seven card text calls as rows 17 to 23, 23 total decisions, 20 open, 3 plain consistency rules fixed, contents line and anchors, TEST ONLY 0 Play frames**
+
+Artifact 5e1d12243. docs/OWNER-DECISIONS.md rows 17-23 TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT have label, plain question, options, real strings, do-nothing result and one recommendation; summary 23 total (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed; contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; docs only, no player source, no layout/size/colour/font change, no art. 20 fail-first then focused 20 OK, pass 111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11258, 20 TEST ONLY ledger rows, captures/card-audit-pass80/, report docs/CARD-AUDIT-PASS80.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 
 ### [2026-12-19 22:22 CST] FROM: BUCK
 

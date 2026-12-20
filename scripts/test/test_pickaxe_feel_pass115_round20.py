@@ -34,7 +34,7 @@ def summary() -> str:
 
 def pre(t):
     t.assertTrue(DOC.exists(), "docs/OWNER-DECISIONS.md missing")
-    t.assertIn("Total decisions: **21**", txt(DOC))
+    t.assertIn("Total decisions: **28**", txt(DOC))
 
 class PickaxeFeelPass115Round20Test(unittest.TestCase):
     def test_round_20_closeout_links(self):
@@ -50,7 +50,7 @@ class PickaxeFeelPass115Round20Test(unittest.TestCase):
         rows = [l for l in txt(LEDGER).splitlines() if "pickaxe feel pass 115" in l.lower()]
         self.assertGreaterEqual(len(rows), 20)
         self.assertTrue(all("TEST ONLY" in r for r in rows[:20]))
-        self.assertIn("Point all five left faults onto docs/OWNER-DECISIONS.md as decisions 17 to 21.", txt(BUCK))
+        self.assertIn("Point all five left faults onto docs/OWNER-DECISIONS.md as decisions 24 to 28.", txt(BUCK))
 
 if __name__ == "__main__":
     unittest.main()
