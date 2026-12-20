@@ -42,6 +42,10 @@ local function wording(): string
 	return FALLBACK
 end
 
+local function cardPageOpen(): boolean
+	return playerGui:GetAttribute("EdgeMenu") == "CARDS" or playerGui:GetAttribute("HG_RevealCardOpen") == true
+end
+
 local currentLine = nil
 
 local promptGui = Instance.new("ScreenGui")
@@ -182,7 +186,13 @@ UserInputService.WindowFocusReleased:Connect(finishPrompt)
 
 local function showLine(text: string)
 	local shown = if type(text) == "string" then text else FALLBACK
+	local hidden = cardPageOpen()
 	if currentLine and currentLine.Text == shown then
+		local oldGui = currentLine.Parent
+		if oldGui then
+			oldGui.Enabled = not hidden
+		end
+		currentLine.Visible = not hidden
 		return
 	end
 	local old = playerGui:FindFirstChild("HG_TravelLine")
@@ -194,6 +204,7 @@ local function showLine(text: string)
 	gui.DisplayOrder = 60
 	gui.IgnoreGuiInset = true
 	gui.ResetOnSpawn = false
+	gui.Enabled = not hidden
 	gui.Parent = playerGui
 	local label = Instance.new("TextLabel")
 	label.BackgroundColor3 = Color3.fromRGB(26, 22, 24)
@@ -204,12 +215,14 @@ local function showLine(text: string)
 	label.Size = UDim2.fromOffset(panelWidth(), 44)
 	label.Font = Enum.Font.GothamBold
 	label.TextSize = 16
-	label.TextWrapped = true
-	label.TextScaled = false
+	label.TextWrapped = false
+	label.TextScaled = true
+	label.TextTruncate = Enum.TextTruncate.None
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.TextYAlignment = Enum.TextYAlignment.Center
 	label.TextColor3 = Color3.fromRGB(240, 226, 200)
 	label.Text = shown
+	label.Visible = not hidden
 	label.Parent = gui
 	currentLine = label
 	local corner = Instance.new("UICorner")
@@ -232,6 +245,29 @@ local function clearLine()
 	end
 	currentLine = nil
 end
+
+local function syncCardLine()
+	local hidden = cardPageOpen()
+	local gui = playerGui:FindFirstChild("HG_TravelLine")
+	if gui then
+		gui.Enabled = not hidden
+	end
+	if currentLine and currentLine.Parent then
+		currentLine.Visible = not hidden
+	end
+	if hidden then
+		return
+	end
+	local note = player:GetAttribute("BETA_TravelNote")
+	if type(note) == "string" and note ~= "" then
+		showLine(note)
+	elseif player:GetAttribute("BETA_TravelState") ~= "refused" then
+		clearLine()
+	end
+end
+
+playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(syncCardLine)
+playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(syncCardLine)
 
 TeleportService.TeleportInitFailed:Connect(function(who, result, message, placeId)
 	print(string.format("[TravelDoors] client saw TeleportInitFailed: player=%s result=%s placeId=%s message=%s",

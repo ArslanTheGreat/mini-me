@@ -62,12 +62,12 @@ class PickaxeFeelPass108Round20Test(unittest.TestCase):
         doc = txt(DOC)
         self.assertIn("FEEL_PASS_108", ct)
         self.assertIn("FEEL_PASS_108", jt)
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "e43e1f1d96bfdcdb")
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "b5ea539fd3ea73a0")
-        self.assertEqual(CLIENT.stat().st_size, 260501)
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "8c60774110486de2")
+        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "5d12a3da7253bdc5")
+        self.assertEqual(CLIENT.stat().st_size, 262692)
         pinned = ["test_pickaxe_feel_pass85_round19.py", "test_pickaxe_feel_pass86_round19.py", "test_pickaxe_feel_pass87_round19.py", "test_pickaxe_feel_pass88_round20.py", "test_pickaxe_feel_pass89_round20.py", "test_pickaxe_feel_pass90_round20.py", "test_pickaxe_feel_pass91_round20.py", "test_pickaxe_feel_pass99_round20.py", "test_pickaxe_feel_pass100_round20.py", "test_pickaxe_feel_pass101_round20.py", "test_pickaxe_feel_pass102_round20.py", "test_pickaxe_feel_pass103_round01.py", "test_pickaxe_feel_pass103_round20.py", "test_pickaxe_feel_pass104_round01.py", "test_pickaxe_feel_pass104_round20.py", "test_pickaxe_feel_pass105_round01.py", "test_pickaxe_feel_pass105_round20.py", "test_pickaxe_feel_pass106_round01.py", "test_pickaxe_feel_pass106_round20.py", "test_pickaxe_feel_pass107_round01.py", "test_pickaxe_feel_pass107_round20.py"]
         for name in pinned:
-            self.assertIn("e43e1f1d96bfdcdb", txt(ROOT / "scripts/test" / name), name)
+            self.assertIn("8c60774110486de2", txt(ROOT / "scripts/test" / name), name)
         self.assertEqual(len(JUICE.read_bytes()), 39766)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
         for path in (MINELIFE, PICKAXE, TOOLS, SAVE, LADDER, TIERS, JUICE, CONFIG, PHYSICAL, HIT):

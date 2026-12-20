@@ -2,6 +2,24 @@
 
 - **Pass 64 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS64.md`: base `647cd1e69`, fix/tests `8deda5ed2`. GuidanceHud publishes `HintBannerActive` and clears X/Y/W/H to 0 when no banner is drawn (clear, timer, guide hidden, GUI disabled); showNextHint publishes the shown hint's live rect and bannerRectNow matches layout; TalkBox reads active live rect only. Narrow 320/360 two-row phone fit checked; HudLayout untouched at ffa0; manifest updates only GuidanceHud hash; scratch one-byte HudLayout and Shop copies fail then restore with real files unchanged.
 - **Checks:** fail-first 20 of 20 failed; focused 20 OK; pass 62/63/64 60 OK; all NPC 1292 OK (skipped=172); old pass 5x 220 OK (skipped=17); pass 60/61 40 OK; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass64/; 0 Studio Play frames, no Studio writes, no save, no publish; TahaLaptop Studio Play checklist owed.
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 third fresh origin merge `c7c55d0e3` in `5188c8b74` keeping both sides: count mirror 10918, status CARD LANE STATUS: OK
+
+- Map audit pass 66 kept with pass 74; merged count mirror 10918; status reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 second fresh origin merge `26646afc4` in `810622355` keeping both sides: count mirror 10898, status CARD LANE STATUS: OK
+
+- Pickaxe feel pass 109 kept with pass 74; merged count mirror 10898; status reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 fresh origin merge `647cd1e69` in `70975801c` keeping both sides: count mirror 10878, status CARD LANE STATUS: OK
+
+- Latest map, pickaxe and NPC progress kept with pass 74; merged count mirror 10878; status reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK; focused 20 OK; proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 74 at `4e6d9232b`: status command `python3 scripts/test/card_lane_status.py` OK, orphans collected, broken pair scratch proof
+
+- **Pass 74 closed (TEST ONLY), no player behaviour change.** `docs/CARD-AUDIT-PASS74.md`: one status command reports 8/8 pairs SAME, drift and currency guards OK, count mirror OK (10778), open owner items and ends CARD LANE STATUS: OK; orphan lane files `card_pass73_e2e.py` and `card_pass68_guard.py` now run in default through `test_card_pass74_lane_collected.py`; scratch copy broken pair failed default run naming `test_all_lane_pairs_byte_identical` and restored copy passed 1629 tests OK (skipped=34), main untouched; exact command in `docs/BUCK-HANDOFF.md` and `docs/CURRENT-STATE.md` for pBuf first after pull. 20 fail-first, focused 20 OK, card suite 1627 OK (skipped=34), proof captures/card-audit-pass74/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK. Outside-lane notes reported only; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+## 2026-12-19 19:42 CST (Saturday) - pickaxe feel pass 109 closed (TEST ONLY)
+
+- Pass 109 fix `edbb8484c`: visibleText hides only explicit marker tokens, so Ready?, Get ready and Get ready: now show unchanged. 30 tier swaps in 10 s: serial 1..30, last tier uranium wins, no stacked swing, one watcher per tool, clean Output; protected per-player server gap proof. Leave in mid-swing closes all Carry and Juice watchers, connections and state with no orphan; rejoin fresh, first click one swing. Repeated faults print after ready, including two faults in the same second. Protected files, ladder A/B/C options and Boofy HUD untouched. Fail-first 20 then 20 OK; focused pickaxe 2501 tests 195 failures 56 errors skipped 227 (same baseline 251 failures+errors, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10855; proof captures/pickaxe-feel-pass109/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check and Arslan curve decision.
 
 ## Update 2026-12-19 19:34 CST (Saturday) (BUCK) - NPC audit pass 63 closed: read-only HudLayout hintBanner reverted, GuidanceHud publishes banner rect, BOARD-BOOFY HUD note and 13-file hash guard, focused 20 OK, all NPC 1272 OK (skipped=172), count mirror 10815 (TEST ONLY)
 

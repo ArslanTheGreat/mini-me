@@ -1,0 +1,17 @@
+{
+  "round": 19,
+  "test": "test_map_pass66_round19",
+  "area": "Doc target 4 two doors",
+  "commit": "92a5f96ae",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass66/real-proof.log",
+    "captures/map-audit-pass66/phone-fit-proof.log",
+    "captures/map-audit-pass66/card-page-proof.log",
+    "captures/map-audit-pass66/leave-zone-proof.log",
+    "captures/map-audit-pass66/two-door-proof.log"
+  ]
+}
