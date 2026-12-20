@@ -70,7 +70,7 @@ class PickaxeFeelPass103Round01Test(unittest.TestCase):
         self.assertIn('print("[Juice] feel pass 103 ready:', jt)
         self.assertEqual(len(JUICE.read_bytes()), 39766)
         self.assertEqual(hashlib.sha256(JUICE.read_bytes()).hexdigest()[:16], "3a55f902fdc2262a")
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "9d44196fea511921")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "e43e1f1d96bfdcdb")
         parity(self)
 if __name__ == "__main__":
     unittest.main()

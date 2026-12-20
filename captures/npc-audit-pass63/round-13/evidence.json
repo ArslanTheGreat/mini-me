@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Guard covers every beta and map copy",
+  "fault": "The guard must cover both copies and catch new duplicates.",
+  "fix": "Recorded paths equal every discovered read-only copy; HudLayout has no hintBanner.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "Boofy round 14 and 16 bar work kept",
+  "fault": "The revert must not remove Boofy's bar work.",
+  "fix": "Both HudLayout copies keep bottomBar twoRow, round 14/16 comments and plan.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

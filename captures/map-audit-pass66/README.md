@@ -15,6 +15,7 @@ Checks:
 - Pass 65 focused 20 OK; pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
 - Map suite: `map-suite.log` -> `Ran 2061 tests in 0.923s OK (skipped=825)`, 0 failures, 0 errors. Refreshed old pin in `test_map_pass3_round15.py` for pass 66 no-wrap and scaled line.
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
-- Count mirror: 10835 (origin 10815 + 20) before any late origin merge.
+- Count mirror: 10835 (origin 10815 + 20) before origin merge; after merging origin main `647cd1e69` (pickaxe 108 and NPC 63 kept; origin 10855) final count mirror is 10875 (origin 10855 + 20).
+- Merged checks: pass 66 focused 20 OK; `merge-map-suite.log` -> `Ran 2061 tests in 0.980s OK (skipped=825)`; pickaxe 108 focused 20 OK; NPC 63 focused 20 OK; card 74 had no tests in this origin fetch; pass 57-65 focused 20 OK each. Logs `merge-*.log`.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 66` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS66.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "BETA and map copies byte-identical",
+  "fault": "GuidanceHud, TalkBox and HudLayout BETA and map copies could drift.",
+  "fix": "All three pairs match byte-for-byte and carry no HudLayout.hintBanner.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

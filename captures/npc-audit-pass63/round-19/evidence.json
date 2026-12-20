@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "Seven pairs identical and pass 63 contract",
+  "fault": "All changed pairs must match with the new GuidanceHud contract.",
+  "fix": "Seven BETA/map pairs match byte-for-byte; GuidanceHud publishes and TalkBox reads.",
+  "fix_commit": "0e36bde7e",
+  "base_merge": "32311e500",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

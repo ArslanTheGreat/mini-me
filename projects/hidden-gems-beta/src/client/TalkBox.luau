@@ -754,6 +754,28 @@ end
 
 -- Pass 51: HudLayout.talkBox still measures the old fixed guideRect. Use the real guide panel for
 -- the current viewport so the box never sits on the guide card or its hint at 320 px wide.
+-- Pass 63 target 1: read the banner rect GuidanceHud publishes on its own GUI.
+local function publishedHintBanner()
+	local okRect, hintRect = pcall(function()
+		local ph = playerGui
+		if not ph then
+			ph = player:WaitForChild("PlayerGui", 1)
+		end
+		local guide = ph and ph:FindFirstChild("GuideHud")
+		local x = guide and guide:GetAttribute("HintBannerX")
+		local y = guide and guide:GetAttribute("HintBannerY")
+		local w = guide and guide:GetAttribute("HintBannerW")
+		local h = guide and guide:GetAttribute("HintBannerH")
+		if type(x) == "number" and type(y) == "number" and type(w) == "number" and type(h) == "number" then
+			return { x = x, y = y, w = w, h = h }
+		end
+		return nil
+	end)
+	if okRect and type(hintRect) == "table" then
+		return hintRect
+	end
+	return nil
+end
 local function fitTalkBox(vp, r)
 	local okGuide, guide = pcall(function()
 		return HudLayout.guidePanel(vp)
@@ -761,11 +783,9 @@ local function fitTalkBox(vp, r)
 	if not okGuide or type(guide) ~= "table" then
 		return r
 	end
-	-- Pass 62 target 2: the Guidance hint banner also owns its band.
-	local okHintBanner, hintBanner = pcall(function()
-		return HudLayout.hintBanner(vp)
-	end)
-	local bannerHit = okHintBanner and type(hintBanner) == "table" and HudLayout.crosses(r, hintBanner)
+	-- Pass 63 target 1: the Guidance hint banner rect is published by GuidanceHud.
+	local hintBanner = publishedHintBanner()
+	local bannerHit = type(hintBanner) == "table" and HudLayout.crosses(r, hintBanner)
 	if not HudLayout.crosses(r, guide) then
 		if not bannerHit then
 			return r
@@ -781,8 +801,8 @@ local function fitTalkBox(vp, r)
 		{ x = r.x, y = guide.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h },
 		{ x = r.x, y = guide.y + guide.h + HudLayout.TALK_GAP, w = r.w, h = r.h },
 	}
-	-- Pass 62 target 2: also try clear bands under and above the hint banner.
-	if okHintBanner and type(hintBanner) == "table" then
+	-- Pass 63 target 1: also try clear bands under and above the published hint banner.
+	if type(hintBanner) == "table" then
 		table.insert(candidates, { x = r.x, y = hintBanner.y + hintBanner.h + HudLayout.TALK_GAP, w = r.w, h = r.h })
 		table.insert(candidates, { x = r.x, y = hintBanner.y - HudLayout.TALK_GAP - r.h, w = r.w, h = r.h })
 	end
@@ -799,7 +819,7 @@ local function fitTalkBox(vp, r)
 		if okChrome and type(hint) == "table" then
 			clear = clear and not HudLayout.crosses(c, hint)
 		end
-		if okHintBanner and type(hintBanner) == "table" then
+		if type(hintBanner) == "table" then
 			clear = clear and not HudLayout.crosses(c, hintBanner)
 		end
 		if okBar and type(bar) == "table" then

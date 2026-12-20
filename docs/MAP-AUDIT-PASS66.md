@@ -2,7 +2,8 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `3a9d90cf5` after a fresh origin fetch (origin unchanged at `3a9d90cf5`).
 - **Fix/tests commit:** `92a5f96ae`.
-- **Status:** repo side closed; push pending final fresh origin fetch and merge.
+- **Fresh origin merge:** origin main `647cd1e69` (pickaxe feel 108 and NPC 63 landed; card 74 was not present in this origin fetch) merged keeping both sides before push; final count mirror 10875 (origin 10855 + 20).
+- **Status:** repo side closed and merged; push pending final fresh origin fetch check.
 - **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. no new HUD file or panel; the existing `HG_TravelLine` is reused.
 
 ## Targets and result
@@ -22,7 +23,8 @@
 - Pass 65 focused 20 OK; pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
 - Map suite: `map-suite.log` -> `Ran 2061 tests in 0.923s OK (skipped=825)`, 0 failures, 0 errors. Old pin in `test_map_pass3_round15.py` refreshed for pass 66 no-wrap and scaled line.
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
-- Count mirror: 10835 (origin 10815 + 20) before any late origin merge.
+- Count mirror: 10835 (origin 10815 + 20) before origin merge; after merging origin main `647cd1e69` (10855) final count mirror is 10875 (origin 10855 + 20).
+- Merged checks: pass 66 focused 20 OK; map suite `Ran 2061 tests in 0.980s OK (skipped=825)`; pickaxe 108 focused 20 OK; NPC 63 focused 20 OK; card 74 had no tests in this origin fetch; pass 57-65 focused 20 OK each. Logs: `merge-*.log`.
 - 20 `map pass 66` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Not proven
