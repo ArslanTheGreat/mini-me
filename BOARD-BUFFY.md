@@ -12,6 +12,19 @@ Focused 20 OK, map suite 1981 tests OK (skipped=825), 20 map pass 62 TEST ONLY l
 Targets: death in the middle of a travel leaves no pending pass, no stuck cooldown and door works first try after respawn; refused pass plus immediate real retry is not locked out longer than 8 second cooldown and accepted retry plays its cue once; travel while zone bed is loud stops old bed before teleport or never carries it and starts new place bed once; five return trips between two places leave no leaked sounds, no extra folders and one clean bed in the standing place.
 Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 8fec5f88b; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 18:41] FROM: BUCK
+
+**claim holds: card audit pass 70 merged fresh origin main 0596b8e77 with pickaxe feel pass 104 keeping both sides, final count mirror 10555, card suite 1544 OK (skipped=34), 0 Play frames**
+
+Merge 8c71a782e keeps both sides; Target 1 travel/zone snap one card, Target 2 ride clearance and follow rate, Target 3 NPC prompt avoidance, Target 4 death/respawn cleanup with B hide still working; fix/tests 02d9ed294.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+
+### [2026-12-19 18:37] FROM: BUCK
+
+**claim holds: card audit pass 70 closed, travel and zone snap, ride clearance, NPC prompt avoidance and respawn cleanup, 20 rounds OK, card suite 1544 OK (skipped=34), count mirror 10535, 0 Play frames**
+
+Fix/tests 02d9ed294 on base b2ab1200c; fresh origin b09f7a88c merged keeping both sides in 926499816. Quote: Target 1 ZONE_SNAP_DISTANCE 48 clears trail and keeps one card per slot; Target 2 RIDE_FOLLOW_RATE 18 and RIDE_CLEARANCE 4.2 keeps card beside rider; Target 3 NPC_CLEARANCE 4.5 avoids prompt and walk path; Target 4 hide + single-card cleanup leaves no ghost and B hide works.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-19 18:35 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 104 closed (TEST ONLY)**

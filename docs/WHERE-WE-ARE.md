@@ -1,3 +1,12 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 second fresh origin merge `0596b8e77` in `8c71a782e` keeping both sides: count mirror 10555
+
+- Pickaxe feel pass 104 kept alongside pass 70; merged count mirror 10555 (10515 origin base + 20 pass 70 + 20 pass 104); card suite 1544 OK (skipped=34); proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 closed (TEST ONLY): focused 20 OK, card suite 1544 OK (skipped=34), count mirror 10535
+
+- Card audit pass 70 on base `b2ab1200c` at fix/tests `02d9ed294`, fresh origin/main `b09f7a88c` merged keeping both sides in `926499816`: travel/zone snap arrives once with no left-behind copy; riding keeps up or steps aside with no clipping or stuck pose; NPC prompt avoidance keeps card off walk path and prompt and never pushes into NPC; death/respawn hide + single-card cleanup leaves no ghost copy and B hide still works. 20 fail-first TEST ONLY rounds, focused 20 OK, card suite 1544 OK (skipped=34), real proof OK, count mirror 10535 (origin 10515 + 20 pass 70 tests), proof ledger clean, queue_check OK, 20 TEST ONLY ledger rows, proof captures/card-audit-pass70/, doc docs/CARD-AUDIT-PASS70.md.
+- **Outside-lane notes (reported only, still stand):** `Save.hydrate` rejects non-table `cards`; `HG_TalkOpen` has no writer; HUD find toast 16 against server 14, server 14 is right. **Owner notes / next:** one real Android phone / TahaLaptop Studio Play check of pass 70 plus earlier pass items; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ## 2026-12-19 18:35 CST (Saturday) - pickaxe feel pass 104 closed (TEST ONLY)
 
 - Pass 104 fix `5ffee2340`: in-hand grip documented 0.09630-0.09928 vs longest-axis 1.26489 for all eight tiers (protected Pickaxe size.X fault reported); exact prices all use `shards` + `exp`, Stone 250 Shards plus 20 exp not Glimmer; stowed grip proven 1.26489 for X-long test mesh and Y-long real tier; Carry reports missing tier mesh once per tier with visible part fallback and no error. MineLife owner faults and Pass 98 Part A stand. Fail-first 20 then 20 OK; focused pickaxe 2401 tests 195 failures 56 errors skipped 227 (2381 baseline + 20, same baseline 251 failures+errors, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10475; proof captures/pickaxe-feel-pass104/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check.
