@@ -1,3 +1,10 @@
+### [2026-12-20 01:09] FROM: BUCK
+
+**claim holds: map audit pass 64 closed (TEST ONLY), merged fresh origin main 8fa41f300 with card 72, pickaxe 106 and NPC 61 keeping both sides, final count 10735, map suite 2021 OK (skipped=825), 0 Play frames**
+
+Target 1 door prompt names already correct, real proof all six doors in Wellmouth, Hollow Lanterns and Lost Meridian name the real destination with ActionText Travel and no stale wrong or empty prompt; Target 2 both TravelDoors copies end TeleportInitFailed with no options through finish, real proof options nil ends refused with plain line This route is not open yet., no stuck state, no cooldown and next door accepts one travel and one cue at same clock; Target 3 cooldown UX gap for Arslan reported: no wait signal and no countdown, cheapest small fix reuses say and HG_TravelLine once; Target 4 both TravelDoors copies play one arrival cue on first arrival and hold 1.5 s instead of 8 s, real proof cue once, hold blocks, door accepted at hold end, respawn does not replay cue.
+20 fail-first TEST ONLY rounds failed first then focused 20 OK; pass 57-63 focused 20 OK; merged card 72, pickaxe 106 and NPC 61 focused 20 OK each; map suite 2021 OK (skipped=825); 20 map pass 64 TEST ONLY ledger rows (TEST ONLY 7162 rows); proof captures/map-audit-pass64/; doc docs/MAP-AUDIT-PASS64.md; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane FootIK/Locomotion/PlayerMoves parse faults reported only, mine/mine mouth/movement and protected files untouched; TahaLaptop Studio Play checklist for pass 64 items 1-4 owed.
+
 ### [2026-12-20 01:00] FROM: BUCK
 
 **claim holds: map audit pass 64 start on main 1d6ef91de, door prompt names, failed destination handling, cooldown UX report and arrival cue/hold, TEST ONLY, 0 Play frames**

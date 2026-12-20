@@ -2,7 +2,7 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `1d6ef91de` after a fresh origin fetch (origin unchanged at `1d6ef91de`).
 - **Fix/tests commit:** `1c2737ef1`.
-- **Status:** repo side closed; push pending final fresh origin fetch and merge.
+- **Status:** repo side closed; fresh origin main `8fa41f300` (card audit pass 72, pickaxe feel pass 106, NPC audit pass 61) merged keeping both sides in `3eebf8437`; final count mirror 10735.
 - **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Targets and result
@@ -20,11 +20,15 @@
 - Failing first: `captures/map-audit-pass64/fail-first.log` -> `Ran 20 tests in 0.006s FAILED (failures=4, errors=15)`; all 20 tests failed before proof logs and source edits.
 - Focused pass 64: `focused.log` -> `Ran 20 tests in 0.002s OK`.
 - Pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
-- Map suite: `map-suite.log` -> `Ran 2021 tests in 1.089s OK (skipped=825)`, 0 failures, 0 errors.
+- Map suite: `map-suite.log` -> `Ran 2021 tests in 1.089s OK (skipped=825)`; after origin merge `3eebf8437` map suite still `Ran 2021 tests in 0.929s OK (skipped=825)`, 0 failures, 0 errors. Merged card 72, pickaxe 106 and NPC 61 focused 20 OK each. Proof ledger after merge `TEST ONLY: 7162 rows`; queue `QUEUE OK`.
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
-- Count mirror: 10675 (origin 10655 + 20) before any late origin merge.
+- Count mirror: 10675 (origin 10655 + 20) before the required origin merge; after merging fresh origin main `8fa41f300` (count 10715) keeping both sides, final count mirror is 10735 (`3eebf8437`).
 - 20 `map pass 64` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Not proven
 
 Real Studio Play proof is owed on TahaLaptop Studio: this cloud chat has 0 Play frames. Headless Luau runs use Roblox API mocks around the real modules and real data tables. No save, no publish. TEST ONLY.
+
+## Fresh origin merge before push
+
+Fresh origin main `8fa41f300` landed card audit pass 72, pickaxe feel pass 106 and NPC audit pass 61 while pass 64 was closing. Merged keeping both sides in `3eebf8437` with fix/tests `1c2737ef1` and close-out `cb3588343`. `BOARD-BUFFY.md` and `plans/QUEUE-REPO.md` keep both sides' entries; `README.md` count line is single 10735; `projects/hidden-gems/progress.json` keeps origin entries plus pass 64 at the front. Merged checks: pass 64 focused 20 OK, pass 57-63 focused 20 OK each, card pass 72 focused 20 OK, pickaxe pass 106 focused 20 OK, NPC pass 61 focused 20 OK, map suite 2021 tests OK (skipped=825), proof ledger `PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 7162 rows`, queue `QUEUE OK`. TravelDoors map/BETA copies stay byte-identical; no mine block difference. TEST ONLY, 0 Studio Play frames.

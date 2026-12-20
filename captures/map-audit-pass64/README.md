@@ -13,8 +13,8 @@ Checks:
 - Target 4 arrival proof: `arrival-proof.log` -> `PASS64 ARRIVAL PROOF OK`; `ARRIVAL_CUE_PLAYS=1`, `ARRIVAL_CUE_ONCE=1`, `ARRIVAL_HOLD_BLOCKS=1`, `ARRIVAL_HOLD_SECONDS=1.5`, `ARRIVAL_ACCEPT_AT_HOLD=1`, `RESPAWN_CUE_STILL=1`; cue plays once on arrival, hold blocks at 0.5 s, door works at 1.5 s and respawn does not replay cue.
 - Combined real proof `real-proof.log` holds all four targets with `PASS64 REAL PROOF OK`. Proof scripts are the `*.luau` files in this folder.
 - Pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
-- Map suite: `map-suite.log` -> `Ran 2021 tests in 1.089s OK (skipped=825)`, 0 failures, 0 errors.
+- Map suite: `map-suite.log` -> `Ran 2021 tests in 1.089s OK (skipped=825)`; merged log `merged-map-suite.log` -> `Ran 2021 tests in 0.929s OK (skipped=825)`, 0 failures, 0 errors; merged card 72, pickaxe 106 and NPC 61 focused 20 OK each (`merged-*-focused.log`).
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported only.
-- Count mirror: 10675 (origin 10655 + 20) before any late origin merge.
+- Count mirror: 10675 (origin 10655 + 20) before origin merge; fresh origin main `8fa41f300` (card 72, pickaxe 106, NPC 61) merged keeping both sides in `3eebf8437` -> final count mirror 10735 (origin 10715 + 20), proof ledger `TEST ONLY: 7162 rows`, `QUEUE OK`.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 64` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS64.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.
