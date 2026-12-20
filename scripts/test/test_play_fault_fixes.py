@@ -207,14 +207,14 @@ class PlayFaultFixes(unittest.TestCase):
         mapped = text(MAP_COMPANIONS)
         self.assertEqual(beta, mapped, "BETA and map GirlCompanions.luau must be byte-identical")
         self.assertIn("local cardsOn = true", beta)
-        match = re.search(r"\[1\]\s*=\s*CFrame\.new\(([0-9.]+),\s*([0-9.]+),\s*([0-9.]+)\)", beta)
+        match = re.search(r"\[1\]\s*=\s*CFrame\.new\((-?[0-9.]+),\s*(-?[0-9.]+),\s*(-?[0-9.]+)\)", beta)
         self.assertIsNotNone(match, "lead companion card offset must exist")
         x, y, z = (float(v) for v in match.groups())
-        # The lead Mica card used to sit at (3.2, 3.4, 4.4) and cover the FOLLOW THE BEAMS board
-        # at spawn. It now sits further right and lower, clear of the board while the card stays on.
-        self.assertGreaterEqual(x, 5.6, f"lead card x {x} still covers the spawn board")
+        # Pass 41 moved the full-size lead Mica card back behind the shoulder to (4.8, -1.7, 5.8)
+        # so it clears the FOLLOW THE BEAMS board and Lost Meridian portal while the card stays on.
+        self.assertAlmostEqual(x, 4.8, places=3)
         self.assertLessEqual(y, 1.2, f"lead card y {y} still covers the spawn board")
-        self.assertAlmostEqual(z, 4.4, places=3)
+        self.assertAlmostEqual(z, 5.8, places=3)
 
 
 if __name__ == "__main__":

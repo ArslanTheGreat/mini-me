@@ -120,13 +120,25 @@ def report(pairs=None, quiet: bool = False) -> bool:
         "python3 scripts/test/card_art_check.py <folder>")
     say(art_files_line())
 
+    box_ok = False
+    box_line = ""
+    try:
+        import card_box_check
+        box_result = card_box_check.check()
+        box_ok = bool(box_result.get("ok"))
+        box_line = card_box_check.line(box_result)
+    except Exception as exc:  # pragma: no cover - defensive status path
+        box_ok = False
+        box_line = f"CARD BOX CHECK: FAIL: {exc}"
+    say(box_line)
+
     for i, item in enumerate(OPEN_OWNER_ITEMS, 1):
         say(f"OPEN OWNER ITEM {i}: {item}")
 
-    ok = pair_ok and drift_ok and currency_ok and count_ok
+    ok = pair_ok and drift_ok and currency_ok and count_ok and box_ok
     summary = (
         f"CARD LANE STATUS: OK - {sum(1 for _, _, _, p in pairs if p)}/{len(pairs)} pairs SAME, "
-        "drift guard OK, currency guard OK, count mirror OK, "
+        "drift guard OK, currency guard OK, count mirror OK, box check OK, "
         f"{len(OPEN_OWNER_ITEMS)} open owner items"
     ) if ok else "CARD LANE STATUS: FAIL - " + ", ".join(
         part for part, bad in (
@@ -134,6 +146,7 @@ def report(pairs=None, quiet: bool = False) -> bool:
             ("drift guard FAIL", not drift_ok),
             ("currency guard FAIL", not currency_ok),
             ("count mirror FAIL", not count_ok),
+            ("box check FAIL", not box_ok),
         ) if bad
     )
     if not quiet:

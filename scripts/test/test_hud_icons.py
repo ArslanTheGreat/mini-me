@@ -1,7 +1,7 @@
 """Guard: the HUD shows each currency as an icon, not a word.
 
 The restored v650 HudClient draws each currency chip as a TextLabel with a glyph icon
-(◆, ✦, ●, +, C) and a compact number. The currency word stays on the label Name, never in a
+(◆, ✦, ●, +, C) and a compact number. Pass 82: the second chip is EXP, not old Glimmer. The currency word stays on the label Name, never in a
 Text assignment. The currency atlas manifest remains checked as an asset, although the v650
 client no longer draws its rects.
 """
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HUD = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "HudClient.luau"
 ATLAS = ROOT / "projects" / "hidden-gems-beta" / "assets" / "hud" / "currency-atlas.png"
 MANIFEST = ROOT / "projects" / "hidden-gems-beta" / "assets" / "hud" / "currency-atlas.json"
-WORDS = ("SHARDS", "GLIMMER", "LUMEN", "CLAIM")
+WORDS = ("SHARDS", "EXP", "LUMEN", "CLAIM")
 
 
 class HudCurrencyIcons(unittest.TestCase):
@@ -26,7 +26,7 @@ class HudCurrencyIcons(unittest.TestCase):
 
     def test_one_glyph_chip_per_currency(self) -> None:
         self.assertIn('local label=Instance.new("TextLabel")', self.text, "the chip must build a TextLabel")
-        for name, glyph in (("Shards", "◆"), ("Glimmer", "✦"), ("Lumen", "●"),
+        for name, glyph in (("Shards", "◆"), ("EXP", "✦"), ("Lumen", "●"),
                             ("ClaimTrickle", "+"), ("BETA_Cores", "C")):
             self.assertIn('{"%s","%s"' % (name, glyph), self.text, "%s needs its glyph chip" % name)
         self.assertIn('t.Text = chip.icon.." "..compact(read(t.Name,0))', self.text,
