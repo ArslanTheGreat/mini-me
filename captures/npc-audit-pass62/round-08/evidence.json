@@ -1,0 +1,10 @@
+{
+  "round": 8,
+  "title": "Banner and talk box never overlap on phone sizes",
+  "fault": "Hint banner and talk box could overlap on short or narrow screens.",
+  "fix": "Model checks banner rect and under/above candidates at 320, 360, 390 and 1280 px.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

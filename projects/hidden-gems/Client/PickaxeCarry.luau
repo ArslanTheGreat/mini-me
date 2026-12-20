@@ -158,6 +158,18 @@ PickaxeCarry.FEEL_PASS_105 = 105
 -- Pickaxe feel pass 106: the live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the tier on swap and rejoin with no dropped beat; arc weight stays visual only.
 local FEEL_PASS_106 = 106
 PickaxeCarry.FEEL_PASS_106 = 106
+-- Pickaxe feel pass 107: Juice per-hit diagnostics stay quiet, the visual arc never extends the 13 stud reach, and a non-pickaxe tool or bare hand carries nothing and returns clean.
+local FEEL_PASS_107 = 107
+PickaxeCarry.FEEL_PASS_107 = 107
+-- Pickaxe feel pass 107: a bare hand or non-pickaxe tool never carries the pickaxe; switching back to a pickaxe attaches clean.
+local FEEL107_READY_PRINTED = false
+local function printFeel107ReadyOnce(message: string)
+	if FEEL107_READY_PRINTED then
+		return
+	end
+	FEEL107_READY_PRINTED = true
+	print(message)
+end
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -547,6 +559,7 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	-- Pass 27 round 08: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pickaxe feel pass 107: a bare hand or non-pickaxe tool never carries; targetFor returns 0 and attach refuses, then a pickaxe returns clean.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return 0
 	end
@@ -3957,6 +3970,7 @@ function PickaxeCarry.attach(tool, character)
 		return nil
 	end
 	-- Pass 27 round 09: a non-pickaxe Tool must not attach the shoulder carry.
+	-- Pickaxe feel pass 107: a non-pickaxe tool or bare hand leaves no carry state; the next pickaxe equip attaches clean.
 	if tool:GetAttribute("ToolId") ~= "pickaxe" then
 		return nil
 	end
@@ -4463,6 +4477,7 @@ print("[Carry] feel pass 103 ready: window focus loss restores carry clean with 
 print("[Carry] feel pass 104 ready: a missing tier MeshPart reports once per tier with no error and no invisible pickaxe, while the visible part fallback carries and stows with grip on the longest handle axis")
 print("[Carry] feel pass 105 ready: five missing tier meshes at once each report once per tier with no ghost pickaxe and no tool drop, the three-swing pattern stays down, left, right on the visible part fallback")
 printFeel106ReadyOnce("[Carry] feel pass 106 ready: live ladder swing gap 0.900 s wood to 0.703 s uranium resets to the new tier on swap and rejoin with no dropped beat, ready prints print once per session, and the arc weight stays visual only")
+printFeel107ReadyOnce("[Carry] feel pass 107 ready: Juice per-hit diagnostics stay quiet, the visual arc never extends the 13 stud hit reach, and a non-pickaxe tool or bare hand carries nothing and returns clean")
 
 return PickaxeCarry
 

@@ -60,7 +60,7 @@ class MapPass6Round9(unittest.TestCase):
         binary = base.luau_binary()
         if not binary:
             self.skipTest("no luau binary: run bash scripts/setup_tools.sh luau")
-        source = base.SETUP.replace("__JUICE_SOURCE__", self.src.rstrip().removesuffix('return "PickaxeJuiceClient ready"')) + "\n" + spec
+        source = base.SETUP.replace("__JUICE_SOURCE__", self.src.rstrip().removesuffix('return "PickaxeJuiceClient ready"')) + "\nprint = rawPrint\n" + spec
         with tempfile.TemporaryDirectory() as folder:
             path = pathlib.Path(folder) / "juice6.spec.luau"
             path.write_text(base.SHIM + "\n" + source, encoding="utf-8")

@@ -1,0 +1,10 @@
+{
+  "round": 17,
+  "title": "Replaced model relink watcher wired",
+  "fault": "A respawned walker model was not wired talkable after replacement.",
+  "fix": "Added relinkWired/link/queued, queueRelink and filtered DescendantAdded watcher.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

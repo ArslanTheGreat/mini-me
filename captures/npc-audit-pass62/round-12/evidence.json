@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "Bump mid talk restores exact ride state",
+  "fault": "Ride speed and state could drift after a bump write mid talk.",
+  "fix": "Model restores speed 34, unblocked and non-gliding exact after bump writes speed 0/blocked.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

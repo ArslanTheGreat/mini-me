@@ -14,6 +14,8 @@ Checks:
 - Pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
 - Map suite: `map-suite.log` -> `Ran 2041 tests in 0.878s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported only.
-- Count mirror: 10755 (origin 10735 + 20) before any late origin merge.
+- Count mirror: 10755 (origin 10735 + 20) before origin merge; after merging origin main `32311e500` (card 73, pickaxe 107, NPC 62; origin 10795) final count mirror is 10815 (origin 10795 + 20).
+- Merged checks: pass 65 focused 20 OK; `merge-map-suite.log` -> `Ran 2041 tests in 0.931s OK (skipped=825)`; card 73 focused 20 OK; pickaxe 107 focused 20 OK; NPC 62 focused 20 OK; pass 57-64 focused 20 OK each; proof ledger `TEST ONLY: 7242 rows`; `QUEUE OK`. Logs `merge-*.log`.
+- Merge compatibility: origin pass 107 local `print` filter in protected `PickaxeJuiceClient.luau` hid old spec markers; three old map harnesses now set `print = rawPrint` before appended specs. Protected files untouched.
 - Proof rounds `round-01` to `round-20` each hold `report.md`, `evidence.json` and `checks.log`; 20 `map pass 65` TEST ONLY ledger rows; doc `docs/MAP-AUDIT-PASS65.md`.
 - Real Studio Play proof on TahaLaptop is owed: 0 Studio Play frames in this cloud chat.

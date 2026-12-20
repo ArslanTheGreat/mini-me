@@ -87,8 +87,8 @@ class PickaxeFeelPass104Round01Test(unittest.TestCase):
         self.assertNotIn("R15", c)
         for path in (MINELIFE, PICKAXE, TOOLS, SAVE, JUICE, LADDER, TIERS, BETA/"shared/PickaxeSwing.luau"):
             self.assertNotIn("FEEL_PASS_104", txt(path))
-        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "74f1da1608191553")
-        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "ea83e5f798bbdb01")
+        self.assertEqual(hashlib.sha256(CARRY.read_bytes()).hexdigest()[:16], "9d44196fea511921")
+        self.assertEqual(hashlib.sha256(CLIENT.read_bytes()).hexdigest()[:16], "1d6f41401db585de")
         self.assertIn("local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")", c)
         parity(self)
 if __name__ == "__main__":

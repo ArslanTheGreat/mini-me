@@ -2,7 +2,8 @@
 
 - **Claim:** Central-time `FROM: BUCK` claim heading posted before edits on `main` `5e623e594` after a fresh origin fetch (origin unchanged at `5e623e594`).
 - **Fix/tests commit:** `25ebd93d1`.
-- **Status:** repo side closed; push pending final fresh origin fetch and merge.
+- **Fresh origin merge:** origin main `32311e500` (card 73, pickaxe feel 107, NPC 62 landed) merged keeping both sides before push; final count mirror 10815 (origin 10795 + 20).
+- **Status:** repo side closed and merged; push pending final fresh origin fetch check.
 - **Scope:** map lanes and report only. Mine, mine mouth, seams, colours and payout untouched. Movement stayed closed (`FootIK.luau`, `Locomotion.luau`, `PlayerMoves.luau` parse errors reported only, not edited). Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau` and `PickaxeJuice.luau` untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Targets and result
@@ -22,7 +23,9 @@
 - Pass 64 focused 20 OK; pass 63 focused 20 OK; pass 62 focused 20 OK; pass 61 focused 20 OK; pass 60 focused 20 OK; pass 59 focused 20 OK; pass 58 focused 20 OK; pass 57 focused 20 OK.
 - Map suite: `map-suite.log` -> `Ran 2041 tests in 0.878s OK (skipped=825)`, 0 failures, 0 errors.
 - Luau parse check on edited TravelDoors and client files: `luau-parse.log` has 0 SyntaxError lines (unknown Roblox globals only). Existing outside-lane parse faults reported not edited.
-- Count mirror: 10755 (origin 10735 + 20) before any late origin merge.
+- Count mirror: 10755 (origin 10735 + 20) before origin merge; after merging origin main `32311e500` (10795) final count mirror is 10815 (origin 10795 + 20).
+- Merged checks with card 73, pickaxe 107 and NPC 62 kept: pass 65 focused 20 OK; map suite `Ran 2041 tests in 0.931s OK (skipped=825)`; card 73 focused 20 OK; pickaxe 107 focused 20 OK; NPC 62 focused 20 OK; pass 57-64 focused 20 OK each; proof ledger `TEST ONLY: 7242 rows`; `QUEUE OK`; maintainer consistent at 10815. Logs: `merge-*.log`.
+- Merge compatibility: origin pass 107 added a local `print` filter in protected `PickaxeJuiceClient.luau` that drops non-ready lines. Three old map test harnesses (`test_map_pass4_round14.py`, `test_map_pass4_round18.py`, `test_map_pass6_round9.py`) now set `print = rawPrint` before appended specs so their markers print. Protected `PickaxeJuice.luau` files were not edited.
 - 20 `map pass 65` TEST ONLY ledger rows; proof ledger clean; queue check `QUEUE OK`; captures `round-01..20` each hold `report.md`, `evidence.json` and `checks.log`.
 
 ## Not proven

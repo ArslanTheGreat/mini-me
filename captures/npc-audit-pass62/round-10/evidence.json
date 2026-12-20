@@ -1,0 +1,10 @@
+{
+  "round": 10,
+  "title": "Target 2 markers and pair parity",
+  "fault": "Both BETA and map copies must carry the shared hint banner fix.",
+  "fix": "TalkBox, GuidanceHud and HudLayout BETA/map copies match and all markers exist.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
