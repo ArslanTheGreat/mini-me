@@ -45,8 +45,8 @@ class MapPass3Round15(unittest.TestCase):
             "promptButton.Size = UDim2.fromOffset(panelWidth(), 44)",
             "label.Size = UDim2.fromOffset(panelWidth(), 44)",
             "label.TextSize = 16",
-            "label.TextWrapped = true",
-            "label.TextScaled = false",
+            "label.TextWrapped = false",  # pass 66: no wrap into two lines on a 280 px phone
+            "label.TextScaled = true",  # pass 66: scale one line to fit without clipping
             "camera:GetPropertyChangedSignal(\"ViewportSize\"):Connect(layout)",
             'workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)',
         ):

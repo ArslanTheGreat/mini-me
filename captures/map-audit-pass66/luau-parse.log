@@ -1,0 +1,476 @@
+./projects/hidden-gems/Server/TravelDoors.luau(1,1): TypeError: Type inference failed to complete, you may see some confusing types and type errors.
+./projects/hidden-gems/Server/TravelDoors.luau(1407,4): TypeError: Unknown global 'script'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1408,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1399,3): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1364,4): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1360,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1357,30): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1291,19): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1289,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1287,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1283,81): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1279,83): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1274,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1270,10): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1215,31): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1198,21): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1197,2): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1194,5): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1190,40): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1173,92): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1104,31): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(1097,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1059,26): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(1059,64): TypeError: Unknown type 'TeleportOptions'
+./projects/hidden-gems/Server/TravelDoors.luau(1051,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1034,32): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(1009,31): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(1001,34): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(997,35): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(993,18): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(992,34): TypeError: Unknown type 'TeleportOptions'
+./projects/hidden-gems/Server/TravelDoors.luau(989,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(987,3): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(948,38): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(934,28): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(911,3): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(899,31): TypeError: Unknown type 'Model'
+./projects/hidden-gems/Server/TravelDoors.luau(891,36): TypeError: Unknown type 'Model'
+./projects/hidden-gems/Server/TravelDoors.luau(878,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(872,16): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(871,33): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(868,32): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(864,15): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(863,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(841,39): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(841,53): TypeError: Unknown type 'Model'
+./projects/hidden-gems/Server/TravelDoors.luau(804,35): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(759,67): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(750,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(735,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(728,14): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(726,34): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(727,42): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(718,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(716,19): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(715,15): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(709,11): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(704,20): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(703,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(702,14): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(698,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(692,54): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(689,19): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(662,15): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(643,9): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(628,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(619,38): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(619,95): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(616,41): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(602,14): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(597,18): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(590,9): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(571,43): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(572,17): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(572,64): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(573,12): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(565,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(533,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(532,36): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(532,102): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(529,29): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(499,25): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(500,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(491,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(493,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(485,36): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(486,23): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(482,17): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(481,54): TypeError: Unknown type 'CFrame'
+./projects/hidden-gems/Server/TravelDoors.luau(480,15): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(480,26): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(480,75): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(465,11): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(450,34): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(443,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(442,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(433,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(419,29): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(419,59): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(419,72): TypeError: Unknown type 'CFrame'
+./projects/hidden-gems/Server/TravelDoors.luau(419,88): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/Server/TravelDoors.luau(419,106): TypeError: Unknown type 'Enum.Material'
+./projects/hidden-gems/Server/TravelDoors.luau(411,73): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(396,16): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(396,45): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(396,81): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(391,14): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(391,32): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(391,70): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(386,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(383,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(382,14): TypeError: Unknown global 'RaycastParams'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(374,72): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(368,27): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(367,22): TypeError: Unknown global 'OverlapParams'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(362,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(361,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(354,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(350,32): TypeError: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(350,62): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(350,75): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(350,92): TypeError: Unknown type 'Color3'
+./projects/hidden-gems/Server/TravelDoors.luau(350,110): TypeError: Unknown type 'Enum.Material'
+./projects/hidden-gems/Server/TravelDoors.luau(330,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(315,36): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(295,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(281,34): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(269,35): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(185,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(181,39): TypeError: Unknown type 'Player'
+./projects/hidden-gems/Server/TravelDoors.luau(58,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(61,64): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(62,60): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(66,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(70,14): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(71,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(73,53): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(74,60): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(78,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(80,14): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(81,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(83,53): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(84,64): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(117,11): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(118,15): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(119,12): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(120,16): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(121,9): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(122,10): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(28,18): TypeError: Unknown global 'script'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(20,16): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(18,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(17,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Server/TravelDoors.luau(1,1): TypeError: An internal type is escaping this module; please report this bug at https://github.com/luau-lang/luau/issues
+./projects/hidden-gems/Server/TravelDoors.luau(182,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(182,53): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(200,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(222,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(238,21): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(270,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(282,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(296,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(296,83): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(306,19): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(306,50): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(316,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(331,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(351,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(351,79): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(351,106): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(351,137): UnknownType: Unknown type 'Color3'
+./projects/hidden-gems/Server/TravelDoors.luau(351,169): UnknownType: Unknown type 'EnumItem'
+./projects/hidden-gems/Server/TravelDoors.luau(379,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(420,22): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(420,78): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(420,105): UnknownType: Unknown type 'CFrame'
+./projects/hidden-gems/Server/TravelDoors.luau(420,135): UnknownType: Unknown type 'Color3'
+./projects/hidden-gems/Server/TravelDoors.luau(420,167): UnknownType: Unknown type 'EnumItem'
+./projects/hidden-gems/Server/TravelDoors.luau(451,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(454,26): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(805,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(837,22): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems/Server/TravelDoors.luau(842,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(845,21): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(879,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(900,22): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(935,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(949,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1002,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1010,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1035,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1060,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1105,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1178,26): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1191,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1316,26): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Server/TravelDoors.luau(1335,24): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1,1): TypeError: Type inference failed to complete, you may see some confusing types and type errors.
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1407,4): TypeError: Unknown global 'script'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1408,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1399,3): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1364,4): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1360,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1357,30): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1291,19): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1289,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1287,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1283,81): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1279,83): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1274,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1270,10): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1215,31): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1198,21): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1197,2): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1194,5): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1190,40): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1173,92): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1104,31): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1097,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1059,26): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1059,64): TypeError: Unknown type 'TeleportOptions'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1051,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1034,32): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1009,31): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1001,34): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(997,35): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(993,18): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(992,34): TypeError: Unknown type 'TeleportOptions'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(989,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(987,3): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(948,38): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(934,28): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(911,3): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(899,31): TypeError: Unknown type 'Model'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(891,36): TypeError: Unknown type 'Model'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(878,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(872,16): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(871,33): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(868,32): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(864,15): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(863,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(841,39): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(841,53): TypeError: Unknown type 'Model'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(804,35): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(759,67): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(750,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(735,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(728,14): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(726,34): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(727,42): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(718,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(716,19): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(715,15): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(709,11): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(704,20): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(703,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(702,14): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(698,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(692,54): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(689,19): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(662,15): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(643,9): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(628,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(619,38): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(619,95): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(616,41): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(602,14): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(597,18): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(590,9): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(571,43): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(572,17): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(572,64): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(573,12): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(565,10): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(533,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(532,36): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(532,102): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(529,29): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(499,25): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(500,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(491,4): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(493,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(485,36): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(486,23): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(482,17): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(481,54): TypeError: Unknown type 'CFrame'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(480,15): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(480,26): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(480,75): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(465,11): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(450,34): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(443,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(442,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(433,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(419,29): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(419,59): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(419,72): TypeError: Unknown type 'CFrame'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(419,88): TypeError: Unknown type 'Color3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(419,106): TypeError: Unknown type 'Enum.Material'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(411,73): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(396,16): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(396,45): TypeError: Unknown global 'CFrame'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(396,81): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(391,14): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(391,32): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(391,70): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(386,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(383,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(382,14): TypeError: Unknown global 'RaycastParams'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(374,72): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(368,27): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(367,22): TypeError: Unknown global 'OverlapParams'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(362,20): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(361,17): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(354,12): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(350,32): TypeError: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(350,62): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(350,75): TypeError: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(350,92): TypeError: Unknown type 'Color3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(350,110): TypeError: Unknown type 'Enum.Material'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(330,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(315,36): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(295,37): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(281,34): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(269,35): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(185,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(181,39): TypeError: Unknown type 'Player'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(58,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(61,64): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(62,60): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(66,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(70,14): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(71,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(73,53): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(74,60): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(78,13): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(80,14): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(81,13): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(83,53): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(84,64): TypeError: Unknown global 'Vector3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(117,11): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(118,15): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(119,12): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(120,16): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(121,9): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(122,10): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(28,18): TypeError: Unknown global 'script'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(20,16): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(18,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(17,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1,1): TypeError: An internal type is escaping this module; please report this bug at https://github.com/luau-lang/luau/issues
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(182,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(182,53): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(200,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(222,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(238,21): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(270,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(282,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(296,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(296,83): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(306,19): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(306,50): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(316,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(331,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(351,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(351,79): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(351,106): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(351,137): UnknownType: Unknown type 'Color3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(351,169): UnknownType: Unknown type 'EnumItem'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(379,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(420,22): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(420,78): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(420,105): UnknownType: Unknown type 'CFrame'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(420,135): UnknownType: Unknown type 'Color3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(420,167): UnknownType: Unknown type 'EnumItem'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(451,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(454,26): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(805,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(837,22): UnknownType: Unknown type 'Vector3'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(842,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(845,21): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(879,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(900,22): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(935,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(949,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1002,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1010,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1035,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1060,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1105,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1178,26): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1191,23): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1316,26): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/server/TravelDoors.luau(1335,24): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems/Client/TravelDoorsClient.luau(231,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(229,24): TypeError: Unknown global 'UDim'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(228,17): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(223,21): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(222,25): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(221,25): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(220,23): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(216,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(215,15): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(214,19): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(213,22): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(210,27): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(209,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(202,14): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(180,121): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(180,172): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(171,28): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(171,79): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(146,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(140,1): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(125,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(118,22): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(116,22): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(75,29): TypeError: Unknown global 'UDim'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(74,22): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(69,29): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(68,27): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(66,21): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(63,33): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(62,21): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(61,25): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(60,28): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(58,22): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(51,19): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(37,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(21,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(12,26): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(11,32): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(10,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(9,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems/Client/TravelDoorsClient.luau(107,41): UnknownType: Unknown type 'Instance'
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(231,2): TypeError: Unknown global 'task'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(229,24): TypeError: Unknown global 'UDim'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(228,17): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(223,21): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(222,25): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(221,25): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(220,23): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(216,15): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(215,15): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(214,19): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(213,22): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(210,27): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(209,16): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(202,14): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(180,121): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(180,172): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(171,28): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(171,79): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(146,19): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(140,1): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(125,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(118,22): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(116,22): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(75,29): TypeError: Unknown global 'UDim'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(74,22): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(69,29): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(68,27): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(66,21): TypeError: Unknown global 'Enum'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(63,33): TypeError: Unknown global 'Color3'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(62,21): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(61,25): TypeError: Unknown global 'UDim2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(60,28): TypeError: Unknown global 'Vector2'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(58,22): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(51,19): TypeError: Unknown global 'Instance'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(37,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(21,17): TypeError: Unknown global 'workspace'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(12,26): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(11,32): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(10,25): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(9,17): TypeError: Unknown global 'game'; consider assigning to it first
+./projects/hidden-gems-beta/src/client/TravelDoorsClient.luau(107,41): UnknownType: Unknown type 'Instance'

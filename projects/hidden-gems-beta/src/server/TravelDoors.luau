@@ -257,6 +257,7 @@ end
 local lastTry = {}
 local arrivalHold = {}
 local waitRun = {}
+local waitDoor = {}
 local waitSerial = 0
 local busy = {}
 local tokens = {}
@@ -271,6 +272,10 @@ local function cancelWait(player: Player)
 	end
 	waitSerial += 1
 	waitRun[player] = nil
+	waitDoor[player] = nil
+	if player:GetAttribute("BETA_TravelNoteDoor") ~= nil then
+		player:SetAttribute("BETA_TravelNoteDoor", "")
+	end
 end
 
 local function clearNote(player: Player)
@@ -280,6 +285,28 @@ local function clearNote(player: Player)
 	if player:GetAttribute("BETA_TravelNote") ~= nil then
 		player:SetAttribute("BETA_TravelNote", "")
 	end
+	if player:GetAttribute("BETA_TravelNoteDoor") ~= nil then
+		player:SetAttribute("BETA_TravelNoteDoor", "")
+	end
+end
+
+-- Pass 66: a wait line belongs to one door and one zone. Leaving the door zone cancels the
+-- wait task and clears the stale line.
+local function leftDoorZone(player: Player, door): boolean
+	if typeof(player) ~= "Instance" or type(door) ~= "table" or typeof(door.rift) ~= "Instance" then
+		return false
+	end
+	local char = player.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	if not (root and root:IsA("BasePart")) then
+		return true
+	end
+	local at = root.Position
+	local doorAt = door.rift.Position
+	if typeof(at) ~= "Vector3" or typeof(doorAt) ~= "Vector3" then
+		return false
+	end
+	return (at - doorAt).Magnitude > Cfg.prompt.distance
 end
 
 -- Pass 62: a death or respawn in the middle of a travel clears the player's travel slots.
@@ -931,6 +958,12 @@ local function waitCountdown(player: Player, started: number)
 		if waitRun[player] ~= token then
 			return
 		end
+		local door = waitDoor[player]
+		if door and leftDoorZone(player, door) then
+			cancelWait(player)
+			clearNote(player)
+			return
+		end
 		if player.Parent ~= Players or lastTry[player] ~= started then
 			waitRun[player] = nil
 			return
@@ -947,6 +980,9 @@ local function waitCountdown(player: Player, started: number)
 		if n ~= lastN then
 			lastN = n
 			say(player, string.format("Wait %d more seconds...", n))
+			if waitDoor[player] then
+				player:SetAttribute("BETA_TravelNoteDoor", waitDoor[player].key)
+			end
 		end
 		task.delay(1, tick)
 	end
@@ -1094,9 +1130,19 @@ local function travel(player: Player, door)
 		lastTry[player] = nil
 	end
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
+		if waitRun[player] and waitDoor[player] ~= door then
+			waitDoor[player] = door
+			clearNote(player)
+			local maxN = math.max(1, math.ceil(Cfg.cooldown))
+			local n = math.clamp(math.ceil(Cfg.cooldown - (now - lastTry[player])), 1, maxN)
+			player:SetAttribute("BETA_TravelNoteDoor", door.key)
+			say(player, string.format("Wait %d more seconds...", n))
+		end
 		if not waitRun[player] then
 			local maxN = math.max(1, math.ceil(Cfg.cooldown))
 			local n = math.clamp(math.ceil(Cfg.cooldown - (now - lastTry[player])), 1, maxN)
+			waitDoor[player] = door
+			player:SetAttribute("BETA_TravelNoteDoor", door.key)
 			say(player, string.format("Wait %d more seconds...", n))
 			waitCountdown(player, lastTry[player])
 		end
@@ -1172,6 +1218,14 @@ local function startPortalLoop(holder: Instance)
 		slow += dt
 		if slow >= 0.25 then
 			slow = 0
+			-- Pass 66: leaving the door zone during a wait cancels the task and clears the line.
+			for _, player in ipairs(Players:GetPlayers()) do
+				local waitAt = waitDoor[player]
+				if waitRun[player] and waitAt and leftDoorZone(player, waitAt) then
+					cancelWait(player)
+					clearNote(player)
+				end
+			end
 				-- Pass 141: the step reads the NEAREST player, not the first one in the list. The brightness is
 			-- still set on the server, so every player sees the same glow; one player walking up lights it
 			-- for the room instead of the room lighting it for player one only.
