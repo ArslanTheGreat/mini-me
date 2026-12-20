@@ -10,7 +10,7 @@ class T(unittest.TestCase):
     def test_round09(self) -> None:
         s = summary()
         self.assertIn("**Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP", s)
-        self.assertIn("**Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP", s)
+        self.assertIn("**Can wait (12):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, UNUSED-SET", s)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

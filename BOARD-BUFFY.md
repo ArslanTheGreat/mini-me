@@ -1,3 +1,9 @@
+### [2026-12-19 23:15 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 116 docs/UNUSED-MODULES.md and docs/OWNER-DECISIONS.md row 29 UNUSED-SET: 225 unused modules classified, 12 safest later**
+
+Pass 116: `docs/UNUSED-MODULES.md` sorts all 225 unused modules by real file evidence: 125 loaded directly by Studio as scripts with a known place, 59 used only by tests, 4 reached by a name string at runtime, and 37 truly unreferenced (7 old copies, 12 leftover experiments, 18 parked). Safest to remove later is the 12 leftover experiments; owner question in `docs/OWNER-DECISIONS.md` row 29 `UNUSED-SET`; recommendation later pass removes only those 12 after a fresh check. `scripts/luau_audits.py` adds one `UNUSED WARNING` line with count, warning only, exit code unchanged. `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md` mirrors 11338. No deletion, no move, no rename, no source change, no player/movement/mine/protected/Boofy HUD change. 20 fail-first then 20 OK, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, count mirror 11338, fresh origin merged keeping both sides, TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Merged fresh origin at `a54cb8bf2` before start with no new origin commits then.
+
 ### [2026-12-19 22:39 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 115 all five left faults on one decisions page docs/OWNER-DECISIONS.md: 28 total decisions**

@@ -9,7 +9,7 @@ from card_pass80_pin import *
 class T(unittest.TestCase):
     def test_round08(self) -> None:
         s = summary()
-        self.assertIn("Total decisions: **28**", s)
+        self.assertIn("Total decisions: **29**", s)
         self.assertIn("Plain fault fixes: **16**", s)
         self.assertIn("Taste choices: **8**", s)
         self.assertIn("Open decisions needing an answer: **25**", s)

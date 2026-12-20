@@ -12,6 +12,7 @@ combined log to captures/pickaxe-feel-pass114/luau-audits.log.
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -47,6 +48,16 @@ def main() -> int:
     module_code, module_out = run(module_cmd)
     lines.append("## module audit (scripts/test/luau_module_audit.py)")
     lines.extend(module_out)
+    unused_count = None
+    for line in module_out:
+        match = re.search(r"\bunused=(\d+)\b", line)
+        if match:
+            unused_count = int(match.group(1))
+    if unused_count is None:
+        warning = "UNUSED WARNING: count unavailable; see docs/UNUSED-MODULES.md (warning only, not a failure)"
+    else:
+        warning = "UNUSED WARNING: %d modules nothing requires; see docs/UNUSED-MODULES.md (warning only, not a failure)" % unused_count
+    lines.append(warning)
     ok = parse_code == 0 and module_code == 0
     final = "LUAU AUDITS OK" if ok else "LUAU AUDITS FAIL"
     lines.append(final)
