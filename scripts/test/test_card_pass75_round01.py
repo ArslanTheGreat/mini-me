@@ -1,0 +1,20 @@
+"""contract exists with all 43 girls as table rows"""
+from __future__ import annotations
+import sys, unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from card_pass75_pin import *
+
+class T(unittest.TestCase):
+    def test_round01(self) -> None:
+        doc = contract_text(self)
+        ids = roster_ids()
+        self.assertEqual(len(ids), 43)
+        rows = contract_rows(doc)
+        self.assertEqual(len(rows), 43)
+        for girl in ids:
+            self.assertIn(girl, rows)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
