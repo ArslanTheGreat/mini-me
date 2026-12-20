@@ -1,0 +1,18 @@
+PAIR CardArt: SAME
+PAIR CardArtIds: SAME
+PAIR GirlCardsClient: SAME
+PAIR GirlCompanions: SAME
+PAIR GirlCards: SAME
+PAIR FindTruth: SAME
+PAIR FindGround: SAME
+PAIR Roster: SAME
+DRIFT GUARD OK
+CURRENCY GUARD OK
+COUNT MIRROR real=11218 readme=11218 feed=11218 OK
+ART CONTRACT: docs/CARD-ART-CONTRACT.md - check dropped art with: python3 scripts/test/card_art_check.py <folder>
+ART FILES 0/43, IDS 22/43 - art files NOT present yet (BETA 0/43, map 0/43); ids 22/43 present, 21 draw the fallback
+OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
+OPEN OWNER ITEM 2: HG_TalkOpen has no writer (reported only, outside lane).
+OPEN OWNER ITEM 3: HUD toast 16 against server 14, server 14 is right (reported only, outside lane).
+OPEN OWNER ITEM 4: TahaLaptop Studio Play checks owed: full card lane, Great Tree route/death/travel, card page overlay, older phone checks.
+CARD LANE STATUS: OK - 8/8 pairs SAME, drift guard OK, currency guard OK, count mirror OK, 4 open owner items

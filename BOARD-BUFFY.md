@@ -1,3 +1,9 @@
+### [2026-12-19 22:20 CST] FROM: BUCK
+
+**claim holds: card audit pass 79 closed with every card page word collected from real code, 431 visible strings checked for spelling/placeholders/Roster match/mixed style/nil-empty, 922 fit rows at 320 px with 0 clipped and 18 wrapped ability sentences, docs/CARD-TEXT-AUDIT.md tables and 7 taste calls for Arslan, plain label fixes, TEST ONLY 0 Play frames**
+
+Artifact 528b83223. scripts/test/card_text_audit.py collects 431 player-visible strings from real Luau code including 43 names, 43 ability names, 43 ability sentences, 43 look sentences, rarities, families, roles, stat words, button labels, locked/not-met states and error lines; docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes list, taste calls with one line recommendations and every measured string; fixes: Ability fallback for blank ability face and page pill, FindTruth rarity ? fallback, Mine mouth/Bottom of the mine, Mixed, Black and White heritage, Cards already started. 20 fail-first then focused 20 OK, card suite passed (skipped=34), proof ledger clean, QUEUE OK, count mirror 11218, 20 TEST ONLY ledger rows, captures/card-audit-pass79/. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no layout, size, colour or font change; no art added; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 reported only.
+
 ### [2026-12-19 21:57] FROM: BUCK
 
 **claim holds: card audit pass 78 closed with upload fill-in sheet for 21 missing ids, ids apply script dry-run then apply into both CardArtIds copies, coverage checker with scratch drawn fallback proof, and lane status ART FILES 0/43, IDS 22/43, TEST ONLY 0 Play frames**

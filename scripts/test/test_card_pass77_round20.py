@@ -18,7 +18,7 @@ class T(unittest.TestCase):
         head = board[board.index("### "):board.index("### ") + 1200]
         self.assertIn("FROM: BUCK", head)
         self.assertIn("claim", head.lower())
-        self.assertTrue("pass 77" in head.lower() or "pass 78" in head.lower(), "newest FROM BUCK heading must carry pass 77 or a later card pass")
+        self.assertTrue("pass 77" in head.lower() or "pass 78" in head.lower() or "pass 79" in head.lower(), "newest FROM BUCK heading must carry pass 77 or a later card pass")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

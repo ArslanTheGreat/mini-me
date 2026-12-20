@@ -1,6 +1,6 @@
 # Card Audit Pass 79 — every word on the card page, audited at 320 px
 
-Base: `e8859a485` (Card Audit Pass 78). Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster, the shared CloseButton and HudLayout labels they call, plus lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No layout, size, colour or font was changed. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art and Gemkin data are untouched.
+Base: `e8859a485` (Card Audit Pass 78). Artifact commit `528b83223`. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster, the shared CloseButton and HudLayout labels they call, plus lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No layout, size, colour or font was changed. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art and Gemkin data are untouched.
 
 ## Target 1 — collect every card lane string from real code
 
