@@ -1,0 +1,165 @@
+FFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_round_01 (test_map_pass68_round01.Pass68Round01.test_round_01)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round01.py", line 25, in test_round_01
+    self.assertIn("PASS68 END TO END PROOF OK", text)
+AssertionError: 'PASS68 END TO END PROOF OK' not found in ''
+
+======================================================================
+FAIL: test_round_02 (test_map_pass68_round02.Pass68Round02.test_round_02)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round02.py", line 26, in test_round_02
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'STEP_WALK_TO_DOOR=1' not found in '' : missing STEP_WALK_TO_DOOR=1
+
+======================================================================
+FAIL: test_round_03 (test_map_pass68_round03.Pass68Round03.test_round_03)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round03.py", line 26, in test_round_03
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'STEP_COME_BACK=1' not found in '' : missing STEP_COME_BACK=1
+
+======================================================================
+FAIL: test_round_04 (test_map_pass68_round04.Pass68Round04.test_round_04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round04.py", line 26, in test_round_04
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'STEP_BORDER_ONE_BED_SET=1' not found in '' : missing STEP_BORDER_ONE_BED_SET=1
+
+======================================================================
+FAIL: test_round_05 (test_map_pass68_round05.Pass68Round05.test_round_05)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round05.py", line 26, in test_round_05
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'STEP_DEATH_RESPAWN_CLEAN=1' not found in '' : missing STEP_DEATH_RESPAWN_CLEAN=1
+
+======================================================================
+FAIL: test_round_06 (test_map_pass68_round06.Pass68Round06.test_round_06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round06.py", line 29, in test_round_06
+    self.assertGreater(i, last, "step order wrong at " + m)
+AssertionError: -1 not greater than -1 : step order wrong at STEP_SPAWN=1
+
+======================================================================
+FAIL: test_round_07 (test_map_pass68_round07.Pass68Round07.test_round_07)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round07.py", line 30, in test_round_07
+    self.assertIn("PASS68 SUITE TWICE OK", cap("suite-twice-compare.log"))
+AssertionError: 'PASS68 SUITE TWICE OK' not found in ''
+
+======================================================================
+FAIL: test_round_08 (test_map_pass68_round08.Pass68Round08.test_round_08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round08.py", line 26, in test_round_08
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'RUN1_RAN=2081' not found in '' : missing RUN1_RAN=2081
+
+======================================================================
+FAIL: test_round_09 (test_map_pass68_round09.Pass68Round09.test_round_09)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round09.py", line 25, in test_round_09
+    self.assertIn("Ran 20 tests", text)
+AssertionError: 'Ran 20 tests' not found in 'FFFFFFFF'
+
+======================================================================
+FAIL: test_round_10 (test_map_pass68_round10.Pass68Round10.test_round_10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round10.py", line 26, in test_round_10
+    self.assertIn(m, text, "missing " + m)
+AssertionError: 'PAIR_TravelDoors=SAME' not found in '' : missing PAIR_TravelDoors=SAME
+
+======================================================================
+FAIL: test_round_11 (test_map_pass68_round11.Pass68Round11.test_round_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round11.py", line 27, in test_round_11
+    self.assertIn("NO_NEW_HUD_FILE=1", text)
+AssertionError: 'NO_NEW_HUD_FILE=1' not found in ''
+
+======================================================================
+FAIL: test_round_12 (test_map_pass68_round12.Pass68Round12.test_round_12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round12.py", line 26, in test_round_12
+    self.assertIn(needle, text, "doc missing " + needle)
+AssertionError: 'Target 1' not found in '' : doc missing Target 1
+
+======================================================================
+FAIL: test_round_13 (test_map_pass68_round13.Pass68Round13.test_round_13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round13.py", line 25, in test_round_13
+    self.assertIn("For Arslan", text)
+AssertionError: 'For Arslan' not found in ''
+
+======================================================================
+FAIL: test_round_14 (test_map_pass68_round14.Pass68Round14.test_round_14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round14.py", line 26, in test_round_14
+    self.assertIn(needle, text, "world summary missing " + needle)
+AssertionError: 'walk' not found in '' : world summary missing walk
+
+======================================================================
+FAIL: test_round_15 (test_map_pass68_round15.Pass68Round15.test_round_15)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round15.py", line 26, in test_round_15
+    self.assertIn(needle, text, "sound summary missing " + needle)
+AssertionError: 'ambient' not found in '' : sound summary missing ambient
+
+======================================================================
+FAIL: test_round_16 (test_map_pass68_round16.Pass68Round16.test_round_16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round16.py", line 25, in test_round_16
+    self.assertIn("TahaLaptop", text)
+AssertionError: 'TahaLaptop' not found in ''
+
+======================================================================
+FAIL: test_round_17 (test_map_pass68_round17.Pass68Round17.test_round_17)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round17.py", line 26, in test_round_17
+    self.assertIn(m, text, "doc missing " + m)
+AssertionError: 'PASS68 END TO END PROOF OK' not found in '' : doc missing PASS68 END TO END PROOF OK
+
+======================================================================
+FAIL: test_round_18 (test_map_pass68_round18.Pass68Round18.test_round_18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round18.py", line 25, in test_round_18
+    self.assertIn("TEST ONLY", text)
+AssertionError: 'TEST ONLY' not found in ''
+
+======================================================================
+FAIL: test_round_19 (test_map_pass68_round19.Pass68Round19.test_round_19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round19.py", line 25, in test_round_19
+    self.assertEqual(ledger.count("| map pass 68 |"), 20)
+AssertionError: 0 != 20
+
+======================================================================
+FAIL: test_round_20 (test_map_pass68_round20.Pass68Round20.test_round_20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/5a745508130e183a293dc2fd/scripts/test/test_map_pass68_round20.py", line 26, in test_round_20
+    self.assertTrue((d / "report.md").exists(), f"round {i} report missing")
+AssertionError: False is not true : round 1 report missing
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+FAILED (failures=20)
