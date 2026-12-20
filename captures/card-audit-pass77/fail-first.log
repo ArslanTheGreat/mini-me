@@ -1,0 +1,83 @@
+======================================================================
+ERROR: test_mid_commit_failure_rolls_back_all (scripts.test.test_card_pass77_round08.T.test_mid_commit_failure_rolls_back_all)
+----------------------------------------------------------------------
+======================================================================
+FAIL: test_installer_interface (scripts.test.test_card_pass77_round01.T.test_installer_interface)
+----------------------------------------------------------------------
+AssertionError: False is not true : scripts/test/card_art_install.py must exist with the art installer
+======================================================================
+FAIL: test_default_dry_run_prints_plan_and_writes_nothing (scripts.test.test_card_pass77_round02.T.test_default_dry_run_prints_plan_and_writes_nothing)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_dry_run_same_files (scripts.test.test_card_pass77_round03.T.test_dry_run_same_files)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_bad_source_fails_before_copy (scripts.test.test_card_pass77_round04.T.test_bad_source_fails_before_copy)
+----------------------------------------------------------------------
+AssertionError: 2 != 1 : install script missing
+======================================================================
+FAIL: test_apply_copies_all_both_and_rechecks (scripts.test.test_card_pass77_round05.T.test_apply_copies_all_both_and_rechecks)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_conflict_blocks_everything (scripts.test.test_card_pass77_round06.T.test_conflict_blocks_everything)
+----------------------------------------------------------------------
+AssertionError: 2 != 1 : install script missing
+======================================================================
+FAIL: test_force_overwrites_and_installs_all (scripts.test.test_card_pass77_round07.T.test_force_overwrites_and_installs_all)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_second_apply_is_idempotent (scripts.test.test_card_pass77_round09.T.test_second_apply_is_idempotent)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_extras_survive_apply (scripts.test.test_card_pass77_round10.T.test_extras_survive_apply)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_has_picture_file_hook_and_pair (scripts.test.test_card_pass77_round11.T.test_has_picture_file_hook_and_pair)
+----------------------------------------------------------------------
+AssertionError: 'CardArt.artFileExists = nil' not found in '--!nonstrict\n-- ReplicatedStorage/Shared/CardArt\n-- The card is one design, drawn at 132 x 200 px and scaled up to the slot it is given. The HERO\n-- portrait is 128 x 112 at 2, 
+======================================================================
+FAIL: test_watch_picture_file_hook (scripts.test.test_card_pass77_round12.T.test_watch_picture_file_hook)
+----------------------------------------------------------------------
+AssertionError: 'GetAttribute("AssetPath")' not found in 'local function hideBrokenPicture(picture)\n\tif typeof(picture) ~= "Instance" then\n\t\treturn false\n\tend\n\tlocal ok = pcall(function()\n\t\tpicture.Visible = false\n\t\tpicture.I
+======================================================================
+FAIL: test_runtime_proof_script (scripts.test.test_card_pass77_round13.T.test_runtime_proof_script)
+----------------------------------------------------------------------
+AssertionError: False is not true : scripts/test/card_art_runtime_proof.py must exist with the runtime proof
+======================================================================
+FAIL: test_status_art_files_line (scripts.test.test_card_pass77_round14.T.test_status_art_files_line)
+----------------------------------------------------------------------
+AssertionError: False is not true : card_lane_status must expose art_files_line
+======================================================================
+FAIL: test_map_has_own_copy (scripts.test.test_card_pass77_round15.T.test_map_has_own_copy)
+----------------------------------------------------------------------
+AssertionError: 2 != 0 : install script missing
+======================================================================
+FAIL: test_docs_commands (scripts.test.test_card_pass77_round16.T.test_docs_commands)
+----------------------------------------------------------------------
+AssertionError: 'python3 scripts/test/card_art_install.py <folder> --apply' not found in '## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76: Windows case names, ignored extras, contract constants and look check\n\n- **Pass 76 (T
+======================================================================
+FAIL: test_report_contents (scripts.test.test_card_pass77_round17.T.test_report_contents)
+----------------------------------------------------------------------
+AssertionError: False is not true : docs/CARD-AUDIT-PASS77.md must exist with the pass 77 report
+======================================================================
+FAIL: test_captures_and_readme (scripts.test.test_card_pass77_round18.T.test_captures_and_readme)
+----------------------------------------------------------------------
+AssertionError: False is not true : captures/card-audit-pass77/dry-run.log must exist
+======================================================================
+FAIL: test_contract_map_and_install (scripts.test.test_card_pass77_round19.T.test_contract_map_and_install)
+----------------------------------------------------------------------
+AssertionError: 'projects/hidden-gems/assets/card-art/' not found in '# Card art contract for all 43 girls\n\nThis is the drop-in rule for the artist. Put every finished picture in this folder:\n\nprojects/hidden-gems-beta/assets/card-art/\
+======================================================================
+FAIL: test_closeout (scripts.test.test_card_pass77_round20.T.test_closeout)
+----------------------------------------------------------------------
+AssertionError: 'card_art_install.py' not found in '## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76 fresh origin merge `8070a91c3` in `36a87cef2` keeping both sides: count mirror 10998, status OK, docs/CARD-ART-CONTRACT.md\n\n
+----------------------------------------------------------------------
+Ran 20 tests in 0.067s
+FAILED (failures=19, errors=1)
+NOTE: fail-first output trimmed for size; 20 rounds failed before pass 77 changes.

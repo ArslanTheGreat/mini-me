@@ -1,3 +1,14 @@
+## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 77: one-command art install, runtime proof, map copy and commands
+
+- **Pass 77 exact art commands, check then install then verify:**
+  1. Check: `python3 scripts/test/card_art_check.py <folder>`
+  2. Dry run (default, prints each file it would copy): `python3 scripts/test/card_art_install.py <folder>`
+  3. Install with explicit apply (copies all 43 files all-or-none): `python3 scripts/test/card_art_install.py <folder> --apply` (add `--force` only to overwrite a different existing file)
+  4. Verify: `python3 scripts/test/card_lane_status.py` and `python3 scripts/test/card_art_check.py projects/hidden-gems-beta/assets/card-art`
+- **Pass 77 map copy:** the map project needs its own copy at `projects/hidden-gems/assets/card-art/`, because `projects/hidden-gems` is a separate project root and its `Shared/Roster.luau` uses `Roster.ART_DIR = "assets/card-art"`; the installer copies all 43 files to both `projects/hidden-gems-beta/assets/card-art/` and `projects/hidden-gems/assets/card-art/` and re-checks both, with rollback so either all 86 land or none do.
+- **Pass 77 runtime proof:** `CardArt.artFileExists` hook added to both byte-identical CardArt copies; scratch clone in /tmp installed a real 132 x 200 JPEG `mica.jpg` and showed `hasPicture=true`, `artMode=picture`, `LoadState=ready`; removing it showed `hasPicture=false`, `artMode=drawn`, `LoadState=fallback`. `card_lane_status.py` prints `ART FILES:` with present state for both folders.
+- **Pass 77 TEST ONLY:** 0 Studio Play frames, no Studio writes, no save, no publish. Outside lane notes reported only: Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 (server 14 is right).
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76: Windows case names, ignored extras, contract constants and look check
 
 - **Pass 76 (TEST ONLY):** checker reports WRONG CASE and DUPLICATE CASE names for Windows, ignores thumbs.db, .DS_Store, .png and notes.txt extras, and counts only the 43 exact lowercase .jpg names. Contract docs/CARD-ART-CONTRACT.md numbers 132 x 200, 33:50 (0.66) and 512 KB match CardArt.W, CardArt.H and CardArt.ART_MAX_BYTES in both byte-identical CardArt copies. Target 4 already correct: 43 look lines match Roster look data and are unique.

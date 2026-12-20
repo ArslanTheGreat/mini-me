@@ -18,6 +18,26 @@ for _path in (str(ROOT), str(HERE)):
 
 from card_pass73_pin import LANE_PAIRS
 
+BETA_ART_DEST = ROOT / "projects" / "hidden-gems-beta" / "assets" / "card-art"
+MAP_ART_DEST = ROOT / "projects" / "hidden-gems" / "assets" / "card-art"
+
+
+def art_files_line(beta_dest: Path | None = None, map_dest: Path | None = None) -> str:
+    """Say whether all 43 installed art files are present yet in the BETA and map folders."""
+    beta = beta_dest if beta_dest is not None else BETA_ART_DEST
+    mapd = map_dest if map_dest is not None else MAP_ART_DEST
+    try:
+        import card_art_check as checker
+        ids = checker.girl_ids()
+    except Exception:
+        ids = []
+    b = sum(1 for girl in ids if (beta / f"{girl}.jpg").is_file())
+    m = sum(1 for girl in ids if (mapd / f"{girl}.jpg").is_file())
+    total = len(ids) or 43
+    state = "43 art files present" if b == total and m == total else "43 art files NOT present yet"
+    return f"ART FILES: {b}/{total} in BETA, {m}/{total} in map - {state}"
+
+
 OPEN_OWNER_ITEMS = [
     "Save.hydrate rejects non-table cards (reported only, outside lane).",
     "HG_TalkOpen has no writer (reported only, outside lane).",
@@ -85,6 +105,7 @@ def report(pairs=None, quiet: bool = False) -> bool:
     say(count_line)
     say("ART CONTRACT: docs/CARD-ART-CONTRACT.md - check dropped art with: "
         "python3 scripts/test/card_art_check.py <folder>")
+    say(art_files_line())
 
     for i, item in enumerate(OPEN_OWNER_ITEMS, 1):
         say(f"OPEN OWNER ITEM {i}: {item}")

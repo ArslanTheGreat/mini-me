@@ -1,3 +1,5 @@
+## Update 2026-12-20 CST (BUCK) - card audit pass 77 closed: `scripts/test/card_art_install.py` check then dry-run then `--apply` all-or-none into BETA and map folders, runtime proof on /tmp scratch clone, `ART FILES:` lane status line, docs/CARD-AUDIT-PASS77.md (TEST ONLY)
+
 ## Update 2026-12-20 CST (BUCK) - card audit pass 76 fresh origin merge `8070a91c3` keeping both sides in `36a87cef2`, merged count mirror 10998, status OK, docs/CARD-ART-CONTRACT.md
 
 ## Update 2026-12-20 CST (BUCK) - card audit pass 76 closed: Windows case/duplicate names, ignored extras, contract numbers proven against CardArt constants, docs/CARD-ART-CONTRACT.md, TEST ONLY (artifact `7a5034a02`; 20 fail-first then focused 20 OK, card suite 1667 OK skipped=34, count mirror 10978, proof captures/card-audit-pass76/, TEST ONLY, 0 Play frames)
