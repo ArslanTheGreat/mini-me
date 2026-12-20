@@ -4,6 +4,20 @@
 
 Module audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 22:29 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 68 merged fresh origin card audit pass 79 keeping both sides, final count mirror 11258 (TEST ONLY)**
+
+Fresh origin 42362e9e3 (card 79) merged in 2b6e0a2ef keeping both sides; pass 68 safe connections and card 79 both kept; final count mirror 11258 (origin 11238 + 20 pass 68 tests).
+DeepWellClient BETA/map byte-identical; read-only 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:26 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green (TEST ONLY)**
+
+Fix/tests e59efb7ec on base 1eeb1d148; old 13 Pass 4-9 tests 13/13 OK with pinned Luau; 20 fail-first then 20 OK; pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); count mirror 11238.
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:20 CST] FROM: BUCK
 
 **claim holds: card audit pass 79 closed with every card page word collected from real code, 431 visible strings checked for spelling/placeholders/Roster match/mixed style/nil-empty, 922 fit rows at 320 px with 0 clipped and 18 wrapped ability sentences, docs/CARD-TEXT-AUDIT.md tables and 7 taste calls for Arslan, plain label fixes, TEST ONLY 0 Play frames**

@@ -1,0 +1,12 @@
+{
+  "round": 13,
+  "title": "Target 2 late-joining object",
+  "area": "Target 2",
+  "fault": "Real Luau spec: missing signal connects once after Heartbeat retry. could fail without the pass 68 safe connection fix.",
+  "fix": "Late-joining object connects once on Heartbeat retry.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

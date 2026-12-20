@@ -1,0 +1,12 @@
+{
+  "round": 8,
+  "title": "Target 1 playerGui attribute method nil",
+  "area": "Target 1",
+  "fault": "EdgeMenu and HG_RevealCardOpen use safeConnect; missing method safe and quiet. could fail without the pass 68 safe connection fix.",
+  "fix": "safeConnect prevents nil method Connect on playerGui attributes.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
