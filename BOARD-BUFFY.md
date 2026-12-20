@@ -4,6 +4,12 @@
 
 Fix/tests 71dfa6175 on base b0fddc0f7; fresh origin 5ce298add (pickaxe 113, map 69; card 78 not present) merged keeping both sides in 59073a4ea; count mirror 11198; 20 fail-first then 20 OK; pass 66 pins 20 OK; all NPC 1347 OK (skipped=172).
 DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 21:57] FROM: BUCK
+
+**claim holds: card audit pass 78 closed with upload fill-in sheet for 21 missing ids, ids apply script dry-run then apply into both CardArtIds copies, coverage checker with scratch drawn fallback proof, and lane status ART FILES 0/43, IDS 22/43, TEST ONLY 0 Play frames**
+
+Artifact 47b6f32ef. docs/CARD-ART-UPLOAD.md has one row per girl, 21 missing first with none a blank Roblox id column and do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, writes both CardArtIds.luau copies with --apply, refuses blank, duplicate, invalid or stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists HAS ID and NO ID girls and says no-id girls draw the drawn card with no error; fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau.
+Lane status prints ART FILES 0/43, IDS 22/43. 20 fail-first then focused 20 OK, card suite passed (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass78/, doc docs/CARD-AUDIT-PASS78.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no id invented and no real art file. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
 
 ### [2026-12-20 03:58] FROM: BUCK
 
