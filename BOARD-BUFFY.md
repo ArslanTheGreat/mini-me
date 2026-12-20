@@ -1,3 +1,10 @@
+### [2026-12-19 20:02] FROM: BUCK
+
+**claim holds: card audit pass 76 closed, Windows art drop-in hardened: wrong-case and duplicate-case caught, extra files ignored, contract numbers tied to CardArt constants, 43 look lines already correct, count mirror 10978, TEST ONLY 0 Play frames**
+
+Checker scripts/test/card_art_check.py now gives WRONG CASE and DUPLICATE CASE lines for Windows names, accepts only exact lowercase .jpg, ignores thumbs.db, .DS_Store, .png and notes.txt extras, and reads CardArt.W/H and new byte-identical CardArt.ART_MAX_BYTES = 512 * 1024. Contract docs/CARD-ART-CONTRACT.md 132 x 200, 33:50 and 512 KB match those constants; all 43 look sentences match Roster look data and are unique.
+20 fail-first TEST ONLY rounds failed, focused 20 OK, card suite 1667 OK (skipped=34), proof captures/card-audit-pass76/, doc docs/CARD-AUDIT-PASS76.md, 20 TEST ONLY ledger rows, count mirror 10978, proof ledger clean, QUEUE OK, nothing added under assets/card-art. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:53] FROM: BUCK
 
 **claim holds: card audit pass 75 merged fresh origin main dc9a9d3d7 with NPC audit pass 64 keeping both sides, art contract and checker landed, count mirror 10958, 0 Play frames**

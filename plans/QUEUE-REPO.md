@@ -1,4 +1,4 @@
-## Update 2026-12-20 CST (BUCK) - card audit pass 76 closed: Windows case/duplicate names, ignored extras, contract numbers proven against CardArt constants, docs/CARD-ART-CONTRACT.md, TEST ONLY
+## Update 2026-12-20 CST (BUCK) - card audit pass 76 closed: Windows case/duplicate names, ignored extras, contract numbers proven against CardArt constants, docs/CARD-ART-CONTRACT.md, TEST ONLY (artifact `7a5034a02`; 20 fail-first then focused 20 OK, card suite 1667 OK skipped=34, count mirror 10978, proof captures/card-audit-pass76/, TEST ONLY, 0 Play frames)
 
 ## Update 2026-12-20 CST (BUCK) - card audit pass 75 fresh origin merge `dc9a9d3d7` keeping both sides in `731d8ba9a`, merged count mirror 10958, status CARD LANE STATUS: OK with art contract line
 

@@ -1,6 +1,6 @@
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76 closed: Windows case/duplicate names, ignored extra files, contract numbers proven against CardArt constants, look sentences already correct, TEST ONLY
 
-- **Pass 76 (TEST ONLY).** Checker `scripts/test/card_art_check.py` catches wrong-case names and case-only duplicates with clear WRONG CASE and DUPLICATE CASE lines, and ignores thumbs.db, .DS_Store, .png and notes.txt extras so only the 43 exact lowercase jpg names count. Contract `docs/CARD-ART-CONTRACT.md` 132 x 200, 33:50 and 512 KB match CardArt.W/H and new byte-identical CardArt.ART_MAX_BYTES; 43 look lines match Roster look data and are unique. 0 Studio Play frames, no Studio writes, no save, no publish.
+- **Pass 76 (TEST ONLY).** Artifact `7a5034a02`. Checker `scripts/test/card_art_check.py` catches wrong-case names and case-only duplicates with clear WRONG CASE and DUPLICATE CASE lines, and ignores thumbs.db, .DS_Store, .png and notes.txt extras so only the 43 exact lowercase jpg names count. Contract `docs/CARD-ART-CONTRACT.md` 132 x 200, 33:50 and 512 KB match CardArt.W/H and new byte-identical CardArt.ART_MAX_BYTES; 43 look lines match Roster look data and are unique. 0 Studio Play frames, no Studio writes, no save, no publish.
 
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75 fresh origin merge `dc9a9d3d7` in `731d8ba9a` keeping both sides: count mirror 10958, status OK with art contract line
 

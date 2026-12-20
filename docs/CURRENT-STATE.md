@@ -1,6 +1,7 @@
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 76: Windows case names, ignored extras, contract constants and look check
 
 - **Pass 76 (TEST ONLY):** checker reports WRONG CASE and DUPLICATE CASE names for Windows, ignores thumbs.db, .DS_Store, .png and notes.txt extras, and counts only the 43 exact lowercase .jpg names. Contract docs/CARD-ART-CONTRACT.md numbers 132 x 200, 33:50 (0.66) and 512 KB match CardArt.W, CardArt.H and CardArt.ART_MAX_BYTES in both byte-identical CardArt copies. Target 4 already correct: 43 look lines match Roster look data and are unique.
+- **Pass 76 close-out:** artifact `7a5034a02`; contract `docs/CARD-ART-CONTRACT.md`; checker `python3 scripts/test/card_art_check.py <folder>`; 20 fail-first then focused 20 OK, card suite 1667 OK (skipped=34), count mirror 10978; proof captures/card-audit-pass76/, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
 - **Run:** python3 scripts/test/card_art_check.py <folder>; contract docs/CARD-ART-CONTRACT.md; lane status python3 scripts/test/card_lane_status.py. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only.
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75: artist art contract and dropped-art checker
 
