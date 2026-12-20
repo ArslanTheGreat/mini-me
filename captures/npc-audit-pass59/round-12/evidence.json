@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "Guidance cancels hints only when the new zone makes them wrong",
+  "fault": "A wrong zone must clear the queue; a valid zone must leave it alone.",
+  "fix": "onHintZoneChanged calls clearHint only when hintZoneAllowed is false; watchHintZone binds both attributes.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

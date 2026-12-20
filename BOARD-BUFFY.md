@@ -5,6 +5,25 @@
 Targets: death in the middle of a travel leaves no pending pass, no stuck cooldown and door works first try after respawn; refused pass plus immediate real retry is not locked out longer than 8 second cooldown and accepted retry plays its cue once; travel while zone bed is loud stops old bed before teleport or never carries it and starts new place bed once; five return trips between two places leave no leaked sounds, no extra folders and one clean bed in the standing place.
 Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 8fec5f88b; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 18:35 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 104 closed (TEST ONLY)**
+
+Pass 104: in-hand grip numbers reported for all eight tiers, exact shards/exp prices, X-long/Y-long stowed grip proof, missing-tier fallback once; 20 fail-first then 20 OK; focused 2401 tests 195 failures 56 errors skipped 227; ledger/queue clean; count 10475; proof captures/pickaxe-feel-pass104/.
+
+### [2026-12-19 18:33] FROM: BUCK
+
+**claim holds; NPC audit pass 59 merged fresh origin main 8fec5f88b with card 69 and map 61 keeping both sides, TEST ONLY**
+
+Merged pass 59 close-out f54cd8cdf with origin main 8fec5f88b; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10515.
+Focused 20 OK, all NPC 1192 OK (skipped=172), six BETA/map pairs byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:33] FROM: BUCK
+
+**claim holds; NPC audit pass 59 closed: fair facing ray turns, held quick E/touch press, zone hint queue and death/respawn talk cleanup, 0 Play frames**
+
+Fix/tests 29d446198 on base 9ebdae0d8: People FIFO turn queue proves 20 near NPCs get a turn in five 0.25s windows; TalkBox holds second quick key/touch press across 0.15s cooldown; Guidance keeps valid hint queue on zone change and cancels clean on wrong zone; NpcTalk and TalkBox clear talk holds and prompt state on death/respawn.
+Focused 20 OK, all NPC 1192 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass59/, doc docs/NPC-AUDIT-PASS59.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 ### [2026-12-20 00:27] FROM: BUCK
 
 **claim closed, map audit pass 61 on main ca2f76cb4 (TEST ONLY, 0 Studio Play frames)**

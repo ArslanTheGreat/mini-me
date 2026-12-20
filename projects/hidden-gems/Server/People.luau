@@ -1645,6 +1645,60 @@ local function takeFacingRayBudget(now: number): boolean
 	return true
 end
 
+-- Pass 59 target 1: rotate the budget fairly. Entries wait in a FIFO turn queue, so the same
+-- first few near NPCs cannot win every window and starve the rest.
+local facingTurnQueue = {}
+local facingTurnHead = 1
+local FACING_TURN_STALE_SECONDS = FACING_CHECK_INTERVAL * 4
+
+local function facingTurnDropStale(now: number)
+	while facingTurnHead <= #facingTurnQueue do
+		local head = facingTurnQueue[facingTurnHead]
+		local asked = head and head.__facingAskedAt
+		if head == nil or type(asked) ~= "number" or now - asked > FACING_TURN_STALE_SECONDS then
+			if head then
+				head.__facingQueued = false
+			end
+			facingTurnQueue[facingTurnHead] = nil
+			facingTurnHead += 1
+		else
+			break
+		end
+	end
+	if facingTurnHead > #facingTurnQueue then
+		facingTurnQueue = {}
+		facingTurnHead = 1
+	end
+end
+
+local function facingTurnAdmit(entry, now: number): boolean
+	if entry == nil then
+		return true
+	end
+	facingTurnDropStale(now)
+	entry.__facingAskedAt = now
+	if entry.__facingQueued ~= true then
+		entry.__facingQueued = true
+		table.insert(facingTurnQueue, entry)
+	end
+	return facingTurnQueue[facingTurnHead] == entry
+end
+
+local function facingTurnFinish(entry)
+	if entry == nil or entry.__facingQueued ~= true then
+		return
+	end
+	if facingTurnQueue[facingTurnHead] == entry then
+		facingTurnQueue[facingTurnHead] = nil
+		facingTurnHead += 1
+		entry.__facingQueued = false
+		if facingTurnHead > #facingTurnQueue then
+			facingTurnQueue = {}
+			facingTurnHead = 1
+		end
+	end
+end
+
 local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
 	local ok, blocked = pcall(function()
 		local now = os.clock()
@@ -1656,12 +1710,19 @@ local function facingBlocked(entry, here: Vector3, nearest: Vector3): boolean
 				return lastBlocked
 			end
 		end
+		if not facingTurnAdmit(entry, now) then
+			if type(lastBlocked) == "boolean" then
+				return lastBlocked
+			end
+			return true
+		end
 		if not takeFacingRayBudget(now) then
 			if type(lastBlocked) == "boolean" then
 				return lastBlocked
 			end
 			return true
 		end
+		facingTurnFinish(entry)
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		local exclude = {}

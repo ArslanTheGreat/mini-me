@@ -1,0 +1,1 @@
+claim holds; pickaxe feel pass 104 closed: in-hand grip numbers reported, exact shards/exp prices, X-long and Y-long stowed grip proof, missing-tier fallback once; TEST ONLY

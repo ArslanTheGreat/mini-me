@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "title": "People fair facing turn queue constants",
+  "fault": "The facing budget let the first few called NPCs win every window.",
+  "fix": "Added a FIFO turn queue, head pointer, stale limit and per-entry asked/queued fields.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

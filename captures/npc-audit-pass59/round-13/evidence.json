@@ -1,0 +1,10 @@
+{
+  "round": 13,
+  "title": "Guidance.start watches zone attributes for new and existing players",
+  "fault": "Zone changes must reach the hint queue for every player.",
+  "fix": "PlayerAdded and existing-player setup call watchHintZone.",
+  "fix_commit": "29d446198",
+  "base_merge": "9ebdae0d8",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -129,6 +129,8 @@ local FEEL_PASS_101 = 101
 local FEEL_PASS_102 = 102
 -- Pickaxe feel pass 103: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts.
 local FEEL_PASS_103 = 103
+-- Pickaxe feel pass 104: a tier with no mesh placed yet keeps juice on the visible part fallback with no error, no arc or sound on bare hand, and one carry missing tier report.
+local FEEL_PASS_104 = 104
 local NUMBER_SCREEN_MARGIN = 24
 local NUMBER_SPREAD = {
 	Vector3.new(0, 0, 0),
@@ -5979,6 +5981,7 @@ print("[Juice] feel pass 100 ready: third-beat tier swap clears old arc and soun
 print("[Juice] feel pass 101 ready: death stops every pooled sound and bumps the sound epoch so no old sound, arc or delayed callback fires after respawn, and the next swing uses the held tier")
 print("[Juice] feel pass 102 ready: a held mouse drag never arcs or plays hit juice, only the equipped pickaxe stays bound through fast swaps with no ghost, and a server tool swap on the impact frame drops the old look with no live swing")
 print("[Juice] feel pass 103 ready: mouse and touch share the exact 18 px straight-line slop, focus loss clears drag, swing, arc and sound, and two-finger touch holds drag lock until every finger lifts")
+print("[Juice] feel pass 104 ready: a tier with no mesh placed yet keeps juice on the visible part fallback with no error and no phantom arc, while the carry reports the missing tier once")
 local panelHooks = watchPanelOpen()
 if panelHooks > 0 then
 	print("[Juice] feel pass 84: panel open hooks watched: " .. tostring(panelHooks))
