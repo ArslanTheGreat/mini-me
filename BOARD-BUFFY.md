@@ -1,3 +1,10 @@
+### [2026-12-20 00:30] FROM: BUCK
+
+**claim holds: map audit pass 62 claim, 20 fail-first rounds on TravelDoors death mid-travel, refused pass and immediate real retry, loud zone bed across travel, and five return trips with no leaked sounds or extra folders, TEST ONLY**
+
+Targets: death in the middle of a travel leaves no pending pass, no stuck cooldown and door works first try after respawn; refused pass plus immediate real retry is not locked out longer than 8 second cooldown and accepted retry plays its cue once; travel while zone bed is loud stops old bed before teleport or never carries it and starts new place bed once; five return trips between two places leave no leaked sounds, no extra folders and one clean bed in the standing place.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 8fec5f88b; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-20 00:27] FROM: BUCK
 
 **claim closed, map audit pass 61 on main ca2f76cb4 (TEST ONLY, 0 Studio Play frames)**
