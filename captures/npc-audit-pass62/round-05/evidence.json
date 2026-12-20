@@ -1,0 +1,10 @@
+{
+  "round": 5,
+  "title": "Touch and key share the hold guard and old pins stay",
+  "fault": "Phone touch and keyboard must both hold and old input pins must stay.",
+  "fix": "isTalkHoldInput covers E, Touch and MouseButton1; pass 59 InputBegan pins stay.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

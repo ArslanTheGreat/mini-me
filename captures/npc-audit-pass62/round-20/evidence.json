@@ -1,0 +1,10 @@
+{
+  "round": 20,
+  "title": "All changed pairs identical and all four markers",
+  "fault": "Both BETA and map copies must match with all four target fixes.",
+  "fix": "Seven BETA/map pairs match byte-for-byte; pass 62 markers present.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

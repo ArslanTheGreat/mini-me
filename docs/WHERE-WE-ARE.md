@@ -1,6 +1,9 @@
 ## 2026-12-19 19:17 CST (Saturday) - pickaxe feel pass 107 closed (TEST ONLY)
 
 - Pass 107 fix `7c846bbdc`: quiet Juice local `print` wrapper silences non-ready diagnostics and prints ready lines once per session each; no print in swing, slash or hit path. Hit reach 13 studs: 13.0 edge hits, 13.2 never hits; uranium arc radius 2.4 vs wood 2.0 visual only in slash and never read by server/PickaxeHit/MineLifeClient. Per-player `lastSwing`/`lastChar` tables: two players at the same seam at the same moment both land, each waits on own gap, one break/pay/core. Non-pickaxe and bare hand carry nothing, swing nothing, play no pickaxe sound; switch back clean. Protected files, ladder A/B/C options and Boofy HUD untouched. Fail-first 20 then 20 OK; focused pickaxe 2461 tests 195 failures 56 errors skipped 227 (same baseline 251 failures+errors, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; count 10735; proof captures/pickaxe-feel-pass107/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check and Arslan curve decision.
+## 2026-12-19 19:15 CST (Saturday) (BUCK) - NPC audit pass 62 closed (TEST ONLY): held-key prompt guard, hint banner clearance, ride snapshot across bumps and model replacement relink; focused 20 OK, all NPC 1252 OK (skipped=172), count mirror 10735
+
+NPC audit pass 62 closed on fresh origin merge `ac609c02e` with fix/tests `7c20958a5`; doc `docs/NPC-AUDIT-PASS62.md`, proof `captures/npc-audit-pass62/`; 20 TEST ONLY ledger rows; seven BETA/map pairs byte-identical; proof ledger clean; QUEUE OK; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
 
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 73 fresh origin merge `5e623e594` in `a122c8cdb` keeping both sides: count mirror 10755
 

@@ -1,0 +1,4 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+acknowledged source a25714e1f256
+mirrored 10775 tests in README.md
+maintain: 10775 tests; progress feed, docs and links are consistent

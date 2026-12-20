@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Talk ride snapshot kept and restored on close",
+  "fault": "A bump mid talk could replace the ride snapshot before close.",
+  "fix": "Added talkRideSnap store at open and restore after hide restore; pass 61 pins stay.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

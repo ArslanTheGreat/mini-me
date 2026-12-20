@@ -1,0 +1,10 @@
+{
+  "round": 16,
+  "title": "Lost speaker and dead model release old hold",
+  "fault": "A replaced NPC model left its old hold behind.",
+  "fix": "closeLostSpeakers calls releaseHold; refreshTalkRanges calls closeLostSpeakers.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

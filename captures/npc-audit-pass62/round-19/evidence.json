@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "Two-player old holds cleaned and new model talkable",
+  "fault": "Several players on an old model must all clear and open on the new one.",
+  "fix": "Model clears old holds for three players, opens new model talk, source pins stay.",
+  "fix_commit": "7c20958a5",
+  "base_merge": "ac609c02e",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

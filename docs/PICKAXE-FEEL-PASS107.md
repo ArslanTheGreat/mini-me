@@ -75,3 +75,7 @@ Fix commit `7c846bbdc`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 ### Merge note (2026-12-19 19:19 CST (Saturday))
 
 Merged fresh origin main `bed80a7a1` into pass 107 keeping both sides (pickaxe feel pass 107 + map audit pass 64 + card audit pass 73); no side dropped. Count mirror updated to 10775 tests (origin 10755 + 20 pass 107 tests). Merged checks: pass 107 20 OK; focused pickaxe 2461 tests 195 failures 56 errors skipped 227 (same baseline, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; proof ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 7202); QUEUE OK. TEST ONLY.
+
+### Second merge note (2026-12-19 19:20 CST (Saturday))
+
+Merged fresh origin main `4b7d4f2c9` (NPC audit pass 62) keeping both sides; no side dropped. Count mirror updated to 10795 tests (origin 10775 + 20 pass 107 tests). Merged checks: pass 107 20 OK; focused pickaxe 2461 tests 195 failures 56 errors skipped 227 (same baseline, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; proof ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 7222); QUEUE OK. TEST ONLY.
