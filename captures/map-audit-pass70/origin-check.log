@@ -2,16 +2,20 @@ Origin comparison proof (TEST ONLY)
 origin commit: 5ce298add
 worktree: /tmp/pass70-origin (clean detached checkout of 5ce298add)
 command: python3 -m unittest discover -s scripts/test
-origin result: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592)
-current result: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592)
-current failure test ids: 622
-origin failure test ids: 622
-current failing but passing on origin: 0
-origin failing but passing now: 0
-same test fails on origin: 622 of 622
+origin result: Ran 11178 tests, FAILED (failures=555, errors=68, skipped=1592) (623 failure records, 622 unique test ids)
+final merged tree: origin 1eeb1d148 merged keeping both sides after origin 5ce298add
+final result: Ran 11218 tests, FAILED (failures=554, errors=68, skipped=1592) (622 failure records, 621 unique test ids)
+rows failing at origin: 621 of 622
+rows not failing at origin (new regression after merge): 1 of 622
+unique tests failing now but passing on origin: 1
+  test_map_pass69_round16.Pass69Round16.test_round_16
+unique origin failures no longer failing after merge: 2
+  test_card_pass77_round20.T.test_closeout; test_pickaxe_pass335.PickaxePass335Audit.test_round19_board_heading_keeps_the_claim_and_older_headings
+unique tests failing at both origin and final tree: 620
 
-Recent regression proof for the 13 old map Pass 4-9 tests:
+Recent regression proof for the 13 old map Pass 4-9 tests (NPC 66):
 commit before NPC 66: 9632a7172
 commit that changed DeepWellClient: bc279ee0f (NPC audit pass 66)
-At 9632a7172, the 8 map modules pass (24 tests OK); at origin 5ce298add the 13 tests fail with attempt to index nil with 'Connect'.
+At 9632a7172, the 8 map modules pass (24 tests OK); at origin 5ce298add the 13 tests fail with attempt to index nil with 'Connect'; all 13 still fail on the final merged tree.
+Rows still marked regression (NPC 66): 13.
 See captures/map-audit-pass70/pre-npc66-dw13.log.
