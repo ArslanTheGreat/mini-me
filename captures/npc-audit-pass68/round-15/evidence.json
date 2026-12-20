@@ -1,0 +1,12 @@
+{
+  "round": 15,
+  "title": "Target 2 player leaves mid-connect",
+  "area": "Target 2",
+  "fault": "Real Luau spec: pending request cleaned on leave, no callback, no error/print. could fail without the pass 68 safe connection fix.",
+  "fix": "Player leave mid-connect cleans pending request quietly.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

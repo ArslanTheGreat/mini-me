@@ -1,0 +1,12 @@
+{
+  "round": 12,
+  "title": "Target 1 camera and workspace property signals",
+  "area": "Target 1",
+  "fault": "CurrentCamera and ViewportSize use safeConnect; old camera pin lines kept. could fail without the pass 68 safe connection fix.",
+  "fix": "Camera and workspace property signals go through safeConnect.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

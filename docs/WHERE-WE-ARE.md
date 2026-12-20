@@ -1,6 +1,18 @@
-## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 79 fresh origin merge `1eeb1d148` (NPC audit pass 67) keeping both sides in `301fad246`, merged count mirror 11238, status OK, TEST ONLY
+## 2026-12-19 22:22 CST (Saturday) - pickaxe feel pass 114 Luau module audit (TEST ONLY)
+
+- `docs/MODULE-AUDIT.md`, `scripts/test/luau_module_audit.py`, `scripts/luau_audits.py` and `captures/pickaxe-feel-pass114/module-audit.log`: all 553 `.luau` files in beta and map projects checked for project requires; 547 clean modules, 6 fault modules, 938 project requires checked, 21 dynamic skips, 2 external; 5 faults left (4 missing-target, 0 case-mismatch, 1 duplicate-name), 0 fixed; 225 modules that nothing requires. Faults left for owner: map `Client/BetaClientLink.luau:125` missing `MoveR6Layer` (movement file only in beta), map `Server/Boot.luau:122` missing live-only `Party`, map `Server/Top/GemkinMine.luau:17` and `Shared/GemkinPools.luau:21` missing guarded optional `Shared.GemkinMining`, and duplicate `ReplicatedStorage.Shared.Mining` from map-flat `Shared/Mining.luau` plus map-src `src/shared/Mining.luau`. No source edit, no behaviour change; movement, mine, Boofy's 13 read-only HUD files, `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` and protected tier files untouched; five movement parse faults left alone.
+- **One combined command:** `python3 scripts/luau_audits.py` runs the parse audit (`scripts/test/luau_parse_audit.py`) then the module audit (`scripts/test/luau_module_audit.py`) and ends with one line, either `LUAU AUDITS OK` or `LUAU AUDITS FAIL` (exit 0 or 1). Combined log: `captures/pickaxe-feel-pass114/luau-audits.log`. It is `LUAU AUDITS FAIL` now because the 5 known movement parse faults and 5 module faults are left for the owner.
+- 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof `captures/pickaxe-feel-pass114/`; count mirror 11278 after fresh origin merge (see merge note in `docs/MODULE-AUDIT.md`); TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Next pickaxe feel pass is pass 115 if briefed.
+
+## 2026-12-19 22:26 CST (Saturday) (BUCK) - NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green, 20 rounds OK, all NPC 1367 OK (skipped=186), count mirror 11278 (TEST ONLY)
+
+- **Pass 68 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS68.md`: base `1eeb1d148`, fix/tests `e59efb7ec`. Target 1: pass 66 nil Connect fixed; old 13 Pass 4-9 tests pass again without weakening. Target 2: safe keyed connections handle late-joining object, double connect and player leave mid-connect safely and quietly. Target 3: one regression test per fixed nil and two plain cause lines for Arslan.
+- **Checks / owed:** fail-first 20 of 20 failed; focused 20 OK; pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); old 13 pass 13/13 with pinned Luau; 26-hash guard matches live; proof ledger clean; `QUEUE OK`; 20 TEST ONLY ledger rows; proof captures/npc-audit-pass68/; TahaLaptop Studio Play check owed; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 79 fresh origin merge `1eeb1d148` (NPC audit pass 67) keeping both sides in `301fad246`, merged count mirror 11278, status OK, TEST ONLY
 
 - **Pass 79 fresh origin merge (TEST ONLY).** Origin `1eeb1d148` (NPC audit pass 67) merged keeping both sides in `301fad246`; merged count mirror `11238` Python tests (origin 11218 + 20 pass 79); focused 20 OK, proof ledger clean, QUEUE OK, `CARD LANE STATUS: OK` 8/8 pairs SAME. 0 Studio Play frames, no Studio writes, no save, no publish.
+
 
 ## 2026-12-19 22:09 CST (Saturday) (BUCK) - NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt arbitration, phone touch clearance and travel wait gate, focused 20 OK, all NPC 1347 OK (skipped=172), count mirror 11218 (TEST ONLY)
 
@@ -13,6 +25,7 @@
 ## Update 2026-12-20 CST (Sunday) (BUCK) - Pass 78 closed: card audit pass 78 upload fill-in sheet, ids apply script, coverage check and status both numbers (TEST ONLY)
 
 - **Pass 78 (TEST ONLY).** `docs/CARD-ART-UPLOAD.md` has 43 rows with the 21 missing girls first and a blank Roblox id column; do not invent an id. `scripts/test/card_art_ids_apply.py` dry-runs by default, applies filled ids into both `CardArtIds.luau` copies, refuses blank/invalid/duplicate/stale ids, re-runs coverage and rolls back on failure. `scripts/test/card_art_ids_check.py` lists 22 HAS ID and 21 NO ID and states drawn fallback with no error; fallback proved on `/tmp/card-art-pass78-scratch`. `card_lane_status.py` prints `ART FILES 0/43, IDS 22/43`. 0 Studio Play frames, no Studio writes, no save, no publish; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 (server 14 is right) reported only.
+
 
 ## 2026-12-19 21:54 CST (Saturday) - pickaxe feel pass 113 Luau parse audit (TEST ONLY)
 

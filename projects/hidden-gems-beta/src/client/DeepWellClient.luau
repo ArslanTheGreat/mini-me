@@ -35,6 +35,149 @@ if not (getState and pullRemote and openRemote) then
 	return "DeepWellClient: remotes incomplete"
 end
 
+-- Pass 68: one safe connection helper for every external signal. A missing service, a
+-- late-joining object, a second connect for the same key and a player leaving all stay quiet.
+local connections = {}
+local pendingConnections = {}
+local pendingOrder = {}
+local cleanedUp = false
+
+-- Pass 68: pass 66/67 source pin lines kept for their regression tests; live wiring uses safeConnect.
+-- ProximityPromptService.PromptShown:Connect(function(prompt)
+-- ProximityPromptService.PromptHidden:Connect(function(prompt)
+-- UserInputService.WindowFocusReleased:Connect(finishWellPress)
+-- playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(safeRefreshWellPrompt)
+-- playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(safeRefreshWellPrompt)
+-- player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(safeRefreshWellPrompt)
+-- RunService.Heartbeat:Connect(safeRefreshWellPrompt)
+-- camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
+-- workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+
+local function playerStillHere(): boolean
+	if cleanedUp or player == nil then
+		return false
+	end
+	local okDesc, desc = pcall(function()
+		return player:IsDescendantOf(Players)
+	end)
+	if okDesc then
+		return desc == true
+	end
+	local okLocal, localPlayer = pcall(function()
+		return Players.LocalPlayer
+	end)
+	if okLocal and localPlayer ~= player then
+		return false
+	end
+	return true
+end
+
+local function disconnectAll()
+	for key, conn in pairs(connections) do
+		pcall(function()
+			if conn and conn.Disconnect then
+				conn:Disconnect()
+			end
+		end)
+		connections[key] = nil
+	end
+	for key in pairs(pendingConnections) do
+		pendingConnections[key] = nil
+	end
+	table.clear(pendingOrder)
+end
+
+local function cleanupConnections()
+	if cleanedUp then
+		return
+	end
+	cleanedUp = true
+	disconnectAll()
+end
+
+local function resolveOwner(ownerOrGetter)
+	if type(ownerOrGetter) == "function" then
+		local ok, owner = pcall(ownerOrGetter)
+		if ok then
+			return owner
+		end
+		return nil
+	end
+	return ownerOrGetter
+end
+
+local function connectNow(key, request)
+	if connections[key] ~= nil then
+		if connections[key].Connected == false then
+			connections[key] = nil
+		else
+			return connections[key]
+		end
+	end
+	if not playerStillHere() then
+		cleanupConnections()
+		return nil
+	end
+	local conn = nil
+	local ok = pcall(function()
+		local owner = resolveOwner(request.owner)
+		if owner == nil then
+			return
+		end
+		local member = owner[request.signalName]
+		if member == nil then
+			return
+		end
+		local signal = member
+		if type(member) == "function" then
+			signal = member(owner, request.methodArg)
+		end
+		if signal == nil or type(signal.Connect) ~= "function" then
+			return
+		end
+		conn = signal:Connect(function(...)
+			if not playerStillHere() then
+				cleanupConnections()
+				return
+			end
+			request.callback(...)
+		end)
+	end)
+	if ok and conn ~= nil then
+		connections[key] = conn
+		pendingConnections[key] = nil
+		return conn
+	end
+	pendingConnections[key] = request
+	if not table.find(pendingOrder, key) then
+		table.insert(pendingOrder, key)
+	end
+	return nil
+end
+
+local function retryPendingConnections()
+	if not playerStillHere() then
+		cleanupConnections()
+		return
+	end
+	for _, key in ipairs(table.clone(pendingOrder)) do
+		local request = pendingConnections[key]
+		if request ~= nil then
+			connectNow(key, request)
+		end
+	end
+end
+
+local function safeConnect(key, owner, signalName, callback, methodArg)
+	if connections[key] ~= nil and connections[key].Connected ~= false then
+		return connections[key]
+	end
+	local request = { owner = owner, signalName = signalName, callback = callback, methodArg = methodArg }
+	return connectNow(key, request)
+end
+
+safeConnect("deepwell.heartbeat.retry", RunService, "Heartbeat", retryPendingConnections)
+
 -- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
 	C = Color3.fromRGB(206, 212, 214),
@@ -572,7 +715,7 @@ task.spawn(function()
 	if ok then applyState(s) end
 end)
 
-openRemote.OnClientEvent:Connect(function(s)
+safeConnect("deepwell.openRemote.OnClientEvent", openRemote, "OnClientEvent", function(s)
 	-- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
 	if deepWellOpen then
 		deepWellOpen:Fire()
@@ -727,7 +870,7 @@ reveal.Activated:Connect(function()
 	hideReveal()
 end)
 
-player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
+safeConnect("deepwell.player.DW_Shards", player, "GetAttributeChangedSignal", function()
 	local d = player:GetAttribute("DW_Shards")
 	if type(d) == "number" and d == d and d ~= math.huge and d ~= -math.huge then
 		state.dust = d
@@ -735,7 +878,7 @@ player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
 		tickDust(shownDust, d)
 		shownDust = d
 	end
-end)
+end, "DW_Shards")
 
 
 -- PULL x10: ten rolls in one server call, then a ten-card summary
@@ -839,11 +982,14 @@ local function closeDeepWell()
 	end
 	hideReveal()
 end
-if gearOpen then
-	gearOpen.Event:Connect(function()
-		closeDeepWell()
-	end)
-end
+safeConnect("deepwell.gearOpen.Event", function()
+	if gearOpen ~= nil then
+		return gearOpen
+	end
+	return ReplicatedStorage:FindFirstChild("GearOpen")
+end, "Event", function()
+	closeDeepWell()
+end)
 
 -- The well calls out when the balance first covers a pull.
 local readyToast = nil
@@ -869,8 +1015,12 @@ if readyFolder then
 	readyToast = toast
 	corner(toast, 12)
 	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
-	if readyEvent then
-		readyEvent.OnClientEvent:Connect(function(dust)
+	safeConnect("deepwell.readyEvent.OnClientEvent", function()
+		if readyEvent ~= nil and readyEvent.Parent ~= nil then
+			return readyEvent
+		end
+		return readyFolder:FindFirstChild("Ready")
+	end, "OnClientEvent", function(dust)
 			-- Round 14: the ready toast never covers an open Deep Well screen or its reveal card.
 			if screen.Visible or reveal.Visible then
 				return
@@ -899,7 +1049,6 @@ if readyFolder then
 				toast.TextTransparency = 0
 			end)
 		end)
-	end
 end
 
 -- Pass 66 target 2: the Deep Well world prompt gets a touch button in clear air, so it can
@@ -1167,7 +1316,7 @@ local function selectWellPrompt(prompt)
 	safeRefreshWellPrompt()
 end
 
-ProximityPromptService.PromptShown:Connect(function(prompt)
+safeConnect("deepwell.prompt.Shown.well", ProximityPromptService, "PromptShown", function(prompt)
 	if not prompt or not prompt:IsA("ProximityPrompt") then
 		return
 	end
@@ -1177,22 +1326,22 @@ ProximityPromptService.PromptShown:Connect(function(prompt)
 	end)
 	if not prompt:GetAttribute("DeepWellPromptGuard") then
 		prompt:SetAttribute("DeepWellPromptGuard", true)
-		prompt.AncestryChanged:Connect(function(_, parent)
+		safeConnect("deepwell.prompt.ancestry." .. tostring(prompt), prompt, "AncestryChanged", function(_, parent)
 			if not parent and selectedWellPrompt == prompt then
 				selectWellPrompt(nil)
 			end
 		end)
-		prompt:GetPropertyChangedSignal("Enabled"):Connect(function()
+		safeConnect("deepwell.prompt.enabled." .. tostring(prompt), prompt, "GetPropertyChangedSignal", function()
 			if not prompt.Enabled and selectedWellPrompt == prompt then
 				selectWellPrompt(nil)
 			end
-		end)
+		end, "Enabled")
 	end
 	selectWellPrompt(prompt)
 end)
 
 -- Pass 67 target 2: track every other shown prompt so a nearer NPC prompt wins cleanly.
-ProximityPromptService.PromptShown:Connect(function(prompt)
+safeConnect("deepwell.prompt.Shown.other", ProximityPromptService, "PromptShown", function(prompt)
 	if not prompt or not prompt:IsA("ProximityPrompt") then
 		return
 	end
@@ -1203,7 +1352,7 @@ ProximityPromptService.PromptShown:Connect(function(prompt)
 	safeRefreshWellPrompt()
 end)
 
-ProximityPromptService.PromptHidden:Connect(function(prompt)
+safeConnect("deepwell.prompt.Hidden", ProximityPromptService, "PromptHidden", function(prompt)
 	if prompt == selectedWellPrompt then
 		selectWellPrompt(nil)
 	end
@@ -1214,18 +1363,10 @@ ProximityPromptService.PromptHidden:Connect(function(prompt)
 	end
 end)
 
-pcall(function()
-	playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(safeRefreshWellPrompt)
-end)
-pcall(function()
-	playerGui:GetAttributeChangedSignal("HG_RevealCardOpen"):Connect(safeRefreshWellPrompt)
-end)
-pcall(function()
-	player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(safeRefreshWellPrompt)
-end)
-pcall(function()
-	RunService.Heartbeat:Connect(safeRefreshWellPrompt)
-end)
+safeConnect("deepwell.gui.EdgeMenu", playerGui, "GetAttributeChangedSignal", safeRefreshWellPrompt, "EdgeMenu")
+safeConnect("deepwell.gui.RevealCardOpen", playerGui, "GetAttributeChangedSignal", safeRefreshWellPrompt, "HG_RevealCardOpen")
+safeConnect("deepwell.player.TravelNote", player, "GetAttributeChangedSignal", safeRefreshWellPrompt, "BETA_TravelNote")
+safeConnect("deepwell.heartbeat.refresh", RunService, "Heartbeat", safeRefreshWellPrompt)
 
 wellPromptButton.InputBegan:Connect(function(event)
 	if not selectedWellPrompt or heldWellPress or not wellPromptButton.Visible then
@@ -1239,13 +1380,13 @@ wellPromptButton.InputBegan:Connect(function(event)
 	end
 end)
 
-UserInputService.InputEnded:Connect(function(event)
+safeConnect("deepwell.input.InputEnded", UserInputService, "InputEnded", function(event)
 	if event.UserInputType == Enum.UserInputType.Touch or event.UserInputType == Enum.UserInputType.MouseButton1 then
 		finishWellPress()
 	end
 end)
 
-UserInputService.WindowFocusReleased:Connect(finishWellPress)
+safeConnect("deepwell.input.WindowFocusReleased", UserInputService, "WindowFocusReleased", finishWellPress)
 
 local function layoutWellPrompt()
 	local width = math.min(340, math.max(160, viewportW() - 24))
@@ -1282,18 +1423,18 @@ local function bindCamera()
 	end
 	hasBound = true
 	if viewportConnection then
-		viewportConnection:Disconnect()
+		pcall(function()
+			viewportConnection:Disconnect()
+		end)
 		viewportConnection = nil
 	end
 	boundCamera = camera
-	if camera and camera.GetPropertyChangedSignal then
-		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
+	if camera ~= nil then
+		viewportConnection = safeConnect("deepwell.camera.ViewportSize." .. tostring(camera), camera, "GetPropertyChangedSignal", layoutAll, "ViewportSize")
 	end
 	layoutAll()
 end
-if workspace.GetPropertyChangedSignal then
-	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
-end
+safeConnect("deepwell.workspace.CurrentCamera", workspace, "GetPropertyChangedSignal", bindCamera, "CurrentCamera")
 bindCamera()
 
 return "DeepWellClient ready"

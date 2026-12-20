@@ -1,0 +1,12 @@
+{
+  "round": 10,
+  "title": "Target 1 Ready event nil",
+  "area": "Target 1",
+  "fault": "Ready event uses a late getter through safeConnect; no raw nil Connect. could fail without the pass 68 safe connection fix.",
+  "fix": "Ready event connection retries from a getter and stays quiet when missing.",
+  "fix_commit": "e59efb7ec",
+  "base_merge": "1eeb1d148",
+  "merge_commit": "1eeb1d148",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

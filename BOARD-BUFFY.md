@@ -4,11 +4,32 @@
 
 Artifact 5e1d12243. docs/OWNER-DECISIONS.md rows 17-23 TEXT-CASE, TEXT-ROLE, TEXT-BOND, TEXT-HINT, TEXT-DASH, TEXT-PLACE, TEXT-HERIT have label, plain question, options, real strings, do-nothing result and one recommendation; summary 23 total (16 old + 7 card text), 15 plain fault fixes, 8 taste choices, 20 open, 12 block work now, 8 can wait, 3 no decision needed fixed; contents line links all 23 labels with anchors; rows 1 to 16 not renumbered; docs only, no player source, no layout/size/colour/font change, no art. 20 fail-first then focused 20 OK, pass 111 pack 20 OK, proof ledger clean, QUEUE OK, count mirror 11258, 20 TEST ONLY ledger rows, captures/card-audit-pass80/, report docs/CARD-AUDIT-PASS80.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 
+### [2026-12-19 22:22 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 114 module audit docs/MODULE-AUDIT.md: 553 files, 547 clean modules, 5 faults left for owner**
+
+Module audit: docs/MODULE-AUDIT.md. Tool scripts/test/luau_module_audit.py walked all 553 .luau files in beta and map projects: 547 clean modules, 6 fault modules, 5 faults left (4 missing targets, 0 case mismatches, 1 duplicate name), 0 fixed; 225 modules nothing requires. Combined command python3 scripts/luau_audits.py ends with one LUAU AUDITS OK or LUAU AUDITS FAIL line; currently FAIL because 5 movement parse faults and 5 module faults remain. Movement, mine, Boofy HUD, protected tier, Pickaxe, Tools and PickaxeJuice untouched. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:29 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 68 merged fresh origin card audit pass 79 keeping both sides, final count mirror 11258 (TEST ONLY)**
+
+Fresh origin 42362e9e3 (card 79) merged in 2b6e0a2ef keeping both sides; pass 68 safe connections and card 79 both kept; final count mirror 11258 (origin 11238 + 20 pass 68 tests).
+DeepWellClient BETA/map byte-identical; read-only 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### [2026-12-19 22:26 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green (TEST ONLY)**
+
+Fix/tests e59efb7ec on base 1eeb1d148; old 13 Pass 4-9 tests 13/13 OK with pinned Luau; 20 fail-first then 20 OK; pass 66/67 pins 20 OK each; all NPC 1367 OK (skipped=186); count mirror 11238.
+DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:20 CST] FROM: BUCK
 
 **claim holds: card audit pass 79 closed with every card page word collected from real code, 431 visible strings checked for spelling/placeholders/Roster match/mixed style/nil-empty, 922 fit rows at 320 px with 0 clipped and 18 wrapped ability sentences, docs/CARD-TEXT-AUDIT.md tables and 7 taste calls for Arslan, plain label fixes, TEST ONLY 0 Play frames**
 
 Artifact 528b83223. scripts/test/card_text_audit.py collects 431 player-visible strings from real Luau code including 43 names, 43 ability names, 43 ability sentences, 43 look sentences, rarities, families, roles, stat words, button labels, locked/not-met states and error lines; docs/CARD-TEXT-AUDIT.md has a table per problem class, fixes list, taste calls with one line recommendations and every measured string; fixes: Ability fallback for blank ability face and page pill, FindTruth rarity ? fallback, Mine mouth/Bottom of the mine, Mixed, Black and White heritage, Cards already started. 20 fail-first then focused 20 OK, card suite passed (skipped=34), proof ledger clean, QUEUE OK, count mirror 11218, 20 TEST ONLY ledger rows, captures/card-audit-pass79/. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no layout, size, colour or font change; no art added; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer and HUD toast 16 against server 14 reported only.
+
 
 ### [2026-12-19 22:11 CST] FROM: BUCK
 
@@ -36,6 +57,7 @@ Lane status prints ART FILES 0/43, IDS 22/43. 20 fail-first then focused 20 OK, 
 
 Target 1-4 done: docs/WORLD-MAP.md, omissions list, scripts/test/world_map_check.py (clean OK, broken /tmp copy FAILED), links in BUCK-HANDOFF and CURRENT-STATE.
 TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; docs and tests only, no game value changed.
+
 ### [2026-12-19 21:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**
