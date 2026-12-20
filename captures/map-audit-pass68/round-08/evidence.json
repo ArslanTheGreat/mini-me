@@ -1,0 +1,17 @@
+{
+  "round": 8,
+  "test": "test_map_pass68_round08",
+  "area": "Target 2 suite comparison same counts no flaky test",
+  "detail": "suite-twice-compare.log has RUN1_RAN=2081, RUN2_RAN=2081, RUN1_SKIPPED=825, RUN2_SKIPPED=825, SUITE_TWICE_SAME=1, FLAKY_TEST=none.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "round": 10,
+  "test": "test_map_pass68_round10",
+  "area": "Target 3 lane copy pairs listed same, BETA mine block, or map only",
+  "detail": "copy-pairs.log lists TravelDoors and TravelDoorsClient SAME, AreaLight RusticLook Clutter BETA_MINE_BLOCK, ZoneSoundscape Wildlife RideClient MAP_ONLY with PASS68 COPY PAIRS OK.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}

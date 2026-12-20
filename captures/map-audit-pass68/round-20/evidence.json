@@ -1,0 +1,17 @@
+{
+  "round": 20,
+  "test": "test_map_pass68_round20",
+  "area": "Close-out all 20 round report, evidence and checks files exist",
+  "detail": "captures/map-audit-pass68/round-01 to round-20 each hold report.md, evidence.json and checks.log; doc says TEST ONLY.",
+  "commit": "62b7b4726",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass68/end-to-end-proof.log",
+    "captures/map-audit-pass68/suite-twice-compare.log",
+    "captures/map-audit-pass68/copy-pairs.log",
+    "captures/map-audit-pass68/fail-first.log"
+  ]
+}
