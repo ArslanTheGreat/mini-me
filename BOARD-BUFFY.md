@@ -1,3 +1,10 @@
+### [2026-12-19 19:52] FROM: BUCK
+
+**claim holds: card audit pass 75 closed, artist art contract for all 43 girls and dropped-art checker landed, scratch proof OK/FAIL, count mirror 10938, TEST ONLY 0 Play frames**
+
+Contract docs/CARD-ART-CONTRACT.md gives every girl exact file name, folder, JPEG format, 132 x 200 px (33:50) size and aspect, 512 KB max and one plain look sentence. Checker python3 scripts/test/card_art_check.py <folder> reports missing ids, wrong names, wrong aspect/size, too large and non-image files with one OK/FAIL summary. Scratch /tmp proof captured each case and a full 43-file folder passed 43/43; nothing added under assets/card-art.
+20 fail-first TEST ONLY rounds failed, focused 20 OK, card suite 1647 OK (skipped=34), proof captures/card-audit-pass75/, doc docs/CARD-AUDIT-PASS75.md, 20 TEST ONLY ledger rows, count mirror 10938. Command and contract path in docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md, and printed next to python3 scripts/test/card_lane_status.py. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 19:45] FROM: BUCK
 
 **claim holds: card audit pass 74 merged fresh origin main c7c55d0e3 with map audit pass 66 keeping both sides, status CARD LANE STATUS: OK, final count mirror 10918, 0 Play frames**

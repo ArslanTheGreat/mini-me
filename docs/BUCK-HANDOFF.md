@@ -1,6 +1,7 @@
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 75: artist art contract and dropped-art checker
 
 - **Artist art contract:** docs/CARD-ART-CONTRACT.md. Exact check command for a folder of dropped art: python3 scripts/test/card_art_check.py <folder> (put the folder path in place of <folder>).
+- **Pass 75 close-out:** artifact `38a411c98`; contract `docs/CARD-ART-CONTRACT.md`; checker `python3 scripts/test/card_art_check.py <folder>`; scratch proof `captures/card-audit-pass75/`; focused 20 OK, card suite 1647 OK (skipped=34), count mirror 10938; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
 - **Run first after pull:** python3 scripts/test/card_lane_status.py, which now prints the art contract path and check command next to the lane status.
 - **Pass 75 (TEST ONLY):** TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no files added under assets/card-art; outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 (server 14 is right) reported only.
 - **Pass 74 third fresh origin merge:** origin `c7c55d0e3` merged keeping both sides in `5188c8b74`; merged count mirror 10918 (origin 10895 + 23 pass 74 tests); `python3 scripts/test/card_lane_status.py` prints CARD LANE STATUS: OK; 0 Studio Play frames, no Studio writes, no save, no publish.
