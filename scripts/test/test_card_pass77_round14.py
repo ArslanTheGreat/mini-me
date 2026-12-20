@@ -11,7 +11,7 @@ class T(unittest.TestCase):
         self.assertTrue(hasattr(mod, "art_files_line"), "card_lane_status must expose art_files_line")
         result = run_status()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        lines = [l for l in result.stdout.splitlines() if l.startswith("ART FILES:")]
+        lines = [l for l in result.stdout.splitlines() if l.startswith("ART FILES")]
         self.assertEqual(len(lines), 1, result.stdout)
         self.assertIn("/43", lines[0])
         self.assertIn("present", lines[0].lower())

@@ -1,0 +1,12 @@
+{
+  "round": 15,
+  "title": "Target 3 cards button and full-screen catcher",
+  "area": "Target 3",
+  "fault": "No play-view CARDS button; party edge clear; no full-screen button catcher; near taps reach camera. could fail without the pass 67 gate.",
+  "fix": "No play-view CARDS button or full-screen catcher; party edge and near taps clear.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

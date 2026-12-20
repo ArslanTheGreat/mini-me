@@ -1,0 +1,12 @@
+{
+  "round": 2,
+  "title": "Target 1 refresh gates on page and enabled GUI",
+  "area": "Target 1",
+  "fault": "Refresh hides/disables prompt while page open; EdgeMenu and reveal signals refresh. could fail without the pass 67 gate.",
+  "fix": "Refresh gates on pageOpenNow and toggles promptGui.Enabled with visibility.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

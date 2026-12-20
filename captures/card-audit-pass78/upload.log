@@ -1,0 +1,15 @@
+=== docs/CARD-ART-UPLOAD.md ===
+**Order to do it in:** do the **21 girls with none first**, in the order below, one upload at a time; fill the blank column with the integer Roblox image id in digits only (no `rbxassetid://` prefix). Do not invent an id; leave the column blank until Roblox gives you the id. After that, the 22 girls with an id are already done and only need a check.
+rows=43 missing_first=21 existing=22
+first 5 missing:
+| sable | sable.jpg | none |  |
+| orla | orla.jpg | none |  |
+| brannoc | brannoc.jpg | none |  |
+| wrenna | wrenna.jpg | none |  |
+| pippa | pippa.jpg | none |  |
+last 5 existing:
+| nan | nan.jpg | 140151384712394 |  |
+| tobit | tobit.jpg | 72871750628642 |  |
+| elska | elska.jpg | 135974338535980 |  |
+| kit | kit.jpg | 77982089184820 |  |
+| bree | bree.jpg | 116946360370612 |  |

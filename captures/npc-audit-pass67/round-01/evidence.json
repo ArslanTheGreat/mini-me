@@ -1,0 +1,12 @@
+{
+  "round": 1,
+  "title": "Target 1 page-open signals for card/shop/outfitters",
+  "area": "Target 1",
+  "fault": "TalkBox/page gate read EdgeMenu, reveal flag, FieldBag, GirlCards Collection and DeepWell screen/reveal. could fail without the pass 67 gate.",
+  "fix": "pageOpenNow in DeepWellClient reads all page signals for card page, shop and outfitters.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

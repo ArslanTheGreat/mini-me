@@ -1,0 +1,12 @@
+{
+  "round": 20,
+  "title": "Full pass 67 contract and hash guard",
+  "area": "Full contract",
+  "fault": "26 hashes for 13 read-only names match, BETA/map pairs identical, all four target models and markers. could fail without the pass 67 gate.",
+  "fix": "Full pass 67 contract proves hash guard, byte-identical pairs and all four target models.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
