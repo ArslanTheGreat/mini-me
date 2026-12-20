@@ -1,0 +1,2 @@
+npc-no-luau-after.log: Ran 1387 tests OK (skipped=186)
+npc-with-luau-after.log: Ran 1387 tests OK (skipped=12)

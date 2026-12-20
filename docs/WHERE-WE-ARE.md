@@ -1,3 +1,7 @@
+## 2026-12-20 CST (Sunday) (BUCK) - NPC audit pass 69 closed: 51 Luau-only failures fixed on test side, both setups green, 20 TEST ONLY rounds
+
+- **Pass 69 (TEST ONLY).** `docs/NPC-AUDIT-PASS69.md`: before without Luau `1367 OK (skipped=186)`, with Luau `1367 FAILED (failures=51, skipped=12)`; after with real Luau `1387 OK (skipped=12)` and without Luau `1387 OK (skipped=186)`. Groups: 44 People (thin mock missing `IsDescendantOf`), 6 NpcTalk (thin Player mock missing `UserId` and frozen clock), 1 TalkBox (stale 21-char assertion vs current 18-char cap), 0 NPC code faults. Trusted setup: Trust the setup with real Luau on PATH. Without Luau the runtime NPC tests are skipped, so a green run there hides real faults. 20 fail-first `FAILED (failures=20)` then focused 20 OK; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror `1387`; protected files, HUD hashes, BETA/map pairs untouched; 0 Studio Play frames.
+
 ## 2026-12-19 22:26 CST (Saturday) (BUCK) - NPC audit pass 68 closed: DeepWellClient safe keyed connections fix nil Connect, old 13 Pass 4-9 tests green, 20 rounds OK, all NPC 1367 OK (skipped=186), count mirror 11258 (TEST ONLY)
 
 - **Pass 68 closed (TEST ONLY).** `docs/NPC-AUDIT-PASS68.md`: base `1eeb1d148`, fix/tests `e59efb7ec`. Target 1: pass 66 nil Connect fixed; old 13 Pass 4-9 tests pass again without weakening. Target 2: safe keyed connections handle late-joining object, double connect and player leave mid-connect safely and quietly. Target 3: one regression test per fixed nil and two plain cause lines for Arslan.

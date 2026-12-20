@@ -26,11 +26,12 @@ class NpcPass7Round11(unittest.TestCase):
         spec = r"""
 local marlow = makeModel("Person_shopkeeper", "Marlow", "Marlow")
 WORKSPACE_MODELS = { marlow }
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 NpcTalk.start()
 local prompt = marlow:FindFirstChild("HG_TalkPrompt")
 prompt.Triggered:Fire(player)
 NpcTalk.start()
+NOW = 11
 prompt.Triggered:Fire(player)
 want(#SENT == 2 and #SENT[2].lines == 0, "second press after re-start still closes, got " .. tostring(#SENT[2] and #SENT[2].lines))
 want(workspace:GetAttribute("HG_TalkClosed") == 1, "close counted once, got " .. tostring(workspace:GetAttribute("HG_TalkClosed")))

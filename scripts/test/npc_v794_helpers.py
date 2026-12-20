@@ -63,6 +63,7 @@ local CAPTURED_DESC = nil
 local MOVES = {}
 local HEARTBEAT = {}
 local ACTIVE_PLAYERS = {}
+local WORKSPACE_REF = nil
 local BASE_CF = { tag = "base_cf" }
 
 local function vec(x, y, z)
@@ -192,6 +193,17 @@ local function newInstance(class)
   end
   function o:SetStateEnabled() end
   function o:MoveTo(target) table.insert(MOVES, target) end
+  function o:IsDescendantOf(ancestor)
+    local node = rawget(self, "_parent")
+    while node ~= nil do
+      if node == ancestor then return true end
+      node = rawget(node, "_parent")
+    end
+    if WORKSPACE_REF ~= nil and ancestor == WORKSPACE_REF and rawget(self, "_parent") ~= nil then
+      return true
+    end
+    return false
+  end
   function o:PivotTo(cf)
     rawset(self, "_pivot", cf)
     local root = self:FindFirstChild("HumanoidRootPart")
@@ -281,6 +293,7 @@ RunService.Heartbeat = {
   Connect = function(self, fn) table.insert(HEARTBEAT, fn); return { Disconnect = function() end } end,
 }
 local workspace = { Raycast = function() return nil end, FindFirstChild = function() return nil end }
+WORKSPACE_REF = workspace
 local game = { GetService = function(_, name)
   if name == "Players" then return Players end
   if name == "RunService" then return RunService end

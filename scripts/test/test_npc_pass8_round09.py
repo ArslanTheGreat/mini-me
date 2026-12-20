@@ -27,7 +27,7 @@ marlow.Parent = {}
 local bram = makeModel("Person_smith", "Bram", "Bram")
 bram.Parent = {}
 WORKSPACE_MODELS = { marlow, bram }
-local player = { Name = "Tester" }
+local player = { Name = "Tester", UserId = 101 }
 NpcTalk.start()
 marlow:FindFirstChild("HG_TalkPrompt").Triggered:Fire(player)
 want(marlow:GetAttribute("HG_TalkHold") ~= nil, "first speaker held")
