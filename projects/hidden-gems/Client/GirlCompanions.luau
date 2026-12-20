@@ -58,6 +58,15 @@ local RIDE_CLEARANCE = 4.2
 local NPC_CLEARANCE = 4.5
 local NPC_NEAR = 14
 local NPC_CACHE_SECONDS = 1.0
+-- pass 71: party spacing, stair floor clamp, idle settle and find plinth anchors
+local PARTY_SPACING = 4.2
+local PARTY_SPACING_PASSES = 2
+local STAIR_PROBE_STEP = 1.5
+local STAIR_FLOAT_MARGIN = 2.4
+local IDLE_SETTLE_SECONDS = 1.2
+local STILL_EPSILON = 0.08
+local FIND_PLINTH_PREFIX = "Find "
+local FIND_CREST_PREFIX = "Crest "
 -- pass 40: no lead shrink; the full redesigned card clears the town board and the Lost Meridian
 -- portal by its lead offset instead of a smaller billboard
 
@@ -72,6 +81,8 @@ local lastParty = ""
 local spawnToken = 0
 local lastRootPos = nil
 local lastRiding = false
+local lastMovePos = nil
+local stillFor = 0
 local npcPromptCache = {}
 local npcPromptAt = -math.huge
 
@@ -892,6 +903,13 @@ local function collectNpcPrompts(now)
 				if parent and parent:IsA("BasePart") then
 					table.insert(out, parent.Position)
 				end
+			elseif item:IsA("BasePart") then
+				local name = item.Name
+				if string.find(name, "^Find ") and not string.find(name, "^Find ground ") and not string.find(name, "^Find step") and not string.find(name, "^Find lip") then
+					table.insert(out, item.Position)
+				elseif string.find(name, "^Crest ") then
+					table.insert(out, item.Position)
+				end
 			end
 		end
 	end)
@@ -949,6 +967,72 @@ local function avoidNpcCFrame(rootPart, target, now)
 		end
 	end
 	return finiteCFrame(CFrame.new(cand), target)
+end
+
+local function partySpacingCFrame(rootPart, target, index, placed)
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	if type(placed) ~= "table" then
+		return target
+	end
+	local rootCf = rootPart.CFrame
+	local back = -rootCf.LookVector
+	local flatBack = Vector3.new(back.X, 0, back.Z)
+	if flatBack.Magnitude < 0.001 then
+		flatBack = Vector3.new(0, 0, 1)
+	end
+	flatBack = flatBack.Unit
+	local cand = target
+	for _ = 1, PARTY_SPACING_PASSES do
+		for _, other in ipairs(placed) do
+			if typeof(other) == "CFrame" then
+				local dx = cand.Position.X - other.Position.X
+				local dz = cand.Position.Z - other.Position.Z
+				local dist = math.sqrt(dx * dx + dz * dz)
+				if dist < PARTY_SPACING then
+					local need = PARTY_SPACING - dist
+					local ux, uz = flatBack.X, flatBack.Z
+					cand = CFrame.new(cand.Position + Vector3.new(ux, 0, uz) * need)
+				end
+			end
+		end
+	end
+	return finiteCFrame(cand, target)
+end
+
+local function stairClearCFrame(rootPart, target)
+	if typeof(rootPart) ~= "Instance" or typeof(target) ~= "CFrame" then
+		return target
+	end
+	local cand = target
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.IgnoreWater = true
+	local filter = {}
+	if player.Character then
+		table.insert(filter, player.Character)
+	end
+	table.insert(filter, folder)
+	params.FilterDescendantsInstances = filter
+	local floorY = nil
+	for _, dz in ipairs({ 0, STAIR_PROBE_STEP, -STAIR_PROBE_STEP }) do
+		local origin = Vector3.new(cand.Position.X, cand.Position.Y + CARD_HALF_H + 4, cand.Position.Z + dz)
+		local hit = workspace:Raycast(origin, Vector3.new(0, -(CARD_HALF_H + 12), 0), params)
+		if hit and (not floorY or hit.Position.Y > floorY) then
+			floorY = hit.Position.Y
+		end
+	end
+	if floorY then
+		local minY = floorY + CARD_HALF_H + WORLD_MARGIN
+		local maxY = minY + STAIR_FLOAT_MARGIN
+		if cand.Position.Y < minY then
+			cand = CFrame.new(cand.Position.X, minY, cand.Position.Z)
+		elseif cand.Position.Y > maxY then
+			cand = CFrame.new(cand.Position.X, maxY, cand.Position.Z)
+		end
+	end
+	return finiteCFrame(cand, target)
 end
 
 local function hideAllCards()
@@ -1285,6 +1369,8 @@ player.CharacterAdded:Connect(function()
 	local token = spawnToken
 	lastRootPos = nil
 	lastRiding = false
+	lastMovePos = nil
+	stillFor = 0
 	table.clear(smoothed)
 	task.wait(0.6)
 	if token ~= spawnToken then
@@ -1303,6 +1389,8 @@ player.CharacterRemoving:Connect(function()
 	enforceSingleCards()
 	lastRootPos = nil
 	lastRiding = false
+	lastMovePos = nil
+	stillFor = 0
 end)
 
 pcall(function()
@@ -1368,6 +1456,17 @@ task.spawn(function()
 			lastRiding = riding
 			table.clear(smoothed)
 		end
+		local moved = STILL_EPSILON + 1
+		if lastMovePos then
+			moved = (rootPos - lastMovePos).Magnitude
+		end
+		if moved <= STILL_EPSILON then
+			stillFor += dt
+		else
+			stillFor = 0
+		end
+		lastMovePos = rootPos
+		local settled = stillFor >= IDLE_SETTLE_SECONDS
 		-- the card breathes, and only a met girl's card does
 		for i, c in ipairs(cards) do
 			local girl = girlById(c.girlId)
@@ -1378,11 +1477,12 @@ task.spawn(function()
 				c.gui.Size = UDim2.fromScale(CARD_W_SCALE, CARD_H_SCALE)
 			end
 		end
+		local placed = {}
 		for i, c in ipairs(cards) do
 			local target = r.CFrame * offsetFor(i)
 			local camera = workspace.CurrentCamera
 			target = r.CFrame * viewportOffset(i, camera and camera.ViewportSize.X or 1280)
-			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
+			local bob = CFrame.new(0, if settled then 0 else math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
 			target = companionSlotCFrame(r, i) or target
 			target = finiteCFrame(target, r.CFrame * offsetFor(1))
@@ -1390,10 +1490,16 @@ task.spawn(function()
 				target = companionSlotCFrame(r, 1) or target
 			end
 			target = clearCompanionCFrame(r, target)
+			target = partySpacingCFrame(r, target, i, placed)
+			target = clearCompanionCFrame(r, target)
+			target = stairClearCFrame(r, target)
 			target = rideAsideCFrame(r, target, i, riding)
 			target = avoidNpcCFrame(r, target, t0 + t)
+			target = partySpacingCFrame(r, target, i, placed)
+			target = stairClearCFrame(r, target)
+			table.insert(placed, target)
 			local now = smoothed[c.slot]
-			if not now then
+			if not now or settled then
 				now = target
 			else
 				-- a slow lerp gives the card its lag and its turn as the player runs

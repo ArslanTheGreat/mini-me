@@ -1,0 +1,44 @@
+Card Audit Pass 71 real proof
+Sun Dec 20 00:49:03 UTC 2026
+--- base
+d6f338283
+--- mirror
+GirlCompanions BETA/map byte-identical
+--- source guards
+62:local PARTY_SPACING = 4.2
+63:local PARTY_SPACING_PASSES = 2
+64:local STAIR_PROBE_STEP = 1.5
+65:local STAIR_FLOAT_MARGIN = 2.4
+66:local IDLE_SETTLE_SECONDS = 1.2
+67:local STILL_EPSILON = 0.08
+68:local FIND_PLINTH_PREFIX = "Find "
+69:local FIND_CREST_PREFIX = "Crest "
+908:				if string.find(name, "^Find ") and not string.find(name, "^Find ground ") and not string.find(name, "^Find step") and not string.find(name, "^Find lip") then
+910:				elseif string.find(name, "^Crest ") then
+972:local function partySpacingCFrame(rootPart, target, index, placed)
+987:	for _ = 1, PARTY_SPACING_PASSES do
+993:				if dist < PARTY_SPACING then
+994:					local need = PARTY_SPACING - dist
+1004:local function stairClearCFrame(rootPart, target)
+1019:	for _, dz in ipairs({ 0, STAIR_PROBE_STEP, -STAIR_PROBE_STEP }) do
+1028:		local maxY = minY + STAIR_FLOAT_MARGIN
+1459:		local moved = STILL_EPSILON + 1
+1463:		if moved <= STILL_EPSILON then
+1469:		local settled = stillFor >= IDLE_SETTLE_SECONDS
+1493:			target = partySpacingCFrame(r, target, i, placed)
+1495:			target = stairClearCFrame(r, target)
+1498:			target = partySpacingCFrame(r, target, i, placed)
+1499:			target = stairClearCFrame(r, target)
+1502:			if not now or settled then
+--- pass71 tests
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+OK
+--- full card suite
+.................................................................ssssssss.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................sssss.......ssssssssssssssssss........................sss...
+----------------------------------------------------------------------
+Ran 1564 tests in 4.322s
+
+OK (skipped=34)

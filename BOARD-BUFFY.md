@@ -5,6 +5,13 @@
 Pass 105 closed TEST ONLY: five missing meshes report once per tier with visible fallback no ghost/no drop; live ladder price/power curve numbers reported; down/left/right pattern holds on fallback; all eight tier pitches and arcs distinct with top tiers heavier. Fix 970a3d6a0; count 10555; ledger and queue clean.
 Protected Pickaxe, Tools, MineLifeClient, Ladder, Tiers, Juice, Save, ride, movement, mine, origin and HUD files untouched. Owed: phone and TahaLaptop pass 105 check.
 
+### [2026-12-19 18:51] FROM: BUCK
+
+**claim holds: card audit pass 71 closed, three-card lane and stair spacing, stop/start settle, find plinth avoid, B hide already correct, card suite 1564 OK (skipped=34), count mirror 10615, 0 Play frames**
+
+Fix/tests c1077237b on base d6f338283; fresh origin 5992d7917 merged keeping both sides in 9c21b7b12 with map 62 and NPC 60 kept. Target 1 PARTY_SPACING 4.2 and stair clamp; Target 2 IDLE_SETTLE_SECONDS 1.2; Target 3 find plinth and crest at NPC_CLEARANCE 4.5; Target 4 B hide three already correct.
+20 fail-first TEST ONLY rounds, focused 20 OK, real proof captures/card-audit-pass71/, doc docs/CARD-AUDIT-PASS71.md, 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, BETA/map GirlCompanions byte-identical, 0 Studio Play frames.
+
 ### [2026-12-19 18:44] FROM: BUCK
 
 **claim holds; NPC audit pass 60 merged fresh origin main 1ed0272b6 with card 70, pickaxe 104 and map 62 keeping both sides, TEST ONLY**
