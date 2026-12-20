@@ -1,0 +1,10 @@
+{
+  "round": 15,
+  "title": "Click route sanitizes talk lines",
+  "fault": "The click talk route used raw linesFor output without placeholder filtering.",
+  "fix": "clickSpeak calls sanitizeTalkLines after the existing fallback.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

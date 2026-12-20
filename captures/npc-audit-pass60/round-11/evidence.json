@@ -1,0 +1,10 @@
+{
+  "round": 11,
+  "title": "Talk radius exact edge and one inside",
+  "fault": "The edge entry condition needed to accept exactly the talk radius and one inside.",
+  "fix": "Enter branch d <= maxDist marks inside and returns true at 10 and 9 studs.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

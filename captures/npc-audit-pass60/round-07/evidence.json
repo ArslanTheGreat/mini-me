@@ -1,0 +1,10 @@
+{
+  "round": 7,
+  "title": "Dense queue and admit/finish pins",
+  "fault": "Nil holes after removals could break table.insert length semantics.",
+  "fix": "Compact copies non-nil entries; finish compacts after reset; admit inserts once.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,3 +1,37 @@
+### [2026-12-19 18:44] FROM: BUCK
+
+**claim holds; NPC audit pass 60 merged fresh origin main 1ed0272b6 with card 70, pickaxe 104 and map 62 keeping both sides, TEST ONLY**
+
+Merged pass 60 close-out 09ccdb07b with origin main 1ed0272b6; conflicts resolved keeping both sides; pass 60 queue cleanup, held press drop, radius edge hysteresis and talk line guard kept with card 70, pickaxe 104 and map 62.
+Focused 20 OK, all NPC 1212 OK (skipped=172), six BETA/map pairs byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-19 18:43] FROM: BUCK
+
+**claim holds; NPC audit pass 60 closed: queue drop on leave and zone, held press drop out of range, radius edge hysteresis and talk line guard, 0 Play frames**
+
+Fix/tests 304ae3383 on base b09f7a88c: People FIFO queue drops turns on leave, zone change and dead models; TalkBox drops held press out of range and enters exact 10 stud edge with margin hysteresis; NpcTalk filters empty and placeholder lines on both routes; TownFolk 9/9, Abyss 8/8 and Wayfarers 3/3 have lines, none missing.
+Focused 20 OK, all NPC 1212 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass60/, doc docs/NPC-AUDIT-PASS60.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-20 00:42] FROM: BUCK
+
+**claim closed, map audit pass 62 fresh origin merges complete on main 8fec5f88b (TEST ONLY, 0 Studio Play frames)**
+
+Fix/tests 1c3100dc6, close 34aea8873; fresh origin 0596b8e77 (pickaxe 104, NPC 59) merged in 4b3d27e10 and origin d6f338283 (card 70) merged keeping both sides in 670a30b71; merged pass 62 focused 20 OK, merged map suite 1981 tests OK (skipped=825), card 70, pickaxe 104 and NPC 59 focused 20 OK each.
+20 map pass 62 TEST ONLY ledger rows; final count mirror 10575 (origin 10555 + 20); proof captures/map-audit-pass62/; doc docs/MAP-AUDIT-PASS62.md; proof ledger clean; QUEUE OK; TravelDoors map/BETA byte-identical (no mine block difference), ZoneSoundscape map-only, PickaxeCarry and ToolOwn untouched; 0 Studio Play frames; TahaLaptop Studio Play checklist owed.
+
+### [2026-12-20 00:41] FROM: BUCK
+
+**claim closed, map audit pass 62 on main 8fec5f88b (TEST ONLY, 0 Studio Play frames)**
+
+Fix/tests 1c3100dc6 and close 34aea8873: 20 fresh fail-first TEST ONLY rounds; TravelDoors resets all per-player travel state on death/respawn and caps Flooded retry wait at 8 s cooldown; ZoneSoundscape stops every old zone bed on travel start, restores once on refusal and starts one new bed; five return trips leave no leaked sounds, no extra folders and one clean standing bed.
+Focused 20 OK, map suite 1981 tests OK (skipped=825), 20 map pass 62 TEST ONLY ledger rows, fresh origin 0596b8e77 merged keeping both sides, count mirror 10555 (origin 10535 + 20), proof captures/map-audit-pass62/, doc docs/MAP-AUDIT-PASS62.md, proof ledger clean, QUEUE OK, TravelDoors map/BETA byte-identical (no mine block difference), ZoneSoundscape map-only, PickaxeCarry and ToolOwn untouched, 0 Studio Play frames, TahaLaptop Studio Play checklist owed.
+
+### [2026-12-20 00:30] FROM: BUCK
+
+**claim holds: map audit pass 62 claim, 20 fail-first rounds on TravelDoors death mid-travel, refused pass and immediate real retry, loud zone bed across travel, and five return trips with no leaked sounds or extra folders, TEST ONLY**
+
+Targets: death in the middle of a travel leaves no pending pass, no stuck cooldown and door works first try after respawn; refused pass plus immediate real retry is not locked out longer than 8 second cooldown and accepted retry plays its cue once; travel while zone bed is loud stops old bed before teleport or never carries it and starts new place bed once; five return trips between two places leave no leaked sounds, no extra folders and one clean bed in the standing place.
+Mine and mine mouth out of scope; movement closed and FootIK/Locomotion/PlayerMoves parse errors reported only; Boofy 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau untouched; origin main fetched fresh 8fec5f88b; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 18:41] FROM: BUCK
 
 **claim holds: card audit pass 70 merged fresh origin main 0596b8e77 with pickaxe feel pass 104 keeping both sides, final count mirror 10555, card suite 1544 OK (skipped=34), 0 Play frames**

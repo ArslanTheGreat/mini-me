@@ -1,0 +1,10 @@
+{
+  "round": 19,
+  "title": "Wayfarers dialogue data audit",
+  "fault": "Every Wayfarer needs authored non-empty dialogue; report missing only.",
+  "fix": "3 Wayfarers each have authored non-empty dialogue nodes; data report only.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

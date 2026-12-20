@@ -1,0 +1,20 @@
+REAL TravelDoors.luau LOADED: place=86033568702773
+REAL Config.Warp LOADED: cooldown=8
+[TravelDoors] WELLMOUTH built at table: 0x000057a37dca8a70 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] HOLLOW LANTERNS built at table: 0x000057a37dca8a10 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 86033568702773: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Dying
+[TravelDoors] attempt 1/5 refused Dying -> HOLLOW LANTERNS (107283362385679): mock refusal
+PENDING PASS CLEARED: 1
+NO STUCK COOLDOWN: 1
+[TravelDoors] no Save module in place 86033568702773, nothing to write for Dying
+[TravelDoors] asked Roblox to move Dying to HOLLOW LANTERNS (107283362385679)
+FIRST TRY AFTER RESPAWN OK: 1
+travelsAfterRespawn=1
+respawnSoundPlays=1
+STALE RETRY SILENT: 1
+staleRetryTravels=0
+staleRetrySounds=0
+mid-travel death cleared pending and cooldown: 1
+PASS62 TRAVELDOORS DEATH PROOF OK: mid-travel death cleared pending pass and cooldown, first press after respawn works, old retry silent

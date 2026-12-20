@@ -1,0 +1,10 @@
+{
+  "round": 2,
+  "title": "Untracked model leaves the facing queue",
+  "fault": "A model removed from tracked could keep a queued facing turn.",
+  "fix": "untrack calls dropFacingTurn before removing the model.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

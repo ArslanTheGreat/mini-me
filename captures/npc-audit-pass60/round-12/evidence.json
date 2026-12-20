@@ -1,0 +1,10 @@
+{
+  "round": 12,
+  "title": "One outside and hysteresis band",
+  "fault": "The prompt could flicker near the radius edge on refresh.",
+  "fix": "Already-inside prompts keep margin up to 10.75; else false and flag clears.",
+  "fix_commit": "304ae3383",
+  "base_merge": "b09f7a88c",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,3 +1,9 @@
+## Update 2026-12-19 18:42 CST (Saturday) (BUCK) - NPC audit pass 60 closed: queue drop on leave/zone/dead model, held press drop out of range, radius edge hysteresis and talk line guard; focused 20 OK, all NPC 1212 OK (skipped=172), 0 Studio Play frames (TEST ONLY)
+
+- Pass 60 base b09f7a88c after fresh origin check; fix/tests 304ae3383; 20 fail-first rounds. People queue drops turns on leave, zone change and dead models with dense compaction and prune; TalkBox drops held press out of range and uses exact-edge hysteresis; NpcTalk sanitizes empty/placeholder lines on both routes; TownFolk 9/9, Abyss 8/8 and Wayfarers 3/3 data report shows no missing lines. One old pass 22 pin kept exact cleanup line beside new drop.
+- Focused pass 60 20 OK; all NPC 1212 OK (skipped=172); six BETA/map pairs byte-identical; 20 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; count mirror 10535 before origin merge; proof `captures/npc-audit-pass60/`; doc `docs/NPC-AUDIT-PASS60.md`.
+- Owed: TahaLaptop Studio Play check of pass 60 checklist in `docs/NPC-AUDIT-PASS60.md`; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy read-only files, protected Pickaxe.luau, Tools.luau, PickaxeJuice.luau, movement, mine and outfits untouched.
+
 ## Update 2026-12-20 CST (Sunday) (BUCK) - card audit pass 70 second fresh origin merge `0596b8e77` in `8c71a782e` keeping both sides (TEST ONLY)
 
 - Pickaxe feel pass 104 kept alongside pass 70; conflicts resolved keeping both sides; merged test count mirror 10555 (10515 origin base + 20 pass 70 + 20 pass 104); BETA/map `GirlCompanions.luau` byte-identical; card suite 1544 OK (skipped=34); 20 pass 70 TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames, no Studio writes, no save, no publish.
