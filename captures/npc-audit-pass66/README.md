@@ -1,7 +1,7 @@
 # NPC audit pass 66 captures (TEST ONLY)
 
 - Fresh origin fetch before start: origin unchanged at `9632a7172`; fix/tests `bc279ee0f`.
-- Fresh origin fetch before push: origin `259470e5d` (card 77, pickaxe 112, map 68) merged keeping both sides in `d3eb74236`; final count mirror `11118`.
+- Fresh origin fetch before push: `259470e5d` (pickaxe 112, map 68) merged in `d3eb74236`, then final origin `448b3c380` (card 77) merged keeping both sides; final count mirror `11138`.
 - Fail-first on clean pre-fix worktree: 20 of 20 rounds FAILED (`Ran 20 tests FAILED (failures=20)`).
 - Focused pass 66: `Ran 20 tests OK`; pass 63/64/65: `Ran 60 tests OK`; all NPC suite: `Ran 1327 tests OK (skipped=172)`.
 - BETA/map byte-identical: TalkBox and DeepWellClient. GuidanceHud and HudLayout untouched; 26 hashes for 13 read-only names match live.

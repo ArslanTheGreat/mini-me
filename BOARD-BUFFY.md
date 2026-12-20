@@ -2,8 +2,14 @@
 
 **claim holds; NPC audit pass 66 closed: live travel line visibility, four-widget DeepWell clearance and 30s away prompt expiry (TEST ONLY)**
 
-Fix/tests bc279ee0f on base 9632a7172; fresh origin 259470e5d merged clean keeping both sides in d3eb74236; count mirror 11118; 20 fail-first then 20 OK; pass 63/64/65 60 OK; all NPC 1327 OK (skipped=172).
+Fix/tests bc279ee0f on base 9632a7172; fresh origin 259470e5d merged in d3eb74236 and final fresh origin 448b3c380 (card 77) merged keeping both sides; count mirror 11138; 20 fail-first then 20 OK; pass 63/64/65 60 OK; all NPC 1327 OK (skipped=172).
 TalkBox/DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 20:18] FROM: BUCK
+
+**claim holds: card audit pass 77 closed with one-command art install script, /tmp scratch clone runtime proof through real hasPicture and watchPicture, map copy answer, exact check-install-verify commands and lane status ART FILES line, TEST ONLY 0 Play frames**
+
+Artifact a04051403. scripts/test/card_art_install.py runs checker first, dry-runs by default printing every copy, applies all 43 files all-or-none into BETA and map folders with --apply, refuses different files without --force, re-checks both and rolls back on any failure. CardArt.artFileExists hook added to both byte-identical CardArt copies; /tmp/card-art-pass77-clone installed real 132 x 200 JPEG mica.jpg, showed hasPicture=true artMode=picture LoadState=ready, removed it and showed hasPicture=false artMode=drawn LoadState=fallback; real Luau 0.751 run matched. Map project needs its own copy projects/hidden-gems/assets/card-art/ and installer places both.
+Handoff/current hold exact check then dry-run then --apply then verify commands; card_lane_status.py prints ART FILES present state. 20 fail-first then focused 20 OK, card suite 1687 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass77/, doc docs/CARD-AUDIT-PASS77.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
 
 ### [2026-12-19 20:15 CST] FROM: BUCK
 

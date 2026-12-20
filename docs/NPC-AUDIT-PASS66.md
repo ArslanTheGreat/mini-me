@@ -1,7 +1,7 @@
 # NPC audit pass 66 - TEST ONLY
 
 Base after fresh origin fetch before start: origin unchanged at `9632a7172`; fix/tests: `bc279ee0f`.
-Fresh origin merge before push: origin `259470e5d` (card 77, pickaxe 112, map 68) merged keeping both sides in `d3eb74236`; final count mirror `11118`.
+Fresh origin merges before push: `259470e5d` (pickaxe 112, map 68) merged in `d3eb74236`, then `448b3c380` (card 77) merged keeping both sides; final count mirror `11138`.
 Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 
 ## Scope (four targets)
@@ -45,6 +45,6 @@ Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 - All NPC suite: `Ran 1327 tests OK (skipped=172)`.
 - `proof_ledger.py --check`: clean, 20 `npc pass 66` TEST ONLY rows added.
 - `queue_check.py`: `QUEUE OK`.
-- `maintain.py`: final count mirror `11118` after clean origin merge `d3eb74236`.
+- `maintain.py`: final count mirror `11138` after clean origin merges `d3eb74236` and final `448b3c380`.
 - 0 Studio Play frames, no Studio writes, no save and no publish.
 - Owed on TahaLaptop Studio Play: check the four-widget 320x568 layout with hint banner, talk box, travel wait line and DeepWell prompt, travel line appearing/clearing, long card page three hints, and 30-second NPC absence return/expire.
