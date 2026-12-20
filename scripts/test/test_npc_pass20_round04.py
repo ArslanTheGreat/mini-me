@@ -14,7 +14,7 @@ class NpcPass20Round04(unittest.TestCase):
             self.assertIsNotNone(block, path)
             lines = re.findall(r'"([^"]+)"', block.group(1))
             self.assertEqual(3, len(lines), f"{lines} {path}")
-            self.assertEqual('Lumen opens the Deep Well.', lines[0], path)
+            self.assertEqual('Shards open the Deep Well.', lines[0], path)
             self.assertEqual(len(lines), len(set(lines)), f"{lines} {path}")
             for line in lines:
                 self.assertTrue(1 <= len(line.encode("utf-8")) <= 46, line)

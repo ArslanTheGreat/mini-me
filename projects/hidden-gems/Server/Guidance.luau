@@ -17,7 +17,7 @@ local STEPS = {
 	{
 		key = "first_seam",
 		title = "BREAK THE GLOWING ROCK",
-		line = "Swing the glowing rock three times.",
+		line = "Mine the glowing rock three times.",
 		goal = 1,
 		reward = 250,
 		exp = 20,
@@ -28,7 +28,7 @@ local STEPS = {
 	{
 		key = "take_core",
 		title = "TAKE THE CORE",
-		line = "Tap TAKE on the floating core.",
+		line = "Tap Take core on the floating core.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+1 core",
@@ -39,7 +39,7 @@ local STEPS = {
 	{
 		key = "cut_core",
 		title = "CUT THE CORE",
-		line = "Hold CUT at the town bench.",
+		line = "Hold Cut core at the town bench.",
 		goal = 1,
 		reward = 0,
 		rewardText = "+12 Shards",
@@ -72,7 +72,7 @@ local STEPS = {
 	{
 		key = "first_girl",
 		title = "VISIT THE DEEP WELL",
-		line = "Make a pull at the Deep Well in town.",
+		line = "Press Summon at the Deep Well in town.",
 		goal = 1,
 		reward = 100,
 		exp = 20,
@@ -120,6 +120,7 @@ local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
 
 local state = {}   -- player -> one record of counts and step
 local loaded = {} -- player -> true once the save profile has answered
+local acceptNudge = {} -- player -> step key already nudged as active
 local RETRY_SECONDS = 1.5
 local retryAt = {} -- player -> os.clock() time of the next late-profile retry
 local publishPlayer: any = nil -- forward pointer so a late profile refreshes the drawn hint
@@ -949,6 +950,14 @@ local function queueHint(player: Player, text: string)
 		return
 	end
 	local queue = hintQueues[player]
+	if type(queue) == "table" then
+		-- Pass 70: never queue the same hint twice in a row.
+		for _, queued in ipairs(queue) do
+			if queued == text then
+				return
+			end
+		end
+	end
 	if type(queue) ~= "table" then
 		queue = {}
 		hintQueues[player] = queue
@@ -1329,12 +1338,17 @@ function Guidance.accept(player: Player)
 	end
 	if s.accepted then
 		if step.key == "first_seam" and not (s.awarded[1] == true) then
-			player:SetAttribute("BETA_Toast", "Quest already active: " .. tostring(step.title))
-			player:SetAttribute("BETA_ToastAt", os.clock())
+			-- Pass 70: the already-active refusal shows once per step, not on every press.
+			if acceptNudge[player] ~= step.key then
+				acceptNudge[player] = step.key
+				player:SetAttribute("BETA_Toast", "Quest already active: " .. tostring(step.title))
+				player:SetAttribute("BETA_ToastAt", os.clock())
+			end
 		end
 		return false
 	end
 	s.accepted = true
+	acceptNudge[player] = nil
 	stash(player, s, true)
 	setPrompts()
 	player:SetAttribute("BETA_Toast", "Quest accepted: " .. step.title)
@@ -1846,6 +1860,7 @@ function Guidance.start()
 			state[player] = nil
 			loaded[player] = nil
 			retryAt[player] = nil
+			acceptNudge[player] = nil
 		end)
 		pcall(setPrompts)
 	end)

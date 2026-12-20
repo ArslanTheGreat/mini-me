@@ -1,3 +1,10 @@
+### [2026-12-19 23:21] FROM: BUCK
+
+**claim holds; NPC audit pass 70 closed: 185 real-source NPC lines, 0 open faults after 10 plain fixes, 4 taste calls TEXT-NPC-1 to TEXT-NPC-4 (TEST ONLY)**
+
+Inventory 185 lines (176 unique): greetings 57, hints 51, refusal 8, deep well 39, away and return 2, name cap 12, error-ish 16; 320 px fit 63 rows widest 316.2 px scaled 11.84 px, name cap 18 longest 8; 10 plain fixes in byte-identical Guidance/TownFolk/DeepWell/DeepWellClient; phone repeat fixed.
+20 fail-first then focused 20 OK with real Luau on PATH; all NPC 1412 OK (skipped=12); 20 TEST ONLY ledger rows; count mirror 11358; proof ledger clean; QUEUE OK; HUD 26 hashes for 13 names and protected files untouched; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:46 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**

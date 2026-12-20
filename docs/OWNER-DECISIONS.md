@@ -1,26 +1,27 @@
-# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 (TEST ONLY)
+# Owner decisions - Pass 111 + Card Audit Pass 80 + Pickaxe Feel Pass 115 + NPC Audit Pass 70 (TEST ONLY)
 
 **Studio Play pack:** `docs/STUDIO-PLAY-PACK.md` - two short Studio Play sittings, 25 steps in all: laptop sitting 1 in world order (steps 1-18) and phone sitting 2 (steps 19-25), each step with a number, tick box, one action and one expected result; report a fault by step number. A Play run is the only thing that can close the owed Play items. Pickaxe Feel Pass 112 (TEST ONLY, docs only).
 
 One decision pack for Arslan. Every open item from the pass docs across the lanes is here. Answer with the short label and the letter or word you pick. Example: `CURVE B, GRIP yes, PRINTS quiet, ART yes`.
 
-**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP).
+**Contents:** [CURVE](#CURVE), [GRIP](#GRIP), [PRINTS](#PRINTS), [BUILD](#BUILD), [MINE-HIT](#MINE-HIT), [MINE-DRAG](#MINE-DRAG), [MINE-RESET](#MINE-RESET), [SYNC](#SYNC), [ART](#ART), [SPACING](#SPACING), [TOAST](#TOAST), [GEMKIN](#GEMKIN), [SAVE](#SAVE), [TALK](#TALK), [AWARD](#AWARD), [SHAPE](#SHAPE), [TEXT-CASE](#TEXT-CASE), [TEXT-ROLE](#TEXT-ROLE), [TEXT-BOND](#TEXT-BOND), [TEXT-HINT](#TEXT-HINT), [TEXT-DASH](#TEXT-DASH), [TEXT-PLACE](#TEXT-PLACE), [TEXT-HERIT](#TEXT-HERIT), [PARSE-MOVE](#PARSE-MOVE), [MOVE-LAYER](#MOVE-LAYER), [LIVE-PARTY](#LIVE-PARTY), [GEMKIN-MAP](#GEMKIN-MAP), [MINING-DUP](#MINING-DUP), [TEXT-NPC-1](#TEXT-NPC-1), [TEXT-NPC-2](#TEXT-NPC-2), [TEXT-NPC-3](#TEXT-NPC-3), [TEXT-NPC-4](#TEXT-NPC-4).
 
 ## One screen summary
 
-- Total decisions: **28** (16 old + 7 card text + 5 pass 115; 25 need an answer, 3 marked no decision needed, fixed).
+- Total decisions: **32** (16 old + 7 card text + 5 pass 115 + 4 NPC pass 70; 29 need an answer, 3 marked no decision needed, fixed).
 - Plain fault fixes: **16** (12 old open + PARSE-MOVE open + 3 card text marked no decision needed, fixed: TEXT-ROLE, TEXT-DASH, TEXT-PLACE).
 - Needs your call: **4** (MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP).
-- Taste choices: **8** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT).
-- Open decisions needing an answer: **25**.
+- Taste choices: **12** (CURVE, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4).
+- Open decisions needing an answer: **29**.
 - **Block work now (14):** CURVE, GRIP, PRINTS, BUILD, MINE-HIT, MINE-DRAG, MINE-RESET, SYNC, TOAST, SAVE, TALK, GEMKIN, PARSE-MOVE, MINING-DUP.
-- **Can wait (11):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP.
+- **Can wait (15):** ART, SPACING, AWARD, SHAPE, TEXT-CASE, TEXT-BOND, TEXT-HINT, TEXT-HERIT, MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, TEXT-NPC-1, TEXT-NPC-2, TEXT-NPC-3, TEXT-NPC-4.
 - **No decision needed, fixed (3):** TEXT-ROLE, TEXT-DASH, TEXT-PLACE.
 - Plain fault fix with no taste (1 of 5): PARSE-MOVE.
 - Needs your call (4 of 5): MOVE-LAYER, LIVE-PARTY, GEMKIN-MAP, MINING-DUP.
+- NPC Audit Pass 70 adds decisions 29 to 32 from `docs/NPC-TEXT-AUDIT.md`: four taste calls, no plain faults left open. Docs and lane fixes only: no read-only HUD file, protected pickaxe/tool file, movement file or mine file changed. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Pass 115 adds decisions 24 to 28 from `docs/PARSE-AUDIT.md` and `docs/MODULE-AUDIT.md`. It changes no player source, no movement file, no mine file, no protected file, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 - Fast path if you agree with every recommendation:
-  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate`.
+  - `CURVE B, GRIP fix, PRINTS quiet, BUILD once, MINE-HIT one, MINE-DRAG fix, MINE-RESET listener, SYNC yes, ART yes, SPACING wait, TOAST 14, GEMKIN clean, SAVE fix, TALK writer, AWARD keep, SHAPE A, TEXT-CASE A, TEXT-BOND A, TEXT-HINT A, TEXT-HERIT A, TEXT-ROLE fixed, TEXT-DASH fixed, TEXT-PLACE fixed, PARSE-MOVE fix, MOVE-LAYER keep hook, LIVE-PARTY keep hook, GEMKIN-MAP keep probe, MINING-DUP separate, TEXT-NPC-1 keep, TEXT-NPC-2 update, TEXT-NPC-3 keep, TEXT-NPC-4 keep`.
 - This pass changes no player source, no protected file, no ladder, no card art and no Gemkin data. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Boofy HUD files untouched.
 
 <a id="CURVE"></a>
@@ -275,6 +276,42 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - **If we do nothing:** The module audit keeps one duplicate-name fault open. Any tool or sync that walks both map layouts can pick the wrong `Mining.luau`. Each layout can still run separately today.
 - **Recommendation:** **Separate MINING-DUP** so two different files cannot resolve to one name; do not delete or merge either source without a map decision. Needs your call because it changes map layout source.
 
+<a id="TEXT-NPC-1"></a>
+## 29. TEXT-NPC-1 - Bram bench flavour line (Taste, can wait)
+
+- **Question:** Keep Bram's line `Cut your cores at the bench. I take the rest.`, or rewrite it?
+- **Options:** Keep it as town flavour (recommended). Or rewrite it to `Cut your cores at the bench. It pays fair.` so it matches the live Cutting House payout.
+- **Real line:** `TownFolk.luau` Bram line 1, 45 characters, fits the talk box at 320 px. The Cutting House pays the player for cut cores, so the joke reads as Bram taking a share.
+- **If we do nothing:** No fault; the line stays as written.
+- **Recommendation:** **Keep** as town flavour. If you want it plain, use the rewrite.
+
+<a id="TEXT-NPC-2"></a>
+## 30. TEXT-NPC-2 - Read-only GuidanceHud old control words (Taste, can wait)
+
+- **Question:** Should the read-only `GuidanceHud` GUIDE_LINES and default card line be updated to the live prompts?
+- **Options:** Update them through Boofy or with your approval (recommended). Or leave them as they are.
+- **Real lines:** Read-only `GuidanceHud.luau` GUIDE_LINES still say `Swing at a seam three times`, `E cuts it`, `Q takes it whole` and `Walk up and swing`; the default card says `BREAK YOUR FIRST SEAM` and `A seam glows close to the spawn. Walk up and swing.` Live prompts are Mine, Take core, Cut core and Summon. No read-only HUD file was edited in this pass.
+- **If we do nothing:** The server hints match live prompts, but the read-only HUD guide still teaches older control words.
+- **Recommendation:** **Update** those read-only strings through Boofy or with your approval after this pass.
+
+<a id="TEXT-NPC-3"></a>
+## 31. TEXT-NPC-3 - Lowercase click hints against uppercase buttons (Taste, can wait)
+
+- **Question:** Keep lowercase `click to skip` / `click to close` against uppercase Deep Well buttons?
+- **Options:** Keep lowercase hint text (recommended). Or change it to upper case to match the buttons.
+- **Real lines:** `DeepWellClient.luau` labels `click to skip` and `click to close` beside buttons such as `SUMMON` and `GEAR`. Both fit at 320 px.
+- **If we do nothing:** No fault; mixed case stays as a small style choice.
+- **Recommendation:** **Keep** lowercase hints; they read as helper text and fit.
+
+<a id="TEXT-NPC-4"></a>
+## 32. TEXT-NPC-4 - Bulk pull button omits currency (Taste, can wait)
+
+- **Question:** Should `PULL x10   450` in the Deep Well name Shards, or stay short?
+- **Options:** Keep as is (recommended). Or change it to `PULL x10   450 Shards`.
+- **Real line:** `DeepWellClient.luau` bulk button; `COST 50 PER PULL` and the Shards balance sit above it on the same screen.
+- **If we do nothing:** No fault; the currency is clear from the screen context.
+- **Recommendation:** **Keep** as is.
+
 ## Where these came from
 
 - Pickaxe curve and shape: `docs/PICKAXE-FEEL-PASS106.md`, `docs/PICKAXE-SHAPE.md`.
@@ -285,6 +322,7 @@ One decision pack for Arslan. Every open item from the pass docs across the lane
 - Award: `docs/CARD-AUDIT-PASS59.md` owner note.
 - Pass 115 decisions 24 to 28: `docs/PARSE-AUDIT.md`, `docs/MODULE-AUDIT.md`, `captures/pickaxe-feel-pass113/luau-parse-audit.log` and `captures/pickaxe-feel-pass114/module-audit.log`.
 - Card text taste calls: `docs/CARD-TEXT-AUDIT.md` and `docs/CARD-AUDIT-PASS79.md`; moved here by Card Audit Pass 80 (TEST ONLY, docs only).
+- NPC pass 70 decisions 29 to 32: `docs/NPC-TEXT-AUDIT.md`.
 
 ## Close-out (2026-12-19 20:08 CST (Saturday))
 

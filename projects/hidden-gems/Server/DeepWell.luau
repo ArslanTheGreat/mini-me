@@ -1556,6 +1556,8 @@ function DeepWell.start()
 				p.collection = cleanCollection
 			end)
 		end
+		-- Pass 70: a rejoin with the balance already over cost must not replay the ready callout.
+		p.lastDust = walletShards(player)
 		-- Pass 40 round 20: guard the profile store inside pcall.
 		pcall(function()
 			profiles[player] = p

@@ -11,8 +11,8 @@ class NpcPass49Round04(unittest.TestCase):
     def test_round04_fault(self) -> None:
         check_guidance(**{
             'section': ('local STEPS = {', 'local DAILY = {'),
-            'needles': ('line = "Make a pull at the Deep Well in town.",',),
-            'absent': ('Press Summon at the Deep Well. She fights beside you.',),
+            'needles': ('line = "Press Summon at the Deep Well in town.",',),
+            'absent': ('Make a pull at the Deep Well in town.', 'Press Summon at the Deep Well. She fights beside you.'),
         })
 
 

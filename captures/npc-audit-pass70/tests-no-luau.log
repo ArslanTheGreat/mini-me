@@ -1,0 +1,38 @@
+.....F.F.......F....
+======================================================================
+FAIL: test_round06 (scripts.test.test_npc_pass70_round06.NpcPass70Round06.test_round06)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass70_round06.py", line 12, in test_round06
+    result = H.run_guidance_queue(["A", "B", "B"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass70_helpers.py", line 79, in run_guidance_queue
+    raise AssertionError("real Luau binary missing on PATH or .tools")
+AssertionError: real Luau binary missing on PATH or .tools
+
+======================================================================
+FAIL: test_round08 (scripts.test.test_npc_pass70_round08.NpcPass70Round08.test_round08)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass70_round08.py", line 12, in test_round08
+    self.assertEqual(H.ready_rejoin_model(False)["fired"], 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass70_helpers.py", line 139, in ready_rejoin_model
+    raise AssertionError("real Luau binary missing on PATH or .tools")
+AssertionError: real Luau binary missing on PATH or .tools
+
+======================================================================
+FAIL: test_round16 (scripts.test.test_npc_pass70_round16.NpcPass70Round16.test_round16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/test_npc_pass70_round16.py", line 11, in test_round16
+    dup = H.run_guidance_queue(["A", "B", "B"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/7a7c050c330321f0ba2fb487/scripts/test/npc_pass70_helpers.py", line 79, in run_guidance_queue
+    raise AssertionError("real Luau binary missing on PATH or .tools")
+AssertionError: real Luau binary missing on PATH or .tools
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.169s
+
+FAILED (failures=3)
