@@ -1,0 +1,16 @@
+{
+  "round": 19,
+  "test": "test_map_pass65_round19",
+  "area": "Doc target 4 failed line once and clear",
+  "commit": "25ebd93d1",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass65/real-proof.log",
+    "captures/map-audit-pass65/wait-line-proof.log",
+    "captures/map-audit-pass65/arrival-hold-proof.log",
+    "captures/map-audit-pass65/failed-line-proof.log"
+  ]
+}

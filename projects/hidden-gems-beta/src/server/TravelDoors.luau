@@ -256,10 +256,31 @@ end
 
 local lastTry = {}
 local arrivalHold = {}
+local waitRun = {}
+local waitSerial = 0
 local busy = {}
 local tokens = {}
 local tries = {}
 local pendingPass = {}
+
+-- Pass 65: one short wait line per blocked press, counted down once a second and stopped
+-- when the cooldown ends. No new HUD or panel: the existing note path and HG_TravelLine show it.
+local function cancelWait(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	waitSerial += 1
+	waitRun[player] = nil
+end
+
+local function clearNote(player: Player)
+	if typeof(player) ~= "Instance" then
+		return
+	end
+	if player:GetAttribute("BETA_TravelNote") ~= nil then
+		player:SetAttribute("BETA_TravelNote", "")
+	end
+end
 
 -- Pass 62: a death or respawn in the middle of a travel clears the player's travel slots.
 -- Bumping the token invalidates any delayed retry and settle check, and clearing the cooldown
@@ -269,6 +290,8 @@ local function resetTravel(player: Player)
 		return
 	end
 	tokens[player] = (tokens[player] or 0) + 1
+	cancelWait(player)
+	clearNote(player)
 	lastTry[player] = nil
 	arrivalHold[player] = nil
 	busy[player] = nil
@@ -895,6 +918,41 @@ local function say(player: Player, text: string)
 	player:SetAttribute("BETA_TravelAt", os.clock())
 end
 
+local function waitCountdown(player: Player, started: number)
+	if typeof(player) ~= "Instance" or type(started) ~= "number" then
+		return
+	end
+	waitSerial += 1
+	local token = waitSerial
+	waitRun[player] = token
+	local lastN = nil
+	local maxN = math.max(1, math.ceil(Cfg.cooldown))
+	local function tick()
+		if waitRun[player] ~= token then
+			return
+		end
+		if player.Parent ~= Players or lastTry[player] ~= started then
+			waitRun[player] = nil
+			return
+		end
+		local left = Cfg.cooldown - (os.clock() - started)
+		if left <= 0 then
+			waitRun[player] = nil
+			if player:GetAttribute("BETA_TravelNote") ~= nil then
+				player:SetAttribute("BETA_TravelNote", "")
+			end
+			return
+		end
+		local n = math.clamp(math.ceil(left), 1, maxN)
+		if n ~= lastN then
+			lastN = n
+			say(player, string.format("Wait %d more seconds...", n))
+		end
+		task.delay(1, tick)
+	end
+	task.delay(1, tick)
+end
+
 local function optionsFor(door): TeleportOptions
 	local options = Instance.new("TeleportOptions")
 	local safeDoor = if type(door) == "table" then door else {}
@@ -922,16 +980,17 @@ local function finish(player: Player, door, reason: string, token: number?)
 	if token and tokens[player] ~= token then
 		return
 	end
+	cancelWait(player)
 	busy[player] = nil
 	tries[player] = nil
 	pendingPass[player] = nil
 	-- Pass 48: a refused or settled attempt left the cooldown running, blocking the next press.
 	arrivalHold[player] = nil
+	say(player, Cfg.message)
 	lastTry[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
-	say(player, Cfg.message)
 end
 
 local attempt
@@ -947,6 +1006,8 @@ local function succeed(player: Player, door, token: number?)
 	if not myToken or tokens[player] ~= myToken then
 		return
 	end
+	cancelWait(player)
+	clearNote(player)
 	player:SetAttribute("BETA_TravelState", "asked")
 	print(string.format("[TravelDoors] asked Roblox to move %s to %s (%d)", player.Name, door.name, Places[door.key]))
 	-- The docs say a call can be accepted and still fail without an error. If the player is still here after
@@ -1033,6 +1094,12 @@ local function travel(player: Player, door)
 		lastTry[player] = nil
 	end
 	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
+		if not waitRun[player] then
+			local maxN = math.max(1, math.ceil(Cfg.cooldown))
+			local n = math.clamp(math.ceil(Cfg.cooldown - (now - lastTry[player])), 1, maxN)
+			say(player, string.format("Wait %d more seconds...", n))
+			waitCountdown(player, lastTry[player])
+		end
 		return
 	end
 	if busy[player] then
@@ -1249,6 +1316,7 @@ function Doors.start()
 	end)
 
 	Players.PlayerRemoving:Connect(function(player)
+		cancelWait(player)
 		lastTry[player] = nil
 		arrivalHold[player] = nil
 		busy[player] = nil

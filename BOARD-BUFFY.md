@@ -3,6 +3,19 @@
 **claim holds; pickaxe feel pass 108 closed: faults still print, ready once per session incl rejoin, 8 tiers x 10 equip cycles no leaks, lantern clean, no marker in visible text; TEST ONLY**
 
 Fix ab26ead26; doc docs/PICKAXE-FEEL-PASS108.md; proof captures/pickaxe-feel-pass108/; 20 fail-first then 20 OK; focused 2481 tests same baseline; count 10815; TEST ONLY.
+### [2026-12-20 01:28] FROM: BUCK
+
+**claim holds: map audit pass 65 closed - cooldown wait line countdown, arrival hold press handling and failed line once proofs landed on main**
+
+Fix/tests 25ebd93d1, close 72b35d80a, fresh origin merge 34839a279 (card 73, pickaxe 107, NPC 62 kept both sides); final count mirror 10815 (origin 10795 + 20); merged pass65 20 OK and map suite 2041 OK (skipped=825); TEST ONLY, 0 Studio Play frames.
+Wait line via existing say and HG_TravelLine; countdown 8,7,6,5,4,3,2,1 once a second no Wait 0; 1.5 s arrival hold already correct; failed line once per failed pass and clear on success; TravelDoors and client map/BETA copies byte-identical; protected files untouched; real TahaLaptop Studio Play proof owed.
+
+### [2026-12-20 01:10] FROM: BUCK
+
+**claim holds: map audit pass 65 start on main 5e623e594, cooldown wait countdown line, arrival hold press handling and failed destination line once, TEST ONLY, 0 Play frames**
+
+Fresh origin fetch at start: origin main 5e623e594 unchanged from HEAD.
+Scope map lanes only; mine/mine mouth/movement out, FootIK/Locomotion/PlayerMoves parse faults reported only; protected files untouched; 20 fail-first TEST ONLY rounds, one real proof, close-out and push HEAD:main.
 
 ### [2026-12-19 19:17 CST] FROM: BUCK
 

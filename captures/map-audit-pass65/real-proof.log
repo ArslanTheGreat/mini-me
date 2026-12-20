@@ -1,0 +1,68 @@
+PASS65 REAL HEADLESS PROOFS (TEST ONLY, 0 Studio Play frames)
+
+=== SERVER TRAVELDOORS ===
+REAL TravelDoors.luau LOADED: place=107283362385679
+[TravelDoors] WELLMOUTH built at table: 0x00005dc0628da9a0 -> place 102583151469622, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at table: 0x00005dc0628da940 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 107283362385679: 2 built, 0 adopted, 2 standing
+[TravelDoors] no Save module in place 107283362385679, nothing to write for Waiter
+[TravelDoors] asked Roblox to move Waiter to LOST MERIDIAN (86033568702773)
+WAIT_LINE_SOURCE=OK
+WAIT_TEXT=Wait 8 more seconds...
+WAIT_NO_SPAM=1
+WAIT_REPEAT_PRESS_NO_NEW_LINE=1
+WAIT_SEQUENCE=8,7,6,5,4,3,2,1
+WAIT_COUNTDOWN_TICKS=7
+WAIT_UPDATES_PER_SECOND<=1
+WAIT_NO_ZERO=1
+WAIT_CLEARED_AT_END=1
+WAIT_STOPPED_AT_END=1
+PASS65 WAIT LINE PROOF OK: wait line showed 8..1 once a second, repeat presses did not spam, cleared and stopped at cooldown end with no Wait 0
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailLine
+[TravelDoors] asked Roblox to move FailLine to LOST MERIDIAN (86033568702773)
+[TravelDoors] TeleportInitFailed on the server: FailLine result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] REFUSED FailLine -> LOST MERIDIAN (86033568702773): destination did not load and no retry options were offered
+[TravelDoors] TeleportInitFailed on the server: FailLine result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+FAILED_LINE_PLAIN=1
+FAILED_LINE_NO_REPEAT_ON_PRESS=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for FailLine
+[TravelDoors] asked Roblox to move FailLine to LOST MERIDIAN (86033568702773)
+FAILED_LINE_CLEARS_ON_SUCCESS=1
+PASS65 FAILED LINE PROOF OK: failed line shown once per failed pass, stayed the same on repeat, and cleared when a real pass was accepted
+[TravelDoors] arrival HoldArriver at 0.0,3.0,0.0 facing the door pair
+ARRIVAL_HOLD_BLOCKS=1
+ARRIVAL_HOLD_QUEUED=0
+ARRIVAL_HOLD_MANY_PRESSES_STILL_ZERO=1
+ARRIVAL_HOLD_NO_STUCK=1
+ARRIVAL_HOLD_PRESS_NO_QUEUE=1
+[TravelDoors] no Save module in place 107283362385679, nothing to write for HoldArriver
+[TravelDoors] asked Roblox to move HoldArriver to WELLMOUTH (102583151469622)
+ARRIVAL_HOLD_FIRST_PRESS_TRAVELS=1
+ARRIVAL_HOLD_FIRST_PRESS_CUES=1
+ARRIVAL_ACCEPT_AT_HOLD=1
+ARRIVAL_HOLD_SECONDS=1.5
+ARRIVAL_HOLD_END_ONE=1
+PASS65 ARRIVAL HOLD PROOF OK: many presses in 1.5 s hold queued no travel, first press at hold end worked once with one cue
+
+=== CLIENT TRAVELDOORSCLIENT ===
+[TravelDoors] client ready
+CLIENT_NOTE_LISTENER=OK
+HG_TRAVEL_LINE_REUSED=1
+CLIENT_WAIT_LINE_SHOWN=1
+NO_NEW_HUD_FILE=1
+CLIENT_LINE_CLEARED=1
+HG_TRAVEL_LINE_CLEARED=1
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+[TravelDoors] client saw TeleportInitFailed: player=Player result=TeleportResult.GameUnavailable placeId=86033568702773 message=place will not load
+FAILED_LINE_ONCE_PER_PASS=1
+FAILED_LINE_NO_REPEAT_ON_PRESS=1
+FAILED_LINE_CLEARS_ON_SUCCESS=1
+PASS65 FAILED LINE PROOF OK: failed line shown once per failed pass, repeat presses did not add lines, and a real pass cleared it
+PASS65 CLIENT LINE PROOF OK
+
+PASS65 REAL PROOF OK: wait line source and countdown, arrival hold, failed line once and clear, client HG_TravelLine note listener all proved

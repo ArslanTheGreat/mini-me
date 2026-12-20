@@ -58,3 +58,7 @@ Fix commit `ab26ead26`. TEST ONLY, 0 Studio Play frames, no Studio writes, no sa
 2. Rapid equip: all eight tiers on and off ten times each; Output clean, no stacked sound or arc, next swing normal.
 3. Lantern: no arc, no pickaxe sound, no pickaxe head movement; lantern works normally; pickaxe returns clean.
 4. Visible text: no marker, feel pass tag or ready text in any HUD, card or prompt. R6 only, C0 only, no Right Shoulder.Transform, no R15.
+
+### Merge note (2026-12-19 19:33 CST (Saturday))
+
+Merged fresh origin main `3a9d90cf5` (map audit pass 65) keeping both sides; no side dropped. Count mirror updated to 10835 tests (origin 10815 + 20 pass 108 tests). Merged checks: pass 108 20 OK; focused pickaxe 2481 tests 195 failures 56 errors skipped 227 (same baseline, 0 new); pass 95-98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; proof ledger clean (PLAY FRAME 0, PC ONLY 4, TEST ONLY 7262); QUEUE OK. TEST ONLY.

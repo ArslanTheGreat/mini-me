@@ -182,6 +182,9 @@ UserInputService.WindowFocusReleased:Connect(finishPrompt)
 
 local function showLine(text: string)
 	local shown = if type(text) == "string" then text else FALLBACK
+	if currentLine and currentLine.Text == shown then
+		return
+	end
 	local old = playerGui:FindFirstChild("HG_TravelLine")
 	if old then
 		old:Destroy() -- this is our own label from a moment ago, not world content
@@ -222,13 +225,26 @@ local function showLine(text: string)
 	end)
 end
 
+local function clearLine()
+	local old = playerGui:FindFirstChild("HG_TravelLine")
+	if old then
+		old:Destroy()
+	end
+	currentLine = nil
+end
+
 TeleportService.TeleportInitFailed:Connect(function(who, result, message, placeId)
 	print(string.format("[TravelDoors] client saw TeleportInitFailed: player=%s result=%s placeId=%s message=%s",
 		tostring(who and who.Name), tostring(result), tostring(placeId), tostring(message)))
 	if who == player then
 		if player:GetAttribute("BETA_TravelState") == "refused" then
-			showLine(wording())
-		else
+			local note = player:GetAttribute("BETA_TravelNote")
+			if type(note) == "string" and note ~= "" then
+				showLine(note)
+			else
+				showLine(wording())
+			end
+		elseif not currentLine then
 			showLine(PENDING)
 		end
 	end
@@ -236,7 +252,21 @@ end)
 
 player:GetAttributeChangedSignal("BETA_TravelState"):Connect(function()
 	if player:GetAttribute("BETA_TravelState") == "refused" then
-		showLine(wording())
+		local note = player:GetAttribute("BETA_TravelNote")
+		if type(note) == "string" and note ~= "" then
+			showLine(note)
+		else
+			showLine(wording())
+		end
+	end
+end)
+
+player:GetAttributeChangedSignal("BETA_TravelNote"):Connect(function()
+	local note = player:GetAttribute("BETA_TravelNote")
+	if type(note) == "string" and note ~= "" then
+		showLine(note)
+	else
+		clearLine()
 	end
 end)
 
