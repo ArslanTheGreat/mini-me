@@ -1,3 +1,10 @@
+### [2026-12-19 18:04] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main a287ce4c9 with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 1655e86c4 with origin main a287ce4c9; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10354.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 18:00] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main b9daf3ba8 with other lanes keeping both sides, TEST ONLY**
@@ -32,6 +39,11 @@ Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
 Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+**claim holds: card audit pass 66 closed, anwe/coby next prompt at once each paid once, sticky 1.5 no flicker, 59 overlap report and 28 stud spacing advice, old save no pay no reveal, origin b9daf3ba8 merged, 20 rounds OK, card suite 1463 OK (skipped=34), count mirror 10334, 0 Play frames**
+
+Target 1 next prompt on same tap in Cards.meet; Target 2 sticky margin stops midpoint flicker over 120 ticks; Target 3 all 59 pairs listed and 94 pairs under 28 stud recommendation report only with no placement moved; Target 4 already correct old save party met pays nothing and opens no reveal.
+Fresh origin pickaxe 102, map 59 and NPC 57 merged keeping both sides in b3ed158fd; proof ledger clean, QUEUE OK; Android phone Play check and pass 59 first-find confirmation owed.
+
 ### [2026-12-19 17:51 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 102 closed (TEST ONLY)**
