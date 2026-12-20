@@ -1,3 +1,9 @@
+## Map Audit Pass 69 (TEST ONLY) - world truth page
+
+- `docs/WORLD-MAP.md` is the one-page map truth for zones and sound volumes, travel doors and cooldown, spawns, and reachable spots with coordinates, each line citing its code source. Omissions: mine, parked items, non-enumerated content, unconfirmed Studio contents, older docs.
+- Checker: `python3 scripts/test/world_map_check.py` prints `WORLD MAP CHECK OK` against the real code; a deliberately broken `/tmp` copy prints `WORLD MAP CHECK FAILED`.
+- 20 fail-first tests then 20 OK; 20 TEST ONLY ledger rows; proof `captures/map-audit-pass69/`; 0 Studio Play frames, no Studio writes, no save, no publish; docs and tests only.
+
 ## 2026-12-19 21:54 CST (Saturday) - pickaxe feel pass 113 Luau parse audit (TEST ONLY)
 
 - `docs/PARSE-AUDIT.md` and `scripts/test/luau_parse_audit.py`: all 553 `.luau` files in beta and map projects parsed with real `luau-analyze`; 548 clean, 5 failing, 0 skipped. All 5 faults are movement files (beta `FootIK.luau` line 226, `Locomotion.luau` line 50, beta `PlayerMoves.luau` line 611, map copies FootIK line 226 and Locomotion line 50), left for owner, not edited, need movement decision. 0 fixed; no false alarm from data table or Studio-only class; skip rule `--!data-table` / `--!studio-only`. 20 fail-first then 20 OK; 20 TEST ONLY ledger rows; proof captures/pickaxe-feel-pass113/; count mirror 11158 after fresh origin merge (card 77 and NPC 66); docs/audit only, no player source, protected file, card art, Gemkin data or ladder changed; 0 Studio Play frames, no Studio writes, no save, no publish.

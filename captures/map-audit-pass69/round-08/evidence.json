@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 8,
+  "title": "Annex and local spots from source builders",
+  "detail": "Annex and local spots table has the 20 Hollow Lanterns and Lost Meridian spawn/upgrade/gate/vein spots with coordinates and builder source.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round08.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

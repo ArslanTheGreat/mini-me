@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 15,
+  "title": "Page linked from BUCK-HANDOFF and CURRENT-STATE",
+  "detail": "Both docs/BUCK-HANDOFF.md and docs/CURRENT-STATE.md name docs/WORLD-MAP.md.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round15.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

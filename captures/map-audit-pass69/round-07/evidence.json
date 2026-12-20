@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 7,
+  "title": "Fifty WorldPlan owned places",
+  "detail": "WorldPlan places table has 50 owned places with id, name, kind, layer, x, y, z, radius and WorldPlan source.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round07.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

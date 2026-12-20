@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 3,
+  "title": "Zone volumes and constants from code",
+  "detail": "Zone volumes match ZoneSoundscape and Deepworks formulas (cinder wind/drip/rumble by level, abyss ocean/sonar depths and factor, street 0.2, indoor 0.06) with radius/fade constants.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round03.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

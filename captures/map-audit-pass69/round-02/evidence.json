@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 2,
+  "title": "Four zone names with sound bed and source",
+  "detail": "Zones table lists cinder, abyss, street and indoor with sound bed names and a projects/hidden-gems source path per row.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round02.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

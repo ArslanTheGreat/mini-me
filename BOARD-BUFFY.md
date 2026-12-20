@@ -5,6 +5,12 @@
 Artifact 47b6f32ef. docs/CARD-ART-UPLOAD.md has one row per girl, 21 missing first with none a blank Roblox id column and do not invent an id; scripts/test/card_art_ids_apply.py dry-runs by default, writes both CardArtIds.luau copies with --apply, refuses blank, duplicate, invalid or stale ids, re-runs coverage and rolls back on failure; scripts/test/card_art_ids_check.py lists HAS ID and NO ID girls and says no-id girls draw the drawn card with no error; fallback proved on /tmp/card-art-pass78-scratch with real CardArt.luau under Luau.
 Lane status prints ART FILES 0/43, IDS 22/43. 20 fail-first then focused 20 OK, card suite passed (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass78/, doc docs/CARD-AUDIT-PASS78.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; no id invented and no real art file. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
 
+### [2026-12-20 03:58] FROM: BUCK
+
+**claim holds: Map Audit Pass 69 world truth page docs/WORLD-MAP.md with live code checker and 20 fail-first rounds**
+
+Target 1-4 done: docs/WORLD-MAP.md, omissions list, scripts/test/world_map_check.py (clean OK, broken /tmp copy FAILED), links in BUCK-HANDOFF and CURRENT-STATE.
+TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; docs and tests only, no game value changed.
 ### [2026-12-19 21:53 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 113 parse audit docs/PARSE-AUDIT.md: 553 Luau files, 548 clean, 5 movement faults left for owner**

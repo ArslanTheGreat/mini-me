@@ -1,0 +1,11 @@
+{
+  "pass": 69,
+  "round": 16,
+  "title": "One Central-time FROM: BUCK heading on BOARD-BUFFY.md",
+  "detail": "The newest BUCK heading on BOARD-BUFFY.md is a Central-time heading that points at docs/WORLD-MAP.md.",
+  "result": "PASS",
+  "test": "scripts/test/test_map_pass69_round16.py",
+  "commit": "397829d02",
+  "mode": "TEST ONLY",
+  "studio_play_frames": 0
+}

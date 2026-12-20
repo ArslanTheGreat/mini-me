@@ -8,7 +8,7 @@ PAIR FindGround: SAME
 PAIR Roster: SAME
 DRIFT GUARD OK
 CURRENCY GUARD OK
-COUNT MIRROR real=11178 readme=11178 feed=11178 OK
+COUNT MIRROR real=11198 readme=11198 feed=11198 OK
 ART CONTRACT: docs/CARD-ART-CONTRACT.md - check dropped art with: python3 scripts/test/card_art_check.py <folder>
 ART FILES 0/43, IDS 22/43 - art files NOT present yet (BETA 0/43, map 0/43); ids 22/43 present, 21 draw the fallback
 OPEN OWNER ITEM 1: Save.hydrate rejects non-table cards (reported only, outside lane).
