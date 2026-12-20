@@ -162,3 +162,7 @@ Close-out commit `e71cf510b`. Docs task only. TEST ONLY: 0 Studio Play frames, n
 - Count mirror: `10915` tests (10895 at base `8070a91c3` + 20 pass 111).
 - `python3 scripts/proof_ledger.py --check`: clean.
 - `python3 scripts/queue_check.py`: `QUEUE OK`.
+
+### Fresh origin merge
+
+Merged fresh origin main `72c25dbbf` (9 commits: map audit pass 67 and related closes) keeping both sides. No decision content changed. Conflicts resolved as union in board, handoff, where-we-are, current-state and progress feed; README and count mirror regenerated to 10915 tests. Pass 111 tests 20 OK after merge; ledger and queue checks clean.

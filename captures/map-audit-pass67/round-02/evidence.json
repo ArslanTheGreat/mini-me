@@ -1,0 +1,14 @@
+{
+  "round": 2,
+  "test": "test_map_pass67_round02",
+  "area": "Target 1 client card close clears line with no note",
+  "commit": "a71626eb0",
+  "test_only": true,
+  "studio_play_frames": 0,
+  "status": "passed",
+  "failing_first": true,
+  "proofs": [
+    "captures/map-audit-pass67/real-proof.log",
+    "captures/map-audit-pass67/fail-first.log"
+  ]
+}

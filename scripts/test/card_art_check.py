@@ -2,10 +2,12 @@
 """Check a folder of dropped card art against the artist contract.
 
 Run: python3 scripts/test/card_art_check.py <folder>
-TEST ONLY. Reads the named folder and the roster; writes nothing.
+TEST ONLY. Reads the named folder, Roster.luau and CardArt.luau; writes nothing.
 """
 from __future__ import annotations
 
+import ast
+import math
 import re
 import sys
 from pathlib import Path
@@ -13,9 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ROSTER = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "Roster.luau"
-WANT_W = 132
-WANT_H = 200
-MAX_BYTES = 512 * 1024
+CARDART = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "CardArt.luau"
 SOF_MARKERS = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
 
 
@@ -25,6 +25,41 @@ def girl_ids() -> list[str]:
     if not match:
         raise RuntimeError("cannot read girl rows from Roster.luau")
     return re.findall(r'^\s*\{\s*"([a-z]+)"', match.group(1), re.M)
+
+
+def _int_expr(expr: str) -> int:
+    node = ast.parse(expr, mode="eval").body
+
+    def ev(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, int):
+            return n.value
+        if isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Mult, ast.Add, ast.Sub)):
+            left, right = ev(n.left), ev(n.right)
+            if isinstance(n.op, ast.Mult):
+                return left * right
+            if isinstance(n.op, ast.Add):
+                return left + right
+            return left - right
+        raise ValueError("not a whole number expression")
+
+    return int(ev(node))
+
+
+def load_limits() -> tuple[int, int, int]:
+    """Read CardArt.W, CardArt.H and CardArt.ART_MAX_BYTES from the real CardArt source."""
+    text = CARDART.read_text(encoding="utf-8")
+    patterns = {
+        "W": r"CardArt\.W = ([^\n]+)",
+        "H": r"CardArt\.H = ([^\n]+)",
+        "ART_MAX_BYTES": r"CardArt\.ART_MAX_BYTES = ([^\n]+)",
+    }
+    out = {}
+    for key in ("W", "H", "ART_MAX_BYTES"):
+        match = re.search(patterns[key], text)
+        if not match:
+            raise RuntimeError(f"CardArt.{key} is missing from CardArt.luau")
+        out[key] = _int_expr(match.group(1).strip())
+    return out["W"], out["H"], out["ART_MAX_BYTES"]
 
 
 def jpeg_size(data: bytes) -> tuple[int, int]:
@@ -86,13 +121,40 @@ def check(folder: Path) -> int:
         print(f"ERROR folder not found: {folder}")
         print("CARD ART CHECK: FAIL - folder not found")
         return 1
+    want_w, want_h, max_bytes = load_limits()
+    g = math.gcd(want_w, want_h)
+    aspect_text = f"{want_w // g}:{want_h // g} ({want_w / want_h:.2f})"
+    size_text = f"{want_w} x {want_h}"
+    kb_text = f"{max_bytes // 1024} KB"
     ids = girl_ids()
     expected = {f"{girl}.jpg": girl for girl in ids}
+    canonical = {name.casefold(): name for name in expected}
     files = sorted((p for p in folder.iterdir() if p.is_file()), key=lambda p: p.name)
 
+    # Only .jpg files can be girl files. System junk, notes and other extra files are ignored.
+    jpg_files = [p for p in files if p.name.casefold().endswith(".jpg")]
+
+    duplicate_case: list[list[str]] = []
+    groups: dict[str, list[str]] = {}
+    for path in jpg_files:
+        groups.setdefault(path.name.casefold(), []).append(path.name)
+    for key in sorted(groups):
+        names = sorted(groups[key])
+        if len(names) > 1:
+            keep = canonical.get(key, key)
+            print(f"DUPLICATE CASE {' and '.join(names)}: same girl id on Windows; keep only {keep}")
+            duplicate_case.append(names)
+
     wrong_name: list[str] = []
-    for path in files:
-        if path.name not in expected:
+    wrong_case: list[str] = []
+    for path in jpg_files:
+        if path.name in expected:
+            continue
+        canon = canonical.get(path.name.casefold())
+        if canon is not None and path.name != canon:
+            print(f"WRONG CASE {path.name}: must be exactly {canon} (lower case)")
+            wrong_case.append(path.name)
+        elif canon is None:
             print(f"WRONG NAME {path.name}: expected one of the 43 girl file names like sable.jpg")
             wrong_name.append(path.name)
 
@@ -111,8 +173,8 @@ def check(folder: Path) -> int:
             missing.append(girl)
             continue
         size_bytes = path.stat().st_size
-        if size_bytes > MAX_BYTES:
-            print(f"TOO LARGE {name}: {size_bytes} bytes, max {MAX_BYTES} bytes (512 KB)")
+        if size_bytes > max_bytes:
+            print(f"TOO LARGE {name}: {size_bytes} bytes, max {max_bytes} bytes ({kb_text})")
             too_large.append(name)
             continue
         try:
@@ -122,16 +184,16 @@ def check(folder: Path) -> int:
             not_image.append(name)
             continue
         bad = False
-        if width * WANT_H != height * WANT_W:
-            print(f"WRONG ASPECT {name}: {width} x {height}, need 33:50 (0.66)")
+        if width * want_h != height * want_w:
+            print(f"WRONG ASPECT {name}: {width} x {height}, need {aspect_text}")
             wrong_aspect.append(name)
             bad = True
-        if width != WANT_W or height != WANT_H:
-            print(f"WRONG SIZE {name}: {width} x {height}, need 132 x 200")
+        if width != want_w or height != want_h:
+            print(f"WRONG SIZE {name}: {width} x {height}, need {size_text}")
             wrong_size.append(name)
             bad = True
         if not bad:
-            print(f"OK {name}: 132 x 200")
+            print(f"OK {name}: {size_text}")
             ok.append(name)
 
     parts = []
@@ -139,6 +201,10 @@ def check(folder: Path) -> int:
         parts.append(f"{len(missing)} missing")
     if wrong_name:
         parts.append(f"{len(wrong_name)} wrong name")
+    if wrong_case:
+        parts.append(f"{len(wrong_case)} wrong case")
+    if duplicate_case:
+        parts.append(f"{len(duplicate_case)} duplicate case")
     if wrong_aspect:
         parts.append(f"{len(wrong_aspect)} wrong aspect")
     if wrong_size:
@@ -160,7 +226,12 @@ def main(argv: list[str] | None = None) -> int:
         print("Usage: python3 scripts/test/card_art_check.py <folder>")
         print("CARD ART CHECK: FAIL - give one folder path to check")
         return 1
-    return check(Path(argv[0]))
+    try:
+        return check(Path(argv[0]))
+    except Exception as exc:  # pragma: no cover - defensive path
+        print(f"ERROR {exc}")
+        print("CARD ART CHECK: FAIL - checker could not read the lane constants")
+        return 1
 
 
 if __name__ == "__main__":

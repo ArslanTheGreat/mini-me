@@ -1,0 +1,2 @@
+maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
+maintain: refusing --ack-source: feature/nature prose is unchanged; update the feed prose first, or the source gate would be a rubber stamp
