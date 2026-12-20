@@ -1,6 +1,10 @@
 ## Update 2026-12-19 17:35 CST (Saturday) (BUCK) - NPC audit pass 57 closed (TEST ONLY): focused 20 OK, all NPC 1152 OK (skipped=172), count mirror 10109 before origin merge
 
 NPC audit pass 57 landed on `aec4891d8` with fix/tests `550bf864d`; doc `docs/NPC-AUDIT-PASS57.md`, proof `captures/npc-audit-pass57/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+## 2026-12-19 17:50 CST (Saturday) - pickaxe feel pass 102 closed (TEST ONLY)
+
+- Pass 102 fix `61a425065`: Juice mouse drag poll blocks drag arcs and hit juice; protected MineLife mouse press repeat and drag cancel reported; Carry clears other pickaxes and old state on fast swap; Carry detach clears swing and pose fields on impact swap and Juice drops old impact with tier epoch; Carry stowed `passC1X` follows live per-tier GripC1 X with matching C1 fallback so all eight tiers share the 0.3833 grip fraction in hand and stowed. Pass 98 Part A stands. Fail-first 20 then 20 OK; focused pickaxe 2361 tests 195 failures 56 errors skipped 227 (2341 baseline + 20, same total 251 baseline, 0 new); pass 95/96/97/98 80 tests 20 outside-lane PhysicalMining failures; parser skipped 3; ledger/queue clean; proof captures/pickaxe-feel-pass102/. TEST ONLY, 0 Studio Play frames, no save, no publish; owed phone and TahaLaptop check.
+
 ## Update 2026-12-19 (BUCK) - map audit pass 59 closed on the repo side: 20 fresh TEST ONLY rounds, focused 20 OK, map suite 1921 OK (skipped=825), count mirror 10294 after origin 12aa81c6b merged keeping both sides in d39671d8f (origin 10274 + 20), 0 Play frames
 
 - **Pass 59 closed (TEST ONLY).** `docs/MAP-AUDIT-PASS59.md`: fix/tests `6b6ad54f2`; real Wildlife headless proof saved under `captures/map-audit-pass58/wildlife-headless-proof.log` and pass 59 captures; per-listener Wildlife zone routing; TravelDoors per-listener hearing already correct (check log); ZoneSoundscape one bed per name and clean spawn respawn. 20 `map pass 59` TEST ONLY ledger rows; proof ledger clean; `QUEUE OK`; 0 Studio Play frames; TahaLaptop Studio Play checklist for pass 59 items 1-4 and owed pass 45-58 items still owed.

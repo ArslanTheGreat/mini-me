@@ -1,3 +1,10 @@
+### [2026-12-19 18:00] FROM: BUCK
+
+**claim holds; NPC audit pass 57 merged fresh origin main b9daf3ba8 with other lanes keeping both sides, TEST ONLY**
+
+Merged pass 57 origin merge 83f3f35ef with origin main b9daf3ba8; conflicts resolved keeping both sides; merged test count mirror synced after discovery to 10334.
+Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/People/TownFolk BETA/map byte-identical, proof ledger clean, QUEUE OK, TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-19 17:57] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main 465331df4 with card 62-65, pickaxe 99-101 and map 57-59 keeping both sides, TEST ONLY**
@@ -25,6 +32,12 @@ Focused 20 OK, all NPC 1152 OK (skipped=172), TalkBox/Guidance/GuidanceHud/Peopl
 
 Fix/tests 550bf864d on base aec4891d8: TalkBox waits NPC prompts behind card pages and same-key prompts; Guidance server + HUD queue two hints one at a time; People raycast stops TownFolk look-at through walls and stalls.
 Focused 20 OK, all NPC 1152 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass57/, doc docs/NPC-AUDIT-PASS57.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+### [2026-12-19 17:51 CST] FROM: BUCK
+
+**claim holds; pickaxe feel pass 102 closed (TEST ONLY)**
+
+Target 1 mouse drag guard, protected MineLife mouse press repeat and drag cancel reported outside-lane owner decision; target 2 fast two-tool swap only equipped carries; target 3 impact swap clean with no orphan or live swing; target 4 eight-tier grip X same in hand and stowed
+20 fail-first then 20 OK; focused pickaxe 2361 tests (2341 baseline + 20) same total 251 baseline 0 new; pass 95-98 20 outside-lane failures; ledger clean; count 10249; proof captures/pickaxe-feel-pass102/
 ### [2026-12-19 23:54] FROM: BUCK
 
 **claim holds: map audit pass 59 closed after fresh origin merge**

@@ -132,6 +132,9 @@ PickaxeCarry.FEEL_PASS_100 = 100
 -- Pickaxe feel pass 101: death clears carry pose, teleport keeps the stow pose and tier key, and a tier swap on a stowed pickaxe stays stowed on the new tier without a pull forward or a swing.
 local FEEL_PASS_101 = 101
 PickaxeCarry.FEEL_PASS_101 = 101
+-- Pickaxe feel pass 102: drag never starts a swing arc, only the equipped tool carries through fast swaps, tool swap on impact ends carry clean, and per-tier grip X keeps the head on the shaft in hand and stowed.
+local FEEL_PASS_102 = 102
+PickaxeCarry.FEEL_PASS_102 = 102
 -- Pickaxe feel pass 93: seat, hoverboard weld, platform stand, climb and swim suspend the carry and restore clean.
 PickaxeCarry.FEEL_PASS_93 = 93
 PickaxeCarry.PHONE_ATTR = "HG_PickCarryPhone"
@@ -416,6 +419,25 @@ local function clearAttributes(character, tool)
 	end
 end
 
+-- Pickaxe feel pass 102: only the equipped pickaxe may carry; clear carry flags on every other pickaxe in the character and Backpack.
+local function clearOtherPickaxes(character, keepTool)
+	if not character or typeof(character) ~= "Instance" then
+		return
+	end
+	pcall(function()
+		local pack = player:FindFirstChildOfClass("Backpack")
+		for _, container in ipairs({ character, pack }) do
+			if container and typeof(container) == "Instance" then
+				for _, child in ipairs(container:GetChildren()) do
+					if child ~= keepTool and child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+						clearAttributes(nil, child)
+					end
+				end
+			end
+		end
+	end)
+end
+
 -- Pickaxe feel pass 90: one swing stage reader with the same order as juice; seam Stage, DamageStage and StageName are never read or written here.
 function PickaxeCarry.swingStageFor(character, current): number
 	local ok, raw = pcall(function()
@@ -590,6 +612,48 @@ end
 
 local state = nil
 local carryC1 = nil
+
+-- Pickaxe feel pass 102: read one per-tier grip X so the head-to-shaft offset matches in hand and stowed for all eight tiers.
+local CARRY_GRIP_X_FALLBACK = 1.265
+local function gripXFromCFrame(cf): number?
+	if not finiteCFrame(cf) then
+		return nil
+	end
+	local x = cf.Position.X
+	if not isFiniteNumber(x) or math.abs(x) <= 0.1 then
+		return nil
+	end
+	return math.clamp(math.abs(x), 0.25, 1.5)
+end
+
+local function tierGripXFor(st): number
+	local x = nil
+	if type(st) == "table" then
+		local tool = st.tool
+		if typeof(tool) == "Instance" then
+			x = gripXFromCFrame(tool:GetAttribute("GripC1"))
+		end
+		if not x and typeof(st.joint) == "Instance" then
+			x = gripXFromCFrame(st.joint.C1)
+		end
+		if not x and typeof(tool) == "Instance" then
+			local handle = st.handle
+			if not handle or typeof(handle) ~= "Instance" then
+				handle = tool:FindFirstChild("Handle")
+			end
+			if handle and typeof(handle) == "Instance" and handle:IsA("BasePart") and typeof(handle.Size) == "Vector3" then
+				local sx = handle.Size.X
+				if isFiniteNumber(sx) and sx > 0 then
+					x = math.clamp(0.3833 * sx, 0.25, 1.5)
+				end
+			end
+		end
+	end
+	if not x then
+		x = gripXFromCFrame(carryC1)
+	end
+	return x or CARRY_GRIP_X_FALLBACK
+end
 
 local function restore(st)
 	-- Pickaxe feel pass 78: any restore (detach, reset, bad joint) also clears the cancel fields.
@@ -2901,8 +2965,13 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local passAcross = passTips:Cross(passButt).Unit
 	-- Pickaxe feel pass 76: a bad carry handle X must not stretch the head offset past the clearance range.
 	local passC1X = if finiteCFrame(carryC1) and isFiniteNumber(carryC1.Position.X) and math.abs(carryC1.Position.X) > 0.1 then math.clamp(carryC1.Position.X, 0.5, 2.0) else 1.265
+	-- Pickaxe feel pass 102: the stowed grip X follows the live per-tier GripC1 / Handle size so the head sits on the shaft the same way for all eight tiers, in hand and stowed.
+	local tierC1X = tierGripXFor(state)
+	if tierC1X ~= 1.265 then
+		passC1X = tierC1X
+	end
 	handleCF = CFrame.fromMatrix(passGripWorld + passHeadWorld * passC1X, passButt, passAcross, passTips) * CFrame.Angles(math.rad(math.clamp(restTiltDeg, -15, 15)), math.rad(math.clamp(restYawDeg, -15, 15)), math.rad(math.clamp(restRollDeg, -15, 15))) * CFrame.Angles(0, 0, math.rad(math.clamp(restOutDeg, -10, 10)))
-	local c1 = if finiteCFrame(carryC1) then carryC1 else CFrame.new(1.265, 0, 0)
+	local c1 = if finiteCFrame(carryC1) and isFiniteNumber(carryC1.Position.X) and math.abs(carryC1.Position.X - passC1X) <= 0.001 then carryC1 else CFrame.new(passC1X, 0, 0)
 	carryInTorso = handleCF * c1
 	return armCFrame:Inverse() * carryInTorso
 end
@@ -3879,6 +3948,8 @@ function PickaxeCarry.attach(tool, character)
 			end
 			-- Pickaxe feel pass 98: a tier change reported through the same held tool resets swing look once and updates the tier key.
 			noteTierChange(state, character, tool, tierKeyFor(tool))
+			-- Pickaxe feel pass 102: a double attach of the same tool still clears every other pickaxe carry flag so no second carry state can sit behind it.
+			clearOtherPickaxes(character, tool)
 			ensureBound()
 		return state
 		end
@@ -3899,6 +3970,8 @@ function PickaxeCarry.attach(tool, character)
 			end
 		end
 	end
+	-- Pickaxe feel pass 102: only the equipped tool may carry; clear any other pickaxe carry flags in the character and Backpack before the new state starts.
+	clearOtherPickaxes(character, tool)
 	clearAttributes(character, tool)
 	-- Pickaxe feel pass 81: a fresh attach starts the reported carry stage at swing one.
 	character:SetAttribute("HG_PickCarryStage", 1)
@@ -4071,6 +4144,8 @@ function PickaxeCarry.detach(tool, character)
 				end
 			end
 		end
+		-- Pickaxe feel pass 102: a late old-tool unequip also clears Backpack pickaxe flags but keeps the active tool untouched.
+		clearOtherPickaxes(character, st.tool)
 		return
 	end
 	-- Pickaxe feel pass 79: an unequip or swap drops the stray right grip before the joint restores.
@@ -4078,9 +4153,24 @@ function PickaxeCarry.detach(tool, character)
 	local wasSwing = st.wasSwinging == true or PickaxeCarry.isSwinging(st.character)
 	dropStrayRightGrip(st.arm, st.handle, st.tool)
 	-- Pickaxe feel pass 77: a tool removed or player respawned mid-swing clears the cancel flags before the state is dropped.
+	-- Pickaxe feel pass 102: a tool swap on the impact frame clears every swing, lean, drop, weight, pose and suspend field before restore so no orphan carry state or swing is left behind.
 	st.wasSwinging = false
 	st.shoulderWake = 0
 	st.returnHold = 0
+	st.drop = 0
+	st.swingLean = 0
+	st.swingLift = 0
+	st.weight = 0
+	st.swapAbort = false
+	st.suspended = false
+	st.poseLift = 0
+	st.poseBack = 0
+	st.poseSide = 0
+	st.poseDip = 0
+	st.posePull = 0
+	st.poseHeadLift = 0
+	st.poseHeadBack = 0
+	st.poseBend = 0
 	restore(st)
 	if st.diedConn then
 		pcall(function()
@@ -4226,6 +4316,7 @@ print("[Carry] feel pass 98 ready: tier swap while held, swing on the swap frame
 print("[Carry] feel pass 99 ready: mid-swing unequip or disable resets carry look once, missing or unknown tier reports wood once without error, and a rejoin load clears leftover lean and carry flags")
 print("[Carry] feel pass 100 ready: tier swap during the third beat aborts clean, drop and pickup in one swing clears old carry state at once, and each tier swap refreshes grip and head geometry with no lag")
 print("[Carry] feel pass 101 ready: death clears carry pose and lean, teleport keeps stow pose and tier key, and a stowed tier swap stays stowed on the new tier with no pull forward or swing")
+print("[Carry] feel pass 102 ready: drag never arcs, only the equipped pickaxe carries through fast swaps with no second attach or ghost, tool swap on impact ends carry clean with no orphan or live swing, and per-tier grip X keeps the head on the shaft in hand and stowed")
 
 return PickaxeCarry
 
