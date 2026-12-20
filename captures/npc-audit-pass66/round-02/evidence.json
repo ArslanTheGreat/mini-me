@@ -1,0 +1,12 @@
+{
+  "round": 2,
+  "title": "Hidden or empty line reserves no space",
+  "area": "Target 1",
+  "fault": "TalkBox could reserve talk space for a hidden or empty travel line.",
+  "fix": "Fit equals no-line fit when line is hidden or empty at 320x568.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

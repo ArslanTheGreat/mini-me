@@ -1,0 +1,12 @@
+{
+  "round": 6,
+  "title": "Four widgets clear at 320x568",
+  "area": "Target 2",
+  "fault": "Hint banner, talk box, travel line and DeepWell prompt could cross on a small phone.",
+  "fix": "Model proves banner, talk box, travel line, DeepWell prompt and guide clear and inside screen.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

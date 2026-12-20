@@ -1,0 +1,12 @@
+{
+  "round": 11,
+  "title": "Watch key re-places once on prompt close",
+  "area": "Target 2",
+  "fault": "Watch key needed to include DeepWell prompt and place only once.",
+  "fix": "Blocker key model and source pins for lastBlockerKey single placement.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

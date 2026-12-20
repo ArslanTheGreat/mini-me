@@ -1,3 +1,10 @@
+### [2026-12-19 21:49 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 66 closed: live travel line visibility, four-widget DeepWell clearance and 30s away prompt expiry (TEST ONLY)**
+
+Fix/tests bc279ee0f on base 9632a7172; fresh origin 259470e5d merged clean keeping both sides in d3eb74236; count mirror 11118; 20 fail-first then 20 OK; pass 63/64/65 60 OK; all NPC 1327 OK (skipped=172).
+TalkBox/DeepWellClient BETA and map byte-identical; GuidanceHud, HudLayout and other 11 read-only names untouched; 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 20:15 CST] FROM: BUCK
 
 **claim holds; pickaxe feel pass 112: short two-sitting Studio Play walk docs/STUDIO-PLAY-PACK.md, 25 steps**

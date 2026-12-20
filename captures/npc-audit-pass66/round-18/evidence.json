@@ -1,0 +1,12 @@
+{
+  "round": 18,
+  "title": "Expire called each watch and reset clears",
+  "area": "Target 4",
+  "fault": "Expiry needed to run each watch and reset away state.",
+  "fix": "Source pins for refresh expiry, away mark, reset clear and model checks.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

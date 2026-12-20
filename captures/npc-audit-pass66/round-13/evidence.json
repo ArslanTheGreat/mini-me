@@ -1,0 +1,12 @@
+{
+  "round": 13,
+  "title": "Three hints behind long card page, one at a time",
+  "area": "Target 3",
+  "fault": "Target 3 already correct after pass 65; check long page queue order.",
+  "fix": "Already correct check; model queues three hints, no banner under page, order preserved after close.",
+  "fix_commit": "bc279ee0f",
+  "base_merge": "9632a7172",
+  "merge_commit": "d3eb74236",
+  "status": "already_correct_checked",
+  "mode": "TEST ONLY"
+}
