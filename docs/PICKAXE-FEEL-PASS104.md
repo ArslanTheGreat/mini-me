@@ -85,3 +85,26 @@ Lane change in local `PickaxeCarry.luau`:
 ## Checks
 
 Pending final runs. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. R6 only, C0 only.
+
+
+## Close-out (2026-12-19 18:35 CST (Saturday))
+
+Fix commit `5ffee2340`. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
+### Checks
+- Fail-first on pre-fix lane source: `Ran 20 tests in 0.058s FAILED (failures=20)`.
+- After fix: `Ran 20 tests in 0.090s OK`.
+- Focused pickaxe: `Ran 2401 tests in 3.000s FAILED (failures=195, errors=56, skipped=227)`; 2381 baseline tests + 20 pass 104 tests, same baseline 251 failures and errors, 0 new failure names.
+- Pass 95/96/97/98 set: `Ran 80 tests in 0.200s FAILED (failures=20)`; all 20 are outside-lane PhysicalMining parity failures.
+- Parser test: `Ran 3 tests in 0.001s OK (skipped=3)` (no Luau parser binary).
+- Full count mirror: `10475` tests (10455 at pass 103 + 20 pass 104).
+
+### Proof (`captures/pickaxe-feel-pass104/`)
+20 source SVG mockups with `frame.svg` and `note.md` each under `frames/`, `NOTES.md`, `LOOK-CHECK.md`, `logs/` (fail-first, after-fix, focused pickaxe, pass 95-98, parser, focused baseline), `fix.patch`. Source mockups, not live Studio Play. TEST ONLY, 0 Studio Play frames, no save, no publish.
+
+### Studio Play check for pass 104 (owed on TahaLaptop and the owner's phone)
+1. In hand all eight tiers: record the crosswise hold for the owner's protected `Pickaxe.luau` decision (numbers in Target 1).
+2. Shop Stone Pickaxe: confirm 250 Shards and 20 exp shown.
+3. Stowed all eight tiers: head sits on shaft end; X-long future mesh will follow the longest axis.
+4. Swap to a tier with no MeshPart placed: visible part fallback, no invisible pickaxe, no error, one missing tier report per missing tier.
+5. Ready prints: `[Carry] feel pass 104 ready:` and `[Juice] feel pass 104 ready:`; no red errors. R6 only, C0 only, no Right Shoulder.Transform, no R15.
