@@ -1,0 +1,9 @@
+CardArt: SAME bytes=153762 beta=projects/hidden-gems-beta/src/shared/CardArt.luau map=projects/hidden-gems/Shared/CardArt.luau
+CardArtIds: SAME bytes=1068 beta=projects/hidden-gems-beta/src/shared/CardArtIds.luau map=projects/hidden-gems/Shared/CardArtIds.luau
+GirlCardsClient: SAME bytes=153945 beta=projects/hidden-gems-beta/src/client/GirlCardsClient.luau map=projects/hidden-gems/Client/GirlCardsClient.luau
+GirlCompanions: SAME bytes=57764 beta=projects/hidden-gems-beta/src/client/GirlCompanions.luau map=projects/hidden-gems/Client/GirlCompanions.luau
+GirlCards: SAME bytes=31064 beta=projects/hidden-gems-beta/src/server/GirlCards.luau map=projects/hidden-gems/Server/GirlCards.luau
+FindTruth: SAME bytes=5500 beta=projects/hidden-gems-beta/src/server/FindTruth.luau map=projects/hidden-gems/Server/FindTruth.luau
+FindGround: SAME bytes=5013 beta=projects/hidden-gems-beta/src/server/FindGround.luau map=projects/hidden-gems/Server/FindGround.luau
+Roster: SAME bytes=24148 beta=projects/hidden-gems-beta/src/shared/Roster.luau map=projects/hidden-gems/Shared/Roster.luau
+ALL_SAME

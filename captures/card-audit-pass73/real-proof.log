@@ -1,0 +1,41 @@
+=== Card Audit Pass 73 real proof (TEST ONLY, 0 Studio Play frames) ===
+--- mirror pairs
+CardArt: SAME bytes=153762 beta=projects/hidden-gems-beta/src/shared/CardArt.luau map=projects/hidden-gems/Shared/CardArt.luau
+CardArtIds: SAME bytes=1068 beta=projects/hidden-gems-beta/src/shared/CardArtIds.luau map=projects/hidden-gems/Shared/CardArtIds.luau
+GirlCardsClient: SAME bytes=153945 beta=projects/hidden-gems-beta/src/client/GirlCardsClient.luau map=projects/hidden-gems/Client/GirlCardsClient.luau
+GirlCompanions: SAME bytes=57764 beta=projects/hidden-gems-beta/src/client/GirlCompanions.luau map=projects/hidden-gems/Client/GirlCompanions.luau
+GirlCards: SAME bytes=31064 beta=projects/hidden-gems-beta/src/server/GirlCards.luau map=projects/hidden-gems/Server/GirlCards.luau
+FindTruth: SAME bytes=5500 beta=projects/hidden-gems-beta/src/server/FindTruth.luau map=projects/hidden-gems/Server/FindTruth.luau
+FindGround: SAME bytes=5013 beta=projects/hidden-gems-beta/src/server/FindGround.luau map=projects/hidden-gems/Server/FindGround.luau
+Roster: SAME bytes=24148 beta=projects/hidden-gems-beta/src/shared/Roster.luau map=projects/hidden-gems/Shared/Roster.luau
+ALL_SAME
+--- one end-to-end run
+STEP 1 OK cold_boot empty save -> cards 1 party [mica] wallet 0/0/0
+STEP 2 OK page_open -> Collection visible, EdgeMenu CARDS
+STEP 3 OK filter_switch -> family Verdant, 8 of 43 cards shown
+STEP 4 OK take_find -> took anwe by hand in radius 14, reward 25 shards and 3 EXP, one award, met 2/43
+STEP 5 OK reveal -> fires once at full bond, card now hers, cinema opened and closed
+STEP 6 OK party_swap -> party [anwe, mica], swap persisted
+STEP 7 OK hide_with_b -> 2 cards hidden, cards kept in slots, same list
+STEP 8 OK persist -> Save.push then Save.save, met 2, revealed 1, party 2, saves so far 3
+STEP 9 OK rejoin -> restored met 2 (mica, anwe), revealed 1, party [anwe, mica], PARTY 2 unique, cards visible, no files written
+ONE RUN: 9/9 steps OK in order
+--- focused pass 73
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 3.558s
+
+OK
+--- full card suite twice
+run1=1604 run2=1604 skips1=34 skips2=34 last1=OK (skipped=34) last2=OK (skipped=34)
+IDENTICAL
+----------------------------------------------------------------------
+Ran 1604 tests in 8.690s
+
+OK (skipped=34)
+----------------------------------------------------------------------
+Ran 1604 tests in 8.735s
+
+OK (skipped=34)
+--- flake: none found in two identical suite runs; no flake fix needed
+--- no Studio Play, no Studio writes, no save, no publish, no files written by e2e
