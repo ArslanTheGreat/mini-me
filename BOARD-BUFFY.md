@@ -1,3 +1,10 @@
+### [2026-12-19 22:46 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 69 closed: 51 Luau-only NPC runtime failures fixed on the test side, both setups green (TEST ONLY)**
+
+Before: without Luau 1367 OK skipped=186, with real Luau 1367 FAILED failures=51; groups 44 People + 6 NpcTalk thin mocks + 1 TalkBox stale assertion, 0 NPC code faults; after both green 1387 OK (skipped=12 with Luau, skipped=186 without).
+Fresh origin synced at 21e398e38; 20 fail-first then focused 20 OK; 20 TEST ONLY ledger rows; count mirror 1387; proof ledger clean; QUEUE OK; protected/HUD pairs untouched; 0 Studio Play frames, no Studio writes, no save, no publish. Trust real Luau on PATH.
+
 ### [2026-12-19 22:29 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 68 merged fresh origin card audit pass 79 keeping both sides, final count mirror 11258 (TEST ONLY)**
