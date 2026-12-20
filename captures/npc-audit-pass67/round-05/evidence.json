@@ -1,0 +1,12 @@
+{
+  "round": 5,
+  "title": "Target 1 outfitters close ordering and range at close",
+  "area": "Target 1",
+  "fault": "Model: outfitters hides, shown once in range, stays hidden out of range. could fail without the pass 67 gate.",
+  "fix": "Outfitters close ordering model proves one show in range and zero out of range.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

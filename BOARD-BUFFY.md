@@ -1,3 +1,10 @@
+### [2026-12-19 22:11 CST] FROM: BUCK
+
+**claim holds; NPC audit pass 67 merged fresh origin card audit pass 78 keeping both sides, final count mirror 11218 (TEST ONLY)**
+
+Fresh origin e8859a485 (card 78) merged in d1daf61d3 keeping both sides; merged focused pass 67 20 OK and all NPC 1347 OK (skipped=172); prior pass 67 close-out and card 78 both kept.
+Final count mirror 11218 (origin 11198 + 20 pass 67 tests); DeepWellClient BETA/map byte-identical; read-only 26-hash guard matches; proof ledger clean; QUEUE OK; 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 22:09 CST] FROM: BUCK
 
 **claim holds; NPC audit pass 67 closed: DeepWell prompt page gate, two-prompt nearer-wins arbitration, phone touch clearance and travel wait gate (TEST ONLY)**

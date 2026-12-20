@@ -1,7 +1,7 @@
 # NPC audit pass 67 - TEST ONLY
 
 Base after fresh origin fetch before start: origin unchanged at `b0fddc0f7`; fix/tests: `71dfa6175`.
-Fresh origin before close-out: `5ce298add` (pickaxe feel pass 113, map audit pass 69; card 78 not present in the fetched origin) merged in `59073a4ea` keeping both sides; final count mirror `11198`.
+Fresh origin before close-out: `5ce298add` (pickaxe feel pass 113, map audit pass 69) merged in `59073a4ea` keeping both sides; fresh origin before push: `e8859a485` (card audit pass 78) merged keeping both sides in `d1daf61d3`; final count mirror `11218`.
 Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 
 ## Scope (four targets)
@@ -46,6 +46,6 @@ Mode: TEST ONLY, 0 Studio Play frames, no Studio writes, no save and no publish.
 - `proof_ledger.py --check`: clean, 20 `npc pass 67` TEST ONLY rows added.
 - `queue_check.py`: `QUEUE OK`.
 - Read-only guard: `docs/HUD-READONLY-HASHES.json` still 26 hashes for 13 names and matches live; `GuidanceHud.luau` at `ca1f...`, `HudLayout.luau` at `ffa0...` untouched. `DeepWellClient.luau` BETA and map copies byte-identical. Protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau` untouched; no movement or mine work.
-- Fresh origin merge: `5ce298add` (pickaxe feel pass 113, map audit pass 69) merged in `59073a4ea` keeping both sides; card 78 was not present in the fetched origin.
+- Fresh origin merge: `5ce298add` (pickaxe feel pass 113, map audit pass 69) merged in `59073a4ea` keeping both sides; final fresh origin `e8859a485` (card audit pass 78) merged keeping both sides in `d1daf61d3`; final count mirror `11218` (origin 11198 + 20 pass 67 tests).
 - 0 Studio Play frames, no Studio writes, no save and no publish.
 - Owed on TahaLaptop Studio Play: check the DeepWell prompt hidden under card/shop/outfitters page and returning once after close, two-prompt nearer-wins at 320x568, phone touch clearance near prompt, and prompt during travel wait.

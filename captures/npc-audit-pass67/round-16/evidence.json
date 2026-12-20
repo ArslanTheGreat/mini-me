@@ -1,0 +1,12 @@
+{
+  "round": 16,
+  "title": "Target 4 travel wait gate source",
+  "area": "Target 4",
+  "fault": "Source pins for travelWaitActive, HG_TravelLine TextLabel and Wait text match. could fail without the pass 67 gate.",
+  "fix": "travelWaitActive reads live HG_TravelLine wait text in DeepWellClient.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

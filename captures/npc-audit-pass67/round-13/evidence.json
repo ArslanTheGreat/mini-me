@@ -1,0 +1,12 @@
+{
+  "round": 13,
+  "title": "Target 3 touch size and place",
+  "area": "Target 3",
+  "fault": "296x44 button clear of stick, jump, bottom row and party card slot. could fail without the pass 67 gate.",
+  "fix": "Prompt button is 296x44 at 320x568 and clear of stick, jump, bottom row and party card edge.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

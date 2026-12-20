@@ -1,0 +1,12 @@
+{
+  "round": 17,
+  "title": "Target 4 walk in during wait, show after line",
+  "area": "Target 4",
+  "fault": "Model: hidden during wait, shown once after line clears. could fail without the pass 67 gate.",
+  "fix": "Travel wait model proves prompt hidden during wait then one show after line clears.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "round": 7,
+  "title": "Target 2 track other shown prompts",
+  "area": "Target 2",
+  "fault": "Separate PromptShown handler records non-DeepWell prompts; PromptHidden clears them. could fail without the pass 67 gate.",
+  "fix": "DeepWellClient tracks other shown prompts in otherShownPrompts and clears on hide.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "round": 10,
+  "title": "Target 2 DeepWell nearer wins",
+  "area": "Target 2",
+  "fault": "Model: DeepWell shown, NPC suppressed to Custom style with restore source pins. could fail without the pass 67 gate.",
+  "fix": "Arbitration model proves Deep Well nearer wins and suppresses other style cleanly.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

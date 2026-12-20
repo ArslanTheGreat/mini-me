@@ -1,0 +1,12 @@
+{
+  "round": 11,
+  "title": "Target 2 walk away shows the other",
+  "area": "Target 2",
+  "fault": "Model: both directions keep one prompt shown, other returns with default style. could fail without the pass 67 gate.",
+  "fix": "Arbitration model proves walk away shows the other prompt with no loss.",
+  "fix_commit": "71dfa6175",
+  "base_merge": "b0fddc0f7",
+  "merge_commit": "59073a4ea",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}
