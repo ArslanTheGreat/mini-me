@@ -1,0 +1,9 @@
+{
+  "round": 16,
+  "title": "People declares facing cache interval and shared ray budget",
+  "fault": "facingBlocked could raycast for every NPC, every player, every frame.",
+  "fix": "Added FACING_CHECK_INTERVAL 0.25, FACING_RAY_BUDGET 4 and budget state.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

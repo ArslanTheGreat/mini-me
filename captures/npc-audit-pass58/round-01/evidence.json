@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "title": "Guidance clearHint cancels the hint and queue together",
+  "fault": "A clear during the 3 second hint gap could leave queued hints behind.",
+  "fix": "Guidance adds clearHint to set Q_NpcHint empty and dropHintQueue with a bumped token.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

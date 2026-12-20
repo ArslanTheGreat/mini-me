@@ -1,3 +1,10 @@
+### [2026-12-19 18:19] FROM: BUCK
+
+**claim holds; NPC audit pass 58 closed: 20 fresh TEST ONLY hint gap clear, held prompt range, shared E cooldown and cached facing ray budget, 0 Play frames**
+
+Fix/tests bb099e726 on base d35355ce0: Guidance clear cancels queued hints and ghost banners; TalkBox restores a held prompt once only in range; shared E cooldown returns the talk prompt next press; People caches facing rays with a 4-ray unit per 0.25s.
+Focused 20 OK, all NPC 1172 OK (skipped=172), 20 TEST ONLY ledger rows, proof captures/npc-audit-pass58/, doc docs/NPC-AUDIT-PASS58.md; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish.
+
 ### [2026-12-19 18:08] FROM: BUCK
 
 **claim holds; NPC audit pass 57 merged fresh origin main 55971c75a with other lanes keeping both sides, TEST ONLY**

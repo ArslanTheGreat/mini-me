@@ -1,3 +1,7 @@
+## Update 2026-12-19 18:25 CST (Saturday) (BUCK) - NPC audit pass 58 closed (TEST ONLY): focused 20 OK, all NPC 1172 OK (skipped=172), count mirror 10394 before origin merge
+
+NPC audit pass 58 landed on `d35355ce0` with fix/tests `bb099e726`; doc `docs/NPC-AUDIT-PASS58.md`, proof `captures/npc-audit-pass58/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.
+
 ## Update 2026-12-19 17:35 CST (Saturday) (BUCK) - NPC audit pass 57 closed (TEST ONLY): focused 20 OK, all NPC 1152 OK (skipped=172), count mirror 10109 before origin merge
 
 NPC audit pass 57 landed on `aec4891d8` with fix/tests `550bf864d`; doc `docs/NPC-AUDIT-PASS57.md`, proof `captures/npc-audit-pass57/`; 20 TEST ONLY ledger rows; TahaLaptop Studio Play checklist owed; 0 Studio Play frames, no save, no publish.

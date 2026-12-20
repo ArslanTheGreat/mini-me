@@ -1,0 +1,9 @@
+{
+  "round": 17,
+  "title": "People facingBlocked uses cached result before raycast",
+  "fault": "Repeated calls within the interval must avoid a new workspace raycast.",
+  "fix": "facingBlocked checks cached time, target and result before workspace:Raycast and stores new cache fields.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

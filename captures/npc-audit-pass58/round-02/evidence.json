@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "title": "Guidance both terminal branches clear queued hints",
+  "fault": "The no-step branch cleared text but did not cancel pending hints.",
+  "fix": "Both terminal branches call clearHint after the literal empty attribute line.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

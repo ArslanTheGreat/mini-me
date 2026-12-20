@@ -1,0 +1,9 @@
+{
+  "round": 5,
+  "title": "GuidanceHud clearHints hides banner and empties queue",
+  "fault": "Client hint UI must clear the visible banner and all queued text.",
+  "fix": "Added clearHints: empty queue, bump serial, clear busy, text, visibility and HintText attribute.",
+  "fix_commit": "bb099e726",
+  "status": "fixed",
+  "mode": "TEST ONLY"
+}

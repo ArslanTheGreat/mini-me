@@ -1,3 +1,9 @@
+## Update 2026-12-19 18:25 CST (Saturday) (BUCK) - NPC audit pass 58 closed: 20 fresh TEST ONLY hint clear, held prompt range, E cooldown and facing ray budget fixes, focused 20 OK, all NPC 1172 OK (skipped=172), 0 Play frames
+
+- **Pass 58 closed (TEST ONLY), pass 57 kept intact.** `docs/NPC-AUDIT-PASS58.md`: base `d35355ce0`; fix/tests `bb099e726`. Guidance clear cancels queued hints and ghost banners during the 3 second gap; TalkBox restores a held prompt once only in range and adds a shared E cooldown; People caches facing rays with a 4-ray budget per 0.25 second window.
+- **Checks:** fail-first pre-fix `Ran 20 tests FAILED (failures=20)`; focused pass 58 `Ran 20 tests OK`; all NPC `Ran 1172 tests OK (skipped=172)`; all five BETA/map pairs byte-identical; no old pins changed; 20 `npc pass 58` TEST ONLY ledger rows; proof `captures/npc-audit-pass58/round-01..20/`; proof ledger clean; `QUEUE OK`. No Luau binary on this VM so runtime Luau pins skip.
+- **Owed / next:** TahaLaptop Studio Play check of pass 58 checklist items 1-7 in `docs/NPC-AUDIT-PASS58.md`; earlier pass checklists still owed; TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish; SAVE-LOCK, Boofy 13 read-only files, protected `Pickaxe.luau`, `Tools.luau`, `PickaxeJuice.luau`, movement, mine and outfits untouched.
+
 ## Update 2026-12-19 17:35 CST (Saturday) (BUCK) - NPC audit pass 57 closed: 20 fresh TEST ONLY prompt gate, hint queue and blocked look-at fixes, focused 20 OK, all NPC 1152 OK (skipped=172), 0 Play frames
 
 - **Pass 57 closed (TEST ONLY), pass 56 kept intact.** `docs/NPC-AUDIT-PASS57.md`: base `aec4891d8`; fix/tests `550bf864d`. TalkBox holds NPC talk prompts behind open card/panel pages and behind another prompt on E, restores after close and drops destroyed prompts; Guidance server + HUD queue two hints one at a time; People raycast blocks TownFolk look-at through walls and stalls and settles to home facing.
