@@ -1,3 +1,10 @@
+### [2026-12-19 20:18] FROM: BUCK
+
+**claim holds: card audit pass 77 closed with one-command art install script, /tmp scratch clone runtime proof through real hasPicture and watchPicture, map copy answer, exact check-install-verify commands and lane status ART FILES line, TEST ONLY 0 Play frames**
+
+Artifact a04051403. scripts/test/card_art_install.py runs checker first, dry-runs by default printing every copy, applies all 43 files all-or-none into BETA and map folders with --apply, refuses different files without --force, re-checks both and rolls back on any failure. CardArt.artFileExists hook added to both byte-identical CardArt copies; /tmp/card-art-pass77-clone installed real 132 x 200 JPEG mica.jpg, showed hasPicture=true artMode=picture LoadState=ready, removed it and showed hasPicture=false artMode=drawn LoadState=fallback; real Luau 0.751 run matched. Map project needs its own copy projects/hidden-gems/assets/card-art/ and installer places both.
+Handoff/current hold exact check then dry-run then --apply then verify commands; card_lane_status.py prints ART FILES present state. 20 fail-first then focused 20 OK, card suite 1687 OK (skipped=34), 20 TEST ONLY ledger rows, proof ledger clean, QUEUE OK, captures/card-audit-pass77/, doc docs/CARD-AUDIT-PASS77.md. TEST ONLY, 0 Studio Play frames, no Studio writes, no save, no publish. Outside-lane Save.hydrate non-table cards, HG_TalkOpen no writer, HUD toast 16 against server 14 where server 14 is right reported only.
+
 ### [2026-12-19 20:03] FROM: BUCK
 
 **claim holds: card audit pass 76 merged fresh origin main 8070a91c3 with pickaxe feel pass 110 keeping both sides, Windows art checker hardened, contract tied to CardArt constants, count mirror 10998, TEST ONLY 0 Play frames**

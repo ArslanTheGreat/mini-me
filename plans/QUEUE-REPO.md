@@ -1,4 +1,4 @@
-## Update 2026-12-20 CST (BUCK) - card audit pass 77 closed: `scripts/test/card_art_install.py` check then dry-run then `--apply` all-or-none into BETA and map folders, runtime proof on /tmp scratch clone, `ART FILES:` lane status line, docs/CARD-AUDIT-PASS77.md (TEST ONLY)
+## Update 2026-12-20 CST (BUCK) - Pass 77 closed: card audit pass 77 `scripts/test/card_art_install.py` check then dry-run then `--apply` all-or-none into BETA and map folders, runtime proof on /tmp scratch clone, `ART FILES:` lane status line, docs/CARD-AUDIT-PASS77.md (TEST ONLY)
 
 ## Update 2026-12-20 CST (BUCK) - card audit pass 76 fresh origin merge `8070a91c3` keeping both sides in `36a87cef2`, merged count mirror 10998, status OK, docs/CARD-ART-CONTRACT.md
 

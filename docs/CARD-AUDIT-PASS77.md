@@ -1,6 +1,6 @@
 # Card Audit Pass 77 — one-command art install, runtime proof, map copy and commands
 
-Base: `38d015933` (Card Audit Pass 76). Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster and their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed for live play. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. No real art file was added under `assets/card-art` in the repo.
+Base: `38d015933` (Card Audit Pass 76). Artifact commit `a04051403`. Lane: CardArt, GirlCardsClient, GirlCompanions, GirlCards, FindTruth, FindGround, Roster and their lane tests and docs. TEST ONLY: 0 Studio Play frames, no Studio writes, no save, no publish. No player source behaviour changed for live play. Boofy's 13 read-only HUD files, Pickaxe.luau, Tools.luau, PickaxeJuice.luau, card art, Gemkin data, movement and mine are untouched. No real art file was added under `assets/card-art` in the repo.
 
 ## Target 1 — install script with checked folder, dry run, explicit apply and all-or-none copy
 
